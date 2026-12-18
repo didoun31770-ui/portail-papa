@@ -13,7 +13,5 @@ $("#mob-origin-cancel").onclick=()=>dialog.close();
 $("#mob-origin-go").onclick=()=>{const type=$('input[name="departure"]:checked').value;let addr="";if(type==="home"){addr=$("#mob-home-address").value.trim();if(addr.length<5){$("#mob-origin-error").textContent="Renseigne une adresse de domicile suffisamment précise.";return}try{localStorage.setItem(homeKey,addr)}catch{$("#mob-origin-error").textContent="Impossible de mémoriser l’adresse sur cet appareil.";return}}if(type==="address"){addr=$("#mob-free-address").value.trim();if(addr.length<3){$("#mob-origin-error").textContent="Renseigne une adresse ou une commune.";return}}
 const origin=root.querySelector('[data-m="origin"]'),free=root.querySelector('[data-m="address"]');if(!origin)return;origin.value=type;if(type==="address"&&free)free.value=addr;dialog.close();origin.dispatchEvent(new Event("change",{bubbles:true}))};
 document.addEventListener("mobility:origin-request",open);
-const ready=()=>{const bar=root.querySelector(".mob-compact");if(!bar)return false;if(!root.querySelector("#mob-origin-reopen")){const b=document.createElement("button");b.type="button";b.id="mob-origin-reopen";b.textContent="Départ…";b.setAttribute("aria-label","Changer le lieu de départ");b.addEventListener("click",open);bar.append(b)}return true};
-if(!ready()){const obs=new MutationObserver(()=>{if(ready())obs.disconnect()});obs.observe(root,{childList:true,subtree:true})}
 // L’ouverture initiale est demandée uniquement si aucune adresse domicile n’est mémorisée.
 })();
