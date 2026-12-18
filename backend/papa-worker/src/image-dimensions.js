@@ -44,7 +44,7 @@ export function inspectImageDimensions(bytes,mime){
       return {ok:false,error:"image_structure"};
     const chunk=fourcc(bytes,12);
     if(chunk==="VP8X"){
-      if(bytes.length<30||u32(bytes,16)!==10)return {ok:false,error:"image_structure"};
+      if(bytes.length<30||(bytes[16]|bytes[17]<<8|bytes[18]<<16|bytes[19]<<24)!==10)return {ok:false,error:"image_structure"};
       width=le24(bytes,24)+1;height=le24(bytes,27)+1;
     }else if(chunk==="VP8L"){
       if(bytes.length<25||bytes[20]!==0x2f)return {ok:false,error:"image_structure"};
