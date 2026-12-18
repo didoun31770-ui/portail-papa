@@ -26,3 +26,10 @@ body{background:var(--bg)}
 /* Logos des domaines plus discrets */
 .domain-logo{width:58px;height:58px;padding:5px}
 @media(max-width:420px){.domain-logo{width:52px;height:52px}}
+
+/* 1.0.4 — bandeau supérieur compact et persistant */
+.top.wrap{position:sticky;top:0;z-index:12;background:rgba(244,239,229,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:9px 0;min-height:62px}
+.top .mark{width:39px;height:39px;font-size:24px}
+.top .brand{gap:9px}
+.top .settings{padding:9px 3px;white-space:nowrap}
+@media(max-width:680px){.top.wrap{min-height:58px;padding:7px 0}.top .mark{width:36px;height:36px;font-size:22px}}
