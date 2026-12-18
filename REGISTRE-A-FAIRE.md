@@ -235,3 +235,5 @@
 | PAPA-134 | Haute | Chaîne d'import préparée, tests unitaires réussis | `backend/papa-worker/src/upload.js` relie signature photo, OAuth serveur et upload Drive privé ; 5 tests dans `tests/upload.test.mjs`. CI run 50322737778 : 49/49 tests réussis, syntaxe et contrôle Base64 réussis. Pas de route upload exposée, ni de transfert réel, ni d'index photo, ni de miniatures. |
 
 | PAPA-135 | Haute | Index photos créé ; CI en cours | `backend/papa-worker/src/photo-index.js` : index transactionnel, quotas 500 photos/album et 250/contributeur/album, vérification album, refus doublons Drive, lecture sans identifiants Drive ; 8 tests unitaires. `GET /v1/papa/albums/:id/photos` raccordé au Worker. CI run 50322996090 à vérifier. Pas d'upload HTTP ni Drive réel, pas de déploiement. |
+
+| PAPA-136 | Haute | Tests unitaires réussis | CI run 50322996090, job 155230460182 : 57/57 tests réussis, syntaxe et contrôle Base64 réussis. L'intégration Drive réelle et le déploiement restent non réalisés. |
