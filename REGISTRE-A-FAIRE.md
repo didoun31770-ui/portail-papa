@@ -30,3 +30,5 @@
 | PAPA-020 | Haute | À faire | Publier de vrais articles avec textes/photos, puis mutualiser le JSON entre les portails sans données confidentielles. |
 | PAPA-021 | Normale | À décider | Choisir le mode de transmission et de consultation des remarques (copie manuelle actuellement, pas de stockage). |
 | PAPA-022 | Haute | À vérifier | Tester Pages `/version-b/` sur mobile/ordinateur, liens, images, JS, absence de Base64 et non-régression. |
+
+| PAPA-023 | Haute | Corrigé dans le CSS, contrôle smartphone utilisateur en attente | Cartes « Quoi de neuf chez nous ? » empilées sous 760 px ; liens sur deux colonnes, une sous 360 px. |
