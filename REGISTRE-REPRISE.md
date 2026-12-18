@@ -375,3 +375,6 @@ Ajout `backend/papa-worker/src/reconciliation-runner.js`, `tests/reconciliation-
 
 ## 18/12/2026 — PAPA-144, sécurisation des reprises concurrentes
 Modifié `src/reconciliation.js` : claim atomique des incidents, lease 5 minutes, jeton UUID, refus de résolution avec jeton obsolète. `src/index.js` expose uniquement l'action interne `/reconciliation/claim`; `src/reconciliation-runner.js` réserve avant traitement et considère HTTP 404 de métadonnées Drive comme fichier déjà supprimé. Ajout 3 tests lease et 2 tests idempotence. CI https://github.com/didoun31770-ui/portail-papa/actions/runs/50324810868 à vérifier. Aucun cron ou Worker déployé. Reprise : contrôle CI, scénarios de concurrence et latence Drive, tests OAuth réels, observabilité, activation progressive.
+
+## 18/12/2026 — PAPA-145, validation CI des baux de réconciliation
+GitHub Actions https://github.com/didoun31770-ui/portail-papa/actions/runs/50324810868, job 155236792732 : **92/92 tests réussis**, syntaxe et contrôle Base64 réussis. Réservation concurrente et suppression idempotente testées en simulation. Aucun cron déployé, aucun transfert Drive réel. Prochaines étapes : tests d'intégration et sécurité d'images, supervision, vérification OAuth et Drive réels avant activation.
