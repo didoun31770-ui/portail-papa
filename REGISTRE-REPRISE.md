@@ -271,3 +271,6 @@ Suite à capture Android V1.0.7, augmentation ciblée des espaces internes des c
 
 ## 18/12/2026 — PAPA-109, défilement complet des photos Souvenirs
 Capture Android : la dernière rangée de photos est masquée par la barre de navigation inférieure fixe. Ajout de `padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px))` sur `.album-list` dans `version-b/assets/css/albums.css`, sans modifier le contenu ni la disposition des photos. Cache CSS renouvelé dans `version-b/souvenirs/index.html` et `version-b/souvenirs/via-ferrata.html`. Commits GitHub effectués ; test sur Android et les trois modes d'affichage à valider.
+
+## 18/12/2026 — PAPA-110, retrait du bouton Départ…
+Dans `version-b/assets/js/mobility-origin-dialog.js`, suppression de l'injection du bouton « Départ… » dans `.mob-compact`. La boîte de choix d'origine et son écouteur `mobility:origin-request` sont conservés ; le sélecteur natif d'origine reste en place. Cache JS incrémenté v4 dans `version-b/carburants.html`. Vérifier sur Android première visite sans domicile, sélection domicile mémorisé et changement d'origine ; non-régression non exécutée.
