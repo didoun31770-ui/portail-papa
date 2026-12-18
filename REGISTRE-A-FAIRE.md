@@ -335,3 +335,12 @@
 - [ ] Vérifier CI/publication GitHub Pages et apparition du bouton.
 - [ ] Mettre à jour Worker local depuis GitHub, lancer tests et déployer avec --keep-vars.
 - [ ] Tester le diagnostic réel sous compte superadmin, sans divulguer jetons.
+
+
+### PAPA-175 — Test production du diagnostic Drive
+- **Statut : en attente du résultat utilisateur ; priorité haute.**
+- [x] Worker avec CORS domaine personnalisé déployé, version `d19f2118-0615-46d8-b58a-e864181a59c7`.
+- [x] 193/193 tests locaux réussis.
+- [ ] Confirmer que le bouton apparaît sur la page Mon compte publiée.
+- [ ] Tester OAuth et accès au dossier Papa en production, diagnostiquer éventuel 403/404.
+- [ ] Maintenir `PAPA_UPLOAD_ENABLED=false`.
