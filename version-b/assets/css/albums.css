@@ -38,3 +38,6 @@
 .souvenirs-toolbar .album-views button{width:43px;height:42px;padding:0;display:grid;place-items:center;font-size:23px;line-height:1;flex:0 0 auto}
 .souvenirs-toolbar .album-actions button{height:42px;padding:0 14px;white-space:nowrap;font-size:14px}
 @media(max-width:380px){.souvenirs-toolbar .album-views button{width:39px;height:40px}.souvenirs-toolbar .album-actions button{height:40px;padding:0 10px;font-size:13px}}
+
+/* PAPA-109 — la dernière rangée de photos doit pouvoir dépasser la barre fixe. */
+.album-list{padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px))}
