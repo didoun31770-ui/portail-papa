@@ -316,3 +316,13 @@
 - [ ] Tester rafraîchissement OAuth et accès au dossier réel ; analyser éventuel 403/404.
 - [ ] Désactiver ou supprimer la route de diagnostic après validation si non nécessaire.
 - [ ] Maintenir `PAPA_UPLOAD_ENABLED=false` jusqu'à validation des tests bout en bout.
+
+
+### PAPA-173 — Déploiement diagnostic, tests production
+- **Statut : en cours ; priorité haute.**
+- [x] Tests backend locaux : 193 réussis / 193.
+- [x] Déploiement Worker Papa confirmé, version `3a0f3fa0-1b22-4846-97b4-2861024e1bba`.
+- [ ] Vérifier `/health` en production.
+- [ ] Exécuter diagnostic Drive sous session Firebase superadmin et interpréter réponse.
+- [ ] Vérifier présence et validité des secrets OAuth et droits `drive.file` sans jamais exposer les valeurs.
+- [ ] Maintenir `PAPA_UPLOAD_ENABLED=false` tant que tests de bout en bout non validés.
