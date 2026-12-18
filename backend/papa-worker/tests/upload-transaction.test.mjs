@@ -12,6 +12,7 @@ const base = {
   checkIndexed:async()=>({indexed:false}),
   reserveIntent:async()=>({status:201}),
   markIntent:async()=>({status:200}),
+  closeIntent:async()=>({status:200}),
 };
 test("successful index does not delete uploaded Drive photo",async()=>{
   let removed=0;
@@ -167,4 +168,37 @@ test("lost journal confirmation stops indexing after upload",async()=>{
     indexer:async()=>{indexed++;return {status:201,photo:{id:"p"}};},
   }),/upload_intent_not_marked/);
   assert.equal(indexed,0);
+});
+
+test("successful upload closes durable journal as indexed",async()=>{
+  const statuses=[];
+  const r=await uploadAndIndexPhoto({...base,
+    indexer:async()=>({status:201,photo:{id:"photo1"}}),
+    closeIntent:async item=>{statuses.push(item.status);return {status:200};}});
+  assert.equal(r.status,201);assert.deepEqual(statuses,["indexed"]);
+});
+test("confirmed cleanup closes durable journal as deleted",async()=>{
+  const statuses=[];
+  const r=await uploadAndIndexPhoto({...base,
+    indexer:async()=>({status:409,error:"quota"}),
+    remover:async()=>true,
+    closeIntent:async item=>{statuses.push(item.status);return {status:200};}});
+  assert.equal(r.cleaned,true);assert.deepEqual(statuses,["deleted"]);
+});
+test("failed journal closure never deletes successfully indexed photo",async()=>{
+  let removed=0;
+  const r=await uploadAndIndexPhoto({...base,
+    indexer:async()=>({status:201,photo:{id:"photo1"}}),
+    closeIntent:async()=>{throw Error("storage_down");},
+    remover:async()=>{removed++;}});
+  assert.equal(r.status,503);assert.equal(r.indexed,true);assert.equal(removed,0);
+});
+test("failed closure after confirmed deletion never queues a deleted file",async()=>{
+  let queued=0;
+  const r=await uploadAndIndexPhoto({...base,
+    indexer:async()=>({status:409,error:"quota"}),
+    remover:async()=>true,
+    closeIntent:async()=>{throw Error("storage_down");},
+    enqueueReconciliation:async()=>{queued++;return {status:201};}});
+  assert.equal(r.cleaned,true);assert.equal(queued,0);
 });
