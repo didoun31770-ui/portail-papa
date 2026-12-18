@@ -16,3 +16,5 @@
 - Ne pas confondre idée, décision validée, code livré, test réussi et validation utilisateur.
 - Éviter les doublons : enrichir la fiche existante et lier la tâche de réalisation.
 - Conserver les idées écartées avec leur motif plutôt que les effacer.
+
+| IDEE-PAPA-007 | Interface Souvenirs épurée : bouton unique et import automatique avec message box animée détaillant photo par photo les vérifications, optimisations et transferts | Ergonomie | Haute | Page épurée développée ; flux réel en attente de R3 | PAPA-086 |
