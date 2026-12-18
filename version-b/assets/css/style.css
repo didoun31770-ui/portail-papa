@@ -2,3 +2,6 @@
 /* Version B — actualités : cartes lisibles sur smartphone */
 @media(max-width:760px){#news.twocol{grid-template-columns:minmax(0,1fr);gap:16px}#news .domain{min-width:0;padding:18px}#news .domain h3{overflow-wrap:anywhere}#news .linkrow{grid-template-columns:repeat(2,minmax(0,1fr))}#news .linkrow a,#news .linkrow span{min-width:0;overflow-wrap:break-word}}
 @media(max-width:360px){#news .linkrow{grid-template-columns:1fr}}
+
+/* B.2 : cinq accès fixes, accessibles sur mobile */
+.bottom a{min-width:0;flex:1;text-align:center}.bottom span{overflow-wrap:anywhere}.bottom a[aria-current=page]{font-weight:800;color:#173b30}
