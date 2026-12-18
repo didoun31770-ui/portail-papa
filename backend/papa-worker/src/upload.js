@@ -1,3 +1,4 @@
+import { validateWebpContainer } from "./webp-integrity.js";
 import { validatePngChunks } from "./png-integrity.js";
 import { inspectImageDimensions } from "./image-dimensions.js";
 // Service d'import Papa : orchestration privée, non exposée par une route HTTP.
@@ -20,6 +21,10 @@ export async function preparePrivatePhotoUpload({
   if (!dimensions.ok) throw new Error(dimensions.error);
   if (validation.mime === "image/png") {
     const integrity = validatePngChunks(bytes);
+    if (!integrity.ok) throw new Error(integrity.error);
+  }
+  if (validation.mime === "image/webp") {
+    const integrity = validateWebpContainer(bytes);
     if (!integrity.ok) throw new Error(integrity.error);
   }
   if (!env || typeof env.PAPA_DRIVE_ROOT_FOLDER_ID !== "string")
