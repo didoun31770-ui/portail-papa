@@ -6,7 +6,7 @@ dialog.innerHTML='<form method="dialog" class="mob-origin-form"><h2>Où chercher
 document.body.append(dialog);
 const $=s=>dialog.querySelector(s),homeKey="portail-papa.home-address";
 const getHome=()=>{try{return localStorage.getItem(homeKey)?.trim()||""}catch{return""}};
-function refresh(){const type=$('input[name="departure"]:checked').value,home=getHome();$("#mob-home-hint").textContent=home||"Aucune adresse enregistrée : renseigne-la ci-dessous.";$("#mob-home-field").hidden=type!=="home"&&!!home;$("#mob-free-field").hidden=type!=="address";if(type==="home"&&!$("#mob-home-address").value)$("#mob-home-address").value=home;$("#mob-origin-error").textContent=""}
+function refresh(){const type=$('input[name="departure"]:checked').value,home=getHome();$("#mob-home-hint").textContent=home||"Aucune adresse enregistrée : renseigne-la ci-dessous.";$("#mob-home-field").hidden=type!=="home";$("#mob-free-field").hidden=type!=="address";if(type==="home"&&!$("#mob-home-address").value)$("#mob-home-address").value=home;$("#mob-origin-error").textContent=""}
 dialog.querySelectorAll('input[name="departure"]').forEach(r=>r.addEventListener("change",refresh));
 function open(){const current=root.querySelector('[data-m="origin"]')?.value||"gps";dialog.querySelector('input[value="'+current+'"]').checked=true;$("#mob-home-address").value=getHome();refresh();if(!dialog.open)dialog.showModal()}
 $("#mob-origin-cancel").onclick=()=>dialog.close();
