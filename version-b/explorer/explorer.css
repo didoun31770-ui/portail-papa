@@ -1,0 +1,86 @@
+#explorerSources:not([hidden]){display:flex;gap:6px;margin:4px 0}#explorerSources button{flex:1;min-height:38px;padding:4px 8px;font-size:12px;line-height:1.2}#explorerSources button[aria-pressed=true]{background:var(--explorer-main,#465b6b);color:white}#explorerSources button[aria-pressed=false]{background:white;color:var(--explorer-main,#465b6b)}
+
+.embedded-explorer .hero{display:none!important}.embedded-explorer .toolbar{padding-top:2px}.embedded-explorer main{height:100dvh!important}
+
+body.embedded-explorer, .embedded-explorer .toolbar,.embedded-explorer .views{background:var(--explorer-bg,#f4f1eb);color:var(--explorer-ink,#2f414f)}.embedded-explorer #explorerSources button[aria-pressed=true],.embedded-explorer .views button[aria-pressed=true]{background:var(--explorer-main,#465b6b);color:var(--explorer-on-main,white)}.embedded-explorer #explorerSources button[aria-pressed=false],.embedded-explorer .views button[aria-pressed=false],.embedded-explorer #others,.embedded-explorer #results .item{background:var(--explorer-surface,white);color:var(--explorer-ink,#2f414f)}
+
+#agendaPeriods{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px}#agendaPeriods select{grid-column:1/-1}#agendaPeriods input,#agendaPeriods select{min-width:0;width:100%;margin:0;font-size:13px}.event-date{display:block;font-weight:bold;font-size:13px;color:var(--explorer-ink,#465b6b)}
+
+/* Host palette: semantic map and member colors remain independent. */
+html:has(body.embedded-explorer){background:var(--explorer-bg)}
+body.embedded-explorer{--host-main:var(--explorer-main,#465b6b);--host-surface:var(--explorer-surface,#fff);--host-ink:var(--explorer-ink,#2f414f)}
+.embedded-explorer :is(.toolbar,.views,#agendaPeriods,#filterPanel,#searchPanel,#others,#settings,#detail,#results .item){background:var(--host-surface)!important;color:var(--host-ink)!important}
+.embedded-explorer :is(.toolbar,.views,#explorerSources,#agendaPeriods,#filterPanel,#searchPanel,#others) :is(button,select,input:not([type=checkbox])){background:var(--host-surface)!important;color:var(--host-ink)!important;border-color:var(--host-main)!important}
+.embedded-explorer :is(.toolbar,.views,#explorerSources,#filterPanel,#others) button:is([aria-pressed=true],[aria-expanded=true]){background:var(--host-main)!important;color:var(--explorer-on-main,#fff)!important}
+.embedded-explorer #favoriteToggle[aria-pressed=true]{color:#b83242!important;background:#f9e5e5!important}
+.embedded-explorer #detail .detail-header{background:var(--host-main)!important;color:var(--explorer-on-main,#fff)!important}
+.embedded-explorer #detail :is(.detail-actions>*,a){color:var(--host-ink)!important}
+.embedded-explorer #results .star[aria-pressed=false]{color:var(--host-main)!important}
+.embedded-explorer #agendaPeriods{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:3px}
+.embedded-explorer #agendaPeriods select{grid-column:auto;grid-row:1}
+.embedded-explorer #agendaPeriods input{grid-row:2}
+.embedded-explorer #agendaPeriods :is(select,input){min-height:36px;padding:4px}
+
+.embedded-explorer #agendaPeriods .agenda-summary{grid-column:1/-1;min-height:32px;background:var(--host-surface);color:var(--host-ink);border:1px solid var(--host-main);border-radius:8px}
+.agenda-calendar{width:min(94vw,420px);max-height:90dvh;overflow:auto;background:var(--host-surface);color:var(--host-ink);border:1px solid var(--host-main);border-radius:12px;padding:12px}
+.agenda-calendar::backdrop{background:#0007}.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}.calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}.agenda-calendar button{min-width:0;min-height:36px;padding:4px;background:var(--host-surface);color:var(--host-ink);border:1px solid transparent;border-radius:6px}.agenda-calendar button.endpoint,.agenda-calendar .calendar-head button:last-child{background:var(--host-main);color:var(--explorer-on-main,#fff)}.agenda-calendar button.in-range{background:color-mix(in srgb,var(--host-main) 25%,var(--host-surface))}.agenda-calendar button:disabled{opacity:.35}
+.embedded-explorer #others:not([hidden]){position:fixed!important;inset:8px 8px 8px!important;z-index:1500!important;max-height:none!important;overflow:auto!important;padding:12px;box-sizing:border-box}
+
+.embedded-explorer .quick-search:has(#explorerAdd){display:grid!important;grid-template-columns:minmax(0,1fr) 36px 36px auto 36px!important;gap:4px!important}
+.embedded-explorer .quick-search #otherToggle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.embedded-explorer .quick-search #explorerAdd{font-size:23px!important;line-height:1;padding:2px!important;min-width:0}
+
+/* EXP-016: compact single-row controls, including optional sort and favorite. */
+.embedded-explorer .quick-search:has(#sortToggle){display:flex!important;flex-wrap:nowrap!important;gap:4px!important;align-items:center}
+.embedded-explorer .quick-search:has(#sortToggle)>#otherToggle{flex:1 1 0;min-width:0;width:0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.embedded-explorer .quick-search:has(#sortToggle)>button:not(#otherToggle){flex:0 0 34px;width:34px!important;min-width:0!important;padding:3px!important}
+.embedded-explorer .quick-search:has(#sortToggle)>label{flex:0 0 auto;min-width:0}
+.embedded-explorer .quick-search:has(#sortToggle)>label select{max-width:76px;padding-inline:4px!important}
+.embedded-explorer .quick-search:has(#sortToggle)>[hidden]{display:none!important}
+
+/* EXP-019 icon-only Explorer toolbar */
+.embedded-explorer .quick-search:has(#sortToggle)>button{flex:1 1 0!important;width:auto!important;min-width:0!important;min-height:36px;padding:3px!important;display:flex;align-items:center;justify-content:center}
+.embedded-explorer .quick-search:has(#sortToggle)>button img{width:21px;height:21px;object-fit:contain;filter:none}
+.embedded-explorer .quick-search:has(#sortToggle)>button#otherToggle img{filter:opacity(.8)}
+.embedded-explorer .quick-search:has(#sortToggle)>button#otherToggle[aria-pressed=true]{background:var(--host-main)!important;color:var(--explorer-on-main,#fff)!important}
+.embedded-explorer .quick-search:has(#sortToggle)>button#otherToggle[aria-pressed=true] img{filter:invert(1)}
+.embedded-explorer .quick-search:has(#sortToggle)>[hidden]{display:none!important}
+#familyFilterMenu{width:min(90vw,360px);max-height:85dvh;overflow:auto;border:1px solid var(--host-main,#526c84);border-radius:14px;padding:12px;background:var(--host-surface,#fff);color:var(--host-ink,#273744)}#familyFilterMenu::backdrop{background:#0005}#familyFilterMenu h3{margin:0 0 8px}#familyFilterMenu button{display:block;width:100%;text-align:left;margin:4px 0;padding:10px;border-radius:8px}#familyFilterMenu button[aria-pressed=true]{background:var(--host-main,#526c84);color:var(--explorer-on-main,#fff)}
+
+#agendaPeriods,.embedded-explorer #agendaPeriods{grid-template-columns:minmax(0,1fr);padding:3px}.agenda-period-picker{max-height:85dvh}.agenda-period-picker>button,.agenda-period-picker>div>button{display:block;width:100%;margin:4px 0;text-align:left;border:1px solid var(--host-main,#465b6b)}.agenda-period-picker>strong{display:block;margin:10px 0 4px}.agenda-period-picker>div{max-height:35dvh;overflow:auto}
+
+/* Compact list thumbnails, both Explorer sources. */
+#results .item.with-list-thumbnail{display:grid!important;grid-template-columns:clamp(88px,30vw,130px) minmax(0,1fr) auto!important;align-items:center;gap:8px!important}#results .item.with-list-thumbnail .name{min-width:0;overflow-wrap:anywhere}#results .item.with-list-thumbnail .list-thumbnail{position:relative;display:grid;place-items:center;align-self:center;aspect-ratio:1;width:100%;min-width:0;padding:0;border:0;border-radius:8px;overflow:hidden;background:color-mix(in srgb,var(--host-main,#526c84) 12%,var(--host-surface,#fff));color:inherit}#results .list-thumbnail>.category-icon{width:45%;height:45%;object-fit:contain}#results .list-thumbnail .list-photo{position:absolute;inset:0;display:block;font-size:0}#results .list-thumbnail .list-photo img{width:100%;height:100%;object-fit:cover;display:block}#results .list-thumbnail.thumbnail-fallback .list-photo{opacity:0}#results .list-thumbnail .list-photo small{position:absolute;bottom:0;left:0;right:0;font-size:8px;line-height:1.1;background:#0009;color:white;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#results .item.with-list-thumbnail .star{min-width:40px}
+
+/* Family controls share one compact, labelled row, separate from search filters. */
+#familyRankingTools[hidden]{display:none!important}
+#familyRankingTools:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:4px 0}
+#familyRankingTools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-sizing:border-box;min-width:0;width:100%;min-height:44px;margin:0;padding:3px 4px;border-radius:8px;font-size:12px;line-height:1.15;font-weight:600;white-space:normal;overflow-wrap:anywhere;background:var(--host-surface,#fff);color:var(--host-ink,#273744)}
+#familyRankingTools button img{width:20px;height:20px;object-fit:contain;filter:opacity(.8)}
+#familyRankingTools button[aria-pressed=true]{background:var(--host-main,#465b6b);color:var(--explorer-on-main,#fff)}
+#familyRankingTools button[aria-pressed=true] img{filter:invert(1)}
+#familyRankingTools button:focus-visible{outline:2px solid var(--host-main,#465b6b);outline-offset:1px}
+#myTop10Dialog{width:min(92vw,480px);max-height:85vh;max-height:85dvh;overflow:hidden;box-sizing:border-box;border:1px solid var(--host-main,#465b6b);border-radius:14px;padding:14px;background:var(--host-surface,#fff);color:var(--host-ink,#273744)}
+#myTop10Dialog[open]{display:flex;flex-direction:column}
+#myTop10Dialog>h3,#myTop10Dialog>p,#myTop10Dialog>.top10-actions{flex:0 0 auto}
+#myTop10Dialog>.top10-scroll{flex:1 1 auto;min-height:0;min-width:0;overflow-y:auto;overscroll-behavior:contain}
+#myTop10Dialog::backdrop{background:#0007}#myTop10Dialog h3{margin:0 0 8px}#myTop10Dialog h4{margin:12px 0 6px}
+#myTop10Dialog .top10-row{display:flex;align-items:center;gap:4px;padding:5px 0;border-bottom:1px solid #8883}
+#myTop10Dialog .top10-row>strong,#myTop10Dialog .top10-row>span{flex:1;min-width:0;overflow-wrap:anywhere}
+#myTop10Dialog .top10-row button{min-width:40px;min-height:44px;padding:4px}#myTop10Dialog button:disabled{opacity:.45}
+#myTop10Dialog .top10-actions{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid #8883}#myTop10Dialog .top10-actions button{min-height:44px;min-width:0;white-space:normal;overflow-wrap:anywhere}#myTop10Dialog .top10-actions button:only-child{grid-column:1/-1}#myTop10Dialog .top10-actions button:first-child{background:var(--host-main,#465b6b);color:var(--explorer-on-main,#fff)}
+
+/* Classements personnels : photos compactes et actions toujours accessibles. */
+#myTop10Dialog .top10-place{display:flex;align-items:center;text-align:left;gap:7px;flex:1;min-width:0;background:transparent;border:0;color:inherit;overflow-wrap:anywhere}
+#myTop10Dialog .top10-thumb{position:relative;display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;overflow:hidden;border-radius:7px;background:#8882}
+#myTop10Dialog .top10-thumb>img{width:24px;height:24px;object-fit:contain}
+#myTop10Dialog .top10-photo{position:absolute;inset:0;display:block;font-size:0;overflow:hidden}
+#myTop10Dialog .top10-photo img{width:100%;height:100%;object-fit:cover}
+#myTop10Dialog .top10-photo small{position:absolute;bottom:0;left:0;right:0;font-size:8px;line-height:1.1;background:#0009;color:white;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#myTop10Dialog .top10-actions{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+#myTop10Dialog .top10-actions .top10-visualize{grid-column:1/-1;background:var(--host-main,#465b6b);color:var(--explorer-on-main,#fff)}
+.personal-rank-badge,.personal-rank-pin{display:inline-grid;place-items:center;border:2px solid white;color:white;text-shadow:0 1px 3px #000;font-weight:800;border-radius:50%;box-sizing:border-box}
+.personal-rank-badge{width:26px;height:26px;margin-right:6px;vertical-align:middle}
+.personal-rank-pin{width:32px;height:32px;box-shadow:0 1px 4px #0006}
+body[data-personal-ranking=true] .filters{display:none!important}
+.exit-personal-top{margin-left:7px;min-height:32px;padding:3px 6px;font-size:12px}
