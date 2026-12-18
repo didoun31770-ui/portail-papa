@@ -175,3 +175,5 @@
 | PAPA-103 | Haute | Développé, tests Android en attente | Message box au lancement Carburants : GPS avec rappel autorisation, domicile modifiable et mémorisé dans les réglages, adresse libre non mémorisée ; recherche lancée après choix explicite, bouton Départ… pour rouvrir. Vérifier GPS, saisie, stockage, liste/carte et non-régression. |
 
 | PAPA-104 | Haute | Développé sur GitHub ; test smartphone en attente | Message box Carburants seulement si aucune adresse domicile enregistrée ; dès qu'elle existe dans Réglages, origine domicile imposée par défaut à chaque ouverture et recherche automatique avec carburant mémorisé. Choix manuel d'origine toujours accessible. |
+
+| PAPA-105 | Haute | Développé ; validation mobile en attente | Actualités : suppression titre introductif, paragraphe, Articles et footer expérimental ; deux cartes centrales Jalberterie/Savignac-Mona avec logos, liens identiques à ceux de l'accueil ; contrôle d'absence de défilement à réaliser. |
