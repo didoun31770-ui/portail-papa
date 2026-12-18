@@ -16,3 +16,6 @@
 
 | PAPA-011 | Haute | Préparé, publication en attente | 13 photographies WebP optimisées (7 Ars, 6 via ferrata), ZIP Portail-Papa-Photos-Selection-V1.zip avec script de galerie; transfert des images binaires dans GitHub restant à faire. |
 | PAPA-012 | Haute | En attente | Après transfert des images, activer le script de galerie et tester le chargement effectif des 13 photos, la navigation et la confidentialité des originaux Drive. |
+
+| PAPA-013 | Haute | Réalisé, vérification publique à faire | Liens vers dossiers Drive en partage lecteur ajoutés aux deux pages d'albums (18/12/2026). |
+| PAPA-014 | Haute | Bloqué par transfert binaire | Déposer 13 fichiers WebP depuis le ZIP dans assets/images/souvenirs/ sur GitHub ; les outils GitHub connectés ne prennent pas en entrée le ZIP local. Ne pas activer les galeries avant dépôt. |
