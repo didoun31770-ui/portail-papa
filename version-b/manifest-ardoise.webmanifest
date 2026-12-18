@@ -1,0 +1,19 @@
+{
+  "name": "Portail Papa",
+  "short_name": "Portail Papa",
+  "description": "Le portail familial de Papa",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#3d5666",
+  "theme_color": "#3d5666",
+  "icons": [
+    {
+      "src": "assets/icons/portail-ardoise.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
