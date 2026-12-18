@@ -1,0 +1,1 @@
+Tests automatisés : à la racine du dépôt, exécuter `npm install` puis `npm run test:rules`. Nécessite Node et Java ; uniquement l'émulateur local. Les dépendances sont définies dans package.json ; ne jamais déployer avec cette commande.
