@@ -68,3 +68,9 @@ Le module **ne crée pas** la première autorisation OAuth : elle nécessite une
 `src/reconciliation.js` conserve dans le Durable Object les transferts non indexés et non supprimés. Il gère l'idempotence, une limite de 1 000 incidents, les tentatives de réparation et un statut `manual_review` après 12 échecs. Les opérations `/reconciliation/enqueue`, `/reconciliation/list` et `/reconciliation/resolve` sont **internes au Durable Object**, jamais accessibles par les routes publiques. `src/upload-transaction.js` accepte un rappel `enqueueReconciliation` et signale `queued:false` si la mise en file échoue.
 
 **À terminer avant activation :** fournir ce rappel depuis le Worker, ajouter un mécanisme de réparation planifié avec vérification Drive, gestion d'alertes en cas de file pleine et réconciliation manuelle. Aucune suppression automatique différée n'est encore déclenchée.
+
+## Route d'import préparée — désactivée par défaut
+
+`POST /v1/papa/albums/:albumId/photos` accepte un corps binaire brut (`Content-Type: image/jpeg`, `image/png` ou `image/webp`, `Content-Length` obligatoire, maximum 20 Mio). Le Worker vérifie d'abord le jeton Firebase, l'appartenance Papa, l'existence de l'album et les quotas ; il valide ensuite la signature binaire, utilise OAuth serveur et Drive, puis inscrit les métadonnées dans le Durable Object. Une suppression compensatoire et une mise en file d'incident sont prévues si l'indexation échoue.
+
+**Verrou d'activation :** cette route répond `503 photo_upload_not_enabled` tant que `PAPA_UPLOAD_ENABLED` n'est pas exactement `true`. Ne pas activer ce drapeau avant configuration réelle OAuth/Drive, tests de charge et d'intégration, vérification des dimensions et de la sécurité des images, récupération des incidents et procédure de retour arrière. L'interface du Portail Papa n'appelle pas encore cette route ; aucun déploiement n'a eu lieu.
