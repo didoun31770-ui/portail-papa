@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { preparePrivatePhotoUpload } from "../src/upload.js";
-const jpeg = Uint8Array.from([255,216,255,224,1,2,3,4,5,6,7,8]);
+const jpeg = Uint8Array.from([255,216,255,192,0,17,8,0,100,0,200,3,1,17,0,2,17,0,3,17,0,255,217]);
 const env = { PAPA_DRIVE_ROOT_FOLDER_ID: "PapaPrivateFolder123" };
 const tokenProvider = async () => ({ accessToken: "server-only-access-token" });
 test("valid photo passes binary signature and private root to uploader", async () => {
