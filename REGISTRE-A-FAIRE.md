@@ -265,3 +265,5 @@
 | PAPA-149 | Haute | Tests dimensions validés | CI 50326189602, job 155241589065 : 103/103 tests réussis, contrôle syntaxe et Base64 validés. Décodage complet et contrôles EXIF/CRC restent en attente. Aucun déploiement. |
 
 | PAPA-150 | Haute | Contrôle CRC PNG opérationnel en tests | Module `src/png-integrity.js` vérifie chunks PNG, CRC32, limites, IHDR/IDAT/IEND ; intégré à `src/upload.js` avant OAuth/Drive. Six tests ajoutés. CI 50326770758 : 109/109 tests réussis. À faire : décodage complet IDAT, intégrité JPEG/WebP, EXIF et tests de vrais fichiers. Aucun déploiement. |
+
+| PAPA-151 | Haute | Vérification WebP RIFF codée, CI à confirmer | `src/webp-integrity.js` valide taille RIFF, chunks, charge VP8/VP8L et refus des WebP sans charge ; sept tests, branchement avant OAuth/Drive. CI 50327123153 en cours. À faire : validation JPEG et décodage complet de fichiers réels, EXIF et tests Drive. |
