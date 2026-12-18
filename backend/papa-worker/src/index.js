@@ -1,3 +1,4 @@
+import { reserveUpload, markUpload, listUploadIntents } from "./upload-intents.js";
 import { publicPhoto, readBoundedPhotoBody } from "./upload-boundary.js";
 import { reconcileOrphans } from "./reconciliation-runner.js";
 import { uploadAndIndexPhoto } from "./upload-transaction.js";
@@ -104,6 +105,18 @@ export class PapaAlbums {
     if (action === "/reconciliation/resolve" && request.method === "POST") {
       const result = await recordOrphanOutcome(this.state.storage, await request.json());
       return json(result.status, result.status === 200 ? { entry: result.entry } : { error: result.error }, false);
+    }
+    if (action === "/upload-intents/reserve" && request.method === "POST") {
+      const result = await reserveUpload(this.state.storage, await request.json());
+      return json(result.status, result.status===201 ? {reserved:true} : {error:result.error}, false);
+    }
+    if (action === "/upload-intents/mark" && request.method === "POST") {
+      const result = await markUpload(this.state.storage, await request.json());
+      return json(result.status, result.status===200 ? {marked:true} : {error:result.error}, false);
+    }
+    if (action === "/upload-intents/list" && request.method === "GET") {
+      const result = await listUploadIntents(this.state.storage);
+      return json(result.status, {entries:result.entries}, false);
     }
     if (action === "/photos/is-indexed" && request.method === "POST") {
       const { fileId } = await request.json();
@@ -257,9 +270,21 @@ export default {
           if (!response.ok) throw new Error("index_check_unavailable");
           return response.json();
         };
+        const reserveIntent = async metadata => {
+          const response = await store.fetch("https://internal/upload-intents/reserve", {
+            method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(metadata),
+          });
+          return {status:response.status};
+        };
+        const markIntent = async metadata => {
+          const response = await store.fetch("https://internal/upload-intents/mark", {
+            method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(metadata),
+          });
+          return {status:response.status};
+        };
         const result = await uploadAndIndexPhoto({
           env, albumId, uploaderUid: identity.uid, bytes, declaredType: mime,
-          indexer, checkIndexed, enqueueReconciliation,
+          indexer, checkIndexed, reserveIntent, markIntent, enqueueReconciliation,
         });
         // Never leak the Drive file ID or OAuth token.
         return json(result.status, result.status === 201
