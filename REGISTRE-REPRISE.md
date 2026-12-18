@@ -294,3 +294,6 @@ Création de `firebase/firestore.rules` et `firebase/TESTS-SECURITE.md` dans le 
 
 ## 18/12/2026 — PAPA-116, tests automatisés préparés
 Suite Node `firebase/tests/firestore.test.mjs` avec tests d'accès anonyme, admin, contributeur, compte désactivé, escalade, isolation albums et portails ; configuration `firebase.json`, `package.json` et aide `firebase/package-info.md`. **Aucune exécution réussie confirmée : dépendances Firebase CLI et émulateur absents de l'environnement courant.** Production deny-all inchangée. Prochaine action : installer dépendances et lancer `npm run test:rules`, corriger tout échec, puis envisager déploiement contrôlé.
+
+## 18/12/2026 — PAPA-117, exécution réelle des tests Firestore
+GitHub Actions `.github/workflows/firebase-security.yml` lancé automatiquement (run `50316578644`, job `155208116307`) ; émulateur Firestore local, Node 22 et Java 21. **Résultat vérifié dans les journaux : 7 tests, 7 réussites, 0 échec, code de sortie 0.** Refus d'accès anonymes, escalade, séparation des rôles et verrouillage des albums validés pour les scénarios écrits. Aucun déploiement Firebase, règles de production toujours deny-all. L'audit du Worker et des photos, les tests de comptes réels et l'intégration restent en attente. Lien : https://github.com/didoun31770-ui/portail-papa/actions/runs/50316578644
