@@ -1,0 +1,39 @@
+// Reprise des suppressions Drive échouées. Aucun endpoint public.
+// Chaque incident est enregistré dans le Durable Object après tentative.
+import { refreshPapaDriveAccessToken } from "./oauth.js";
+import { deletePrivatePhoto } from "./drive.js";
+
+export async function reconcileOrphans({
+  env, store, fetcher = fetch, tokenProvider = refreshPapaDriveAccessToken,
+  remover = deletePrivatePhoto, batchSize = 10,
+}) {
+  if (!store || !Number.isSafeInteger(batchSize) || batchSize < 1 || batchSize > 50)
+    throw new Error("invalid_reconciliation_setup");
+  const pendingResponse = await store.fetch("https://internal/reconciliation/list", { method: "GET" });
+  if (!pendingResponse.ok) throw new Error("reconciliation_list_unavailable");
+  const { entries } = await pendingResponse.json();
+  if (!Array.isArray(entries)) throw new Error("reconciliation_list_invalid");
+  const selected = entries.slice(0, batchSize);
+  if (!selected.length) return { processed: 0, removed: 0, failed: 0 };
+  const { accessToken } = await tokenProvider(env, { fetcher });
+  let removed = 0, failed = 0;
+  for (const entry of selected) {
+    let ok = false, error = null;
+    try {
+      await remover({
+        fetcher, rootFolderId: env.PAPA_DRIVE_ROOT_FOLDER_ID,
+        accessToken, fileId: entry.fileId,
+      });
+      ok = true;
+    } catch (e) {
+      error = e instanceof Error ? e.message.slice(0, 200) : "drive_delete_failed";
+    }
+    const recorded = await store.fetch("https://internal/reconciliation/resolve", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ fileId: entry.fileId, removed: ok, error }),
+    });
+    if (!recorded.ok) throw new Error("reconciliation_outcome_not_saved");
+    if (ok) removed++; else failed++;
+  }
+  return { processed: selected.length, removed, failed };
+}
