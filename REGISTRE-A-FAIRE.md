@@ -80,3 +80,5 @@
 | PAPA-054 | Haute | Développé, rendu smartphone à vérifier | Accueil V1.0.8 : encart « Bonjour Papa ! » compact bleu ardoise, deux icônes SVG téléphone (lien tel: autorisé explicitement pour site public) et itinéraire Waze. « Préparer une visite » reste accessible via « Notre prochaine sortie ». |
 
 | PAPA-055 | Normale | Proposition intégrée, validation visuelle en attente | Carte « Notre prochaine escapade » fond ivoire, accent bleu ardoise, texte personnel, lien « Trouver une idée » vers Visites ; accueil V1.0.9. |
+
+| PAPA-056 | Haute | Développé, recette navigateur en attente | V1.0.10 : « Trouver une idée » ouvre `version-b/tourisme.html` intégré au portail. Catalogue mutualisé Jalberterie en lecture seule, filtres rayon/recherche/catégorie, mosaïque/liste/carte, itinéraires. Vérifier format réel des champs, CORS, performance de chargement, détails/photos/crédits à compléter. |
