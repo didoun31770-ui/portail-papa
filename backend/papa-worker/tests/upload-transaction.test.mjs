@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { uploadAndIndexPhoto } from "../src/upload-transaction.js";
 import { deletePrivatePhoto } from "../src/drive.js";
 const env = { PAPA_DRIVE_ROOT_FOLDER_ID: "PapaPrivateFolder123" };
-const bytes = Uint8Array.from([255,216,255,224,1,2,3,4,5,6,7,8]);
+const bytes = Uint8Array.from([255,216,255,192,0,17,8,0,100,0,200,3,1,17,0,2,17,0,3,17,0,255,217]);
 const albumId = "11111111-1111-4111-8111-111111111111";
 const base = {
   env, albumId, uploaderUid:"father", bytes, declaredType:"image/jpeg",
