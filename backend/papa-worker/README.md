@@ -106,3 +106,7 @@ Le module `src/png-integrity.js` vérifie maintenant la signature PNG, l'ordre I
 ## Contrôle JPEG et EXIF
 
 `src/jpeg-integrity.js` vérifie les limites des segments JPEG avant le premier SOF, refuse les segments tronqués et les en-têtes SOF en double, et limite les segments APP1 portant la signature EXIF à 256 Kio cumulés. Ce contrôle est appliqué avant OAuth/Drive. **Il ne décode pas les pixels, ne garantit pas la présence d'un scan complet et ne supprime pas les données EXIF/GPS**. Les métadonnées peuvent contenir des informations de localisation : définir une politique de confidentialité et une suppression/normalisation des EXIF avant activation des imports.
+
+## Politique provisoire de confidentialité des images
+
+Le module `src/image-privacy.js` applique une politique **de refus** avant OAuth et Drive : JPEG APP1/APP2/APP13, PNG chunks non explicitement autorisés (dont eXIf/tEXt/iTXt), WebP EXIF/XMP/ICCP et autres chunks non autorisés. Aucune métadonnée n'est prétendument effacée : les images concernées sont rejetées. Cela protège contre l'import involontaire de données GPS/identifiantes, mais risque de refuser de nombreuses photos de smartphone ; une normalisation/réencodage contrôlée sera nécessaire pour l'usage réel. Ce contrôle n'équivaut pas à un décodage intégral, et les uploads restent désactivés.
