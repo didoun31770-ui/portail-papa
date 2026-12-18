@@ -221,3 +221,6 @@ Titre « Nos souvenirs » masqué visuellement mais maintenu en h1 accessible. B
 
 ## 18/12/2026 — PAPA-092 météo intégrée à Venir
 Création `version-b/assets/js/visit-forecast.js`, modification `version-b/venir.html` et `version-b/assets/css/home-visit.css`. Prévisions réelles Open-Meteo (5 jours, coordonnées Jalberterie), conditions, probabilité de pluie, min/max ; erreur explicite et lien vers `meteo.html`. Pas de clé API ni de données fictives. Commit GitHub réalisé, **chargement réseau et rendu mobile à vérifier par l'utilisateur**. Calendrier collaboratif toujours en attente d'authentification sécurisée.
+
+## 18/12/2026 — PAPA-093 préparation agenda privé
+Création `version-b/assets/js/visit-proposal.js` ; formulaire intégré à `version-b/venir.html`, CSS `home-visit.css`. Choix arrivée/départ, vérification des dates, texte facultatif, prévisualisation, ouverture WhatsApp avec message préparé (aucun destinataire ni envoi automatique). **Ce n'est pas encore un agenda collaboratif : pas de Firebase, pas de disponibilité connue, pas de sauvegarde.** Réutilisation du calendrier Ispagnac et authentification privée à deux toujours à auditer et développer ; éviter de brancher les règles Ispagnac directement sur Papa. Tests mobile/WhatsApp à valider.
