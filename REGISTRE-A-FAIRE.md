@@ -182,3 +182,5 @@
 | PAPA-107 | Normale | À faire | Retrouver et vérifier les URL publiées des deux livrets d'accueil, puis activer les boutons correspondants sans lien fictif. |
 
 | PAPA-108 | Normale | Correctif V1.0.8 commité ; validation Android en attente | Aérer la page Actualités d'après capture smartphone : marges intérieures, écart entre cartes, identité/logo et boutons. Contrôler absence de débordement et visibilité de la barre fixe. |
+
+| PAPA-109 | Haute | Correctif GitHub commité ; recette Android en attente | Souvenirs : ajout d'un espace de défilement sous les albums (110px + safe-area) pour rendre la dernière rangée visible au-dessus de la barre fixe ; cache CSS actualisé. Vérifier les trois vues et les pages albums sur téléphone. |
