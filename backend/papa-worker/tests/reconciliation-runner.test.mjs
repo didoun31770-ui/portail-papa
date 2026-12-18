@@ -63,3 +63,22 @@ test("scheduled handler is inactive by default",async()=>{
   await worker.scheduled({}, {PAPA_ALBUMS:{get(){called++;},idFromName(){called++;}}}, {waitUntil(){called++;}});
   assert.equal(called,0);
 });
+
+test("already deleted Drive file is idempotently resolved",async()=>{
+  const {store,outcomes}=mockStore([entry]);
+  const result=await reconcileOrphans({env,store,
+    tokenProvider:async()=>({accessToken:"server-token"}),
+    remover:async()=>{throw Error("drive_delete_metadata_failed_404");},
+  });
+  assert.equal(result.removed,1);
+  assert.equal(outcomes[0].removed,true);
+});
+test("unrelated metadata error does not masquerade as success",async()=>{
+  const {store,outcomes}=mockStore([entry]);
+  const result=await reconcileOrphans({env,store,
+    tokenProvider:async()=>({accessToken:"server-token"}),
+    remover:async()=>{throw Error("drive_delete_metadata_failed_403");},
+  });
+  assert.equal(result.failed,1);
+  assert.equal(outcomes[0].removed,false);
+});
