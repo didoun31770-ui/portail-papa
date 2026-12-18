@@ -221,3 +221,5 @@
 | PAPA-127 | Haute | Code initial créé, tests à confirmer | Worker indépendant `backend/papa-worker/src/index.js` : Firebase `atc-portails`, contrôle superadmin/contributor, liste/création d'albums via Durable Object dédié. 9 tests Node ajoutés et workflow CI ; vérifier exécution GitHub Actions et tests d'intégration avant tout déploiement. Photos, commentaires, Drive et compte père restent à implémenter. |
 
 | PAPA-128 | Haute | Tests unitaires réussis ; intégration en attente | GitHub Actions `Papa Worker checks`, run 50320866899, job 155223074189 : 9/9 tests réussis, syntaxe et contrôle absence d'images Base64 réussis. Aucun test Firebase/Cloudflare/Drive réel, aucun déploiement. |
+
+| PAPA-129 | Haute | Tests unitaires réussis ; non déployé | Commentaires d'albums : API lecture/création/suppression, auteur ou superadmin, quota et validations. GitHub Actions run 50321165658 : 12/12 tests Node, syntaxe et absence d'images Base64 réussis. Photos et commentaires par photo, Drive, tests Firebase réels et déploiement restent à faire. |
