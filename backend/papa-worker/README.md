@@ -80,3 +80,9 @@ Le module **ne crée pas** la première autorisation OAuth : elle nécessite une
 `src/reconciliation-runner.js` lit au maximum 10 incidents en attente par passage, renouvelle le jeton OAuth serveur, retente une suppression uniquement dans le dossier Drive Papa et enregistre chaque résultat dans le Durable Object. `scheduled()` du Worker est **désactivé par défaut** : il nécessite `PAPA_RECONCILIATION_ENABLED=true` et un déclencheur cron Cloudflare explicitement configuré (exemple commenté dans `wrangler.toml.example`). Aucun cron réel n'est déployé.
 
 **Points bloquants avant activation :** éviter les traitements concurrents par réservation/lease des incidents ; rendre la suppression idempotente après succès Drive si l'enregistrement du résultat échoue ; vérifier le statut de la file et prévoir une alerte si elle se remplit. Le runner et le cron n'ont été vérifiés qu'avec des simulations.
+
+## Protection des traitements concurrents
+
+La file dispose désormais d'une réservation transactionnelle `/reconciliation/claim` avec un jeton de bail (lease) unique valable cinq minutes. Un second traitement ne peut pas réserver un incident déjà attribué ; si le bail expire, une nouvelle réservation invalide le jeton précédent. Le retraitement considère comme résolu un fichier dont Google Drive confirme l'absence (HTTP 404 lors de la lecture des métadonnées), pour couvrir une suppression réussie dont l'accusé aurait été perdu. Les erreurs 403/5xx restent des échecs.
+
+**Précaution restante :** le bail évite les doubles réservations, mais ne peut pas interrompre une requête Drive déjà lancée après expiration ; une nouvelle exécution pourrait donc agir en parallèle sur le même fichier. Ne pas activer sans test d'intégration de cette situation et supervision des incidents.
