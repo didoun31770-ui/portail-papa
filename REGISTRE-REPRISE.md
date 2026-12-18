@@ -396,3 +396,6 @@ Créé `backend/papa-worker/src/png-integrity.js`, six tests dans `tests/png-int
 
 ## 18/12/2026 — PAPA-151, validation du conteneur WebP
 Ajout `backend/papa-worker/src/webp-integrity.js` et sept tests dans `tests/webp-integrity.test.mjs`. Vérification de la taille RIFF, des chunks et de la charge VP8/VP8L avant OAuth/Drive, via `src/upload.js`. Les fichiers animés sans charge principale sont refusés ; décodage des pixels non réalisé. CI https://github.com/didoun31770-ui/portail-papa/actions/runs/50327123153 en cours à cette étape. Aucun déploiement, route upload désactivée. Prochaine reprise : vérifier CI, intégrer tests de vraies images, renforcer JPEG/EXIF et essais Drive dédiés.
+
+## 18/12/2026 — PAPA-152, CI WebP validée
+Workflow https://github.com/didoun31770-ui/portail-papa/actions/runs/50327123153, job 155244891112 : **116/116 tests réussis**, syntaxe et contrôle Base64 réussis. Validation WebP RIFF intégrée au chemin d'upload, mais pas de décodage complet ni de tests sur un corpus réel. Aucun déploiement, route upload désactivée. Reprise : contrôle JPEG/EXIF et tests réels OAuth/Drive.
