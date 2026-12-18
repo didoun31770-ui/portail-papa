@@ -487,3 +487,9 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Tests locaux : 193 réussis, 0 échec. Bindings : PAPA_ALBUMS, FIREBASE_WEB_API_KEY, PAPA_UPLOAD_ENABLED=false, PAPA_DRIVE_ROOT_FOLDER_ID corrigé.
 - Interface diagnostic Mon compte commitée dans GitHub ; **publication GitHub Pages et test utilisateur encore à vérifier**.
 - Étape suivante : ouvrir Mon compte en forçant actualisation, cliquer « Tester la connexion Google Drive » avec compte superadmin ; consigner réponse OAuth/Drive ; ne pas activer les uploads.
+
+
+### 2026-12-18 — Diagnostic détaillé des autorisations déployé
+- Worker `atc-papa-documents` version `f44b5bfc-30e1-465e-88e0-685c68a4797a` déployé, selon sortie Wrangler fournie.
+- 193 tests sur 193 réussis avant déploiement ; PAPA_UPLOAD_ENABLED=false confirmé.
+- Diagnostic de compte désormais capable de présenter un code de refus non sensible (`reason`) ; cause précise encore inconnue, attendre le prochain test réel sur Mon compte.
