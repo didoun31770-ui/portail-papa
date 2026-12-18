@@ -493,3 +493,10 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Worker `atc-papa-documents` version `f44b5bfc-30e1-465e-88e0-685c68a4797a` déployé, selon sortie Wrangler fournie.
 - 193 tests sur 193 réussis avant déploiement ; PAPA_UPLOAD_ENABLED=false confirmé.
 - Diagnostic de compte désormais capable de présenter un code de refus non sensible (`reason`) ; cause précise encore inconnue, attendre le prochain test réel sur Mon compte.
+
+
+### 2026-12-18 — Correctif diagnostic JWT déployé
+- Version Worker `2d3ae276-e6e0-42ec-9c9e-44858cf5f941` confirmée par sortie Wrangler utilisateur.
+- Correction des échappements d'expressions régulières dans `diagnoseAuthorization` uniquement ; fonction `authorize` inchangée.
+- Tests locaux : 193/193 réussis, `PAPA_UPLOAD_ENABLED=false` confirmé.
+- Prochaine action : test manuel du diagnostic « Mon compte », relever le code exact ; OAuth/Drive pas encore validés.
