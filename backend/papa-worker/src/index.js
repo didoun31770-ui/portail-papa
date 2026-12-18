@@ -1,7 +1,7 @@
 import { refreshPapaDriveAccessToken } from "./oauth.js";
 import { readPrivatePhoto } from "./drive.js";
 import { inspectUploadIntents } from "./upload-intent-recovery.js";
-import { reserveUpload, markUpload, listUploadIntents, closeUpload, pruneClosedUploads } from "./upload-intents.js";
+import { reserveUpload, markUpload, listUploadIntents, closeUpload, pruneClosedUploads, summarizeUploadIntents } from "./upload-intents.js";
 import { publicPhoto, readBoundedPhotoBody } from "./upload-boundary.js";
 import { reconcileOrphans } from "./reconciliation-runner.js";
 import { uploadAndIndexPhoto } from "./upload-transaction.js";
@@ -124,6 +124,13 @@ export class PapaAlbums {
     if (action === "/upload-intents/prune" && request.method === "POST") {
       const result = await pruneClosedUploads(this.state.storage, await request.json());
       return json(result.status, result.status===200 ? {removed:result.removed,retained:result.retained} : {error:result.error}, false);
+    }
+    if (action === "/upload-intents/summary" && request.method === "GET") {
+      const result = await summarizeUploadIntents(this.state.storage);
+      return json(result.status, result.status===200 ? {
+        counts:result.counts,total:result.total,capacity:result.capacity,
+        capacityRemaining:result.capacityRemaining
+      } : {error:result.error}, false);
     }
     if (action === "/upload-intents/list" && request.method === "GET") {
       const result = await listUploadIntents(this.state.storage);
