@@ -37,3 +37,6 @@ Souvenirs propose désormais Liste, Mosaïque et Étendue, avec mémorisation lo
 
 ### Accueil et visite — PAPA-089/090/091
 Développé : accueil réduit à quatre zones, nouvelles pages `venir.html`, `jalberterie.html`, `savignac.html`, navigation Venir interne. Restent à valider les tests visuels et fonctionnels ; WhatsApp direct nécessite confirmation du numéro ; calendrier partagé nécessite architecture sécurisée et vérification Firebase ; liens médias/PDF et livrets à retrouver puis vérifier.
+
+### PAPA-094 — Agenda collaboratif privé
+Audit de réemploi Ispagnac réalisé et documenté dans `docs/PAPA-094-AGENDA-COLLABORATIF.md`. À venir : provisionnement backend isolé, deux identités autorisées, règles Firestore testées, interface calendrier partagée, tests Android/PC. Pas de synchronisation réelle avant validation de sécurité.
