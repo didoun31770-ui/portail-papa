@@ -39,7 +39,7 @@
 | PAPA-027 | Normale | À vérifier | Uniformiser le retour à l'accueil et les liens vers les albums racine ; vérifier les éventuelles limites des APIs et du navigateur. |
 
 | PAPA-028 | Haute | Décision validée, développement à faire | Souvenirs collaboratifs : deux contributeurs authentifiés (père et fils), création/renommage d'albums, ajout de photos et commentaires par photo. |
-| PAPA-029 | Haute | À auditer | Vérifier API et autorisations ATC Documents/Drive avant réutilisation, isoler Portails/Papa et protéger les originaux. |
+| PAPA-029 | Haute | Audit préliminaire, code Worker non localisé | Vérifier API et autorisations ATC Documents/Drive avant réutilisation, isoler Portails/Papa et protéger les originaux. |
 | PAPA-030 | Haute | À développer | Pipeline d'import : original Drive, miniature WebP, affichage optimisé, orientation EXIF, contrôle taille/type, gestion erreurs et doublons. |
 | PAPA-031 | Haute | Galerie tactile développée en B, test navigateur en attente | Galerie responsive et diaporama tactile (chevrons, swipe, compteur, fermeture, légendes, retour à la position). |
 | PAPA-032 | Haute | À développer | Stockage persistant et modération des commentaires par photo, attribution auteur, règles d'accès serveur. |
@@ -47,3 +47,5 @@
 
 | PAPA-034 | Haute | Développé en version B, tests en attente | Page météo indépendante : La Jalberterie et domicile enregistré, conditions actuelles, heures du jour et prévisions 7 jours. |
 | PAPA-035 | Haute | À tester | Géocodage adresse domicile, API Open-Meteo, gestion d'erreur, rendu mobile, cohérence localisation et liens de navigation ; confirmer éventuel troisième bouton. |
+
+| PAPA-036 | Haute | Documenté, intégration en attente | Contrat API et règles de sécurité dans `version-b/CONTRAT-SOUVENIRS.md` ; retrouver code du Worker déployé avant toute activation. |
