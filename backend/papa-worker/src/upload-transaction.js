@@ -6,13 +6,14 @@ import { deletePrivatePhoto } from "./drive.js";
 
 export async function uploadAndIndexPhoto({
   env, albumId, uploaderUid, bytes, declaredType,
-  indexer, checkIndexed, reserveIntent, markIntent, enqueueReconciliation, remover = async ({ env, fileId, fetcher }) => {
+  indexer, checkIndexed, reserveIntent, markIntent, closeIntent, enqueueReconciliation, remover = async ({ env, fileId, fetcher }) => {
     const { accessToken } = await refreshPapaDriveAccessToken(env, { fetcher });
     return deletePrivatePhoto({ fetcher, rootFolderId: env.PAPA_DRIVE_ROOT_FOLDER_ID, accessToken, fileId });
   }, uploader, tokenProvider, fetcher,
 }) {
   if (typeof indexer !== "function" || typeof checkIndexed !== "function" ||
       typeof reserveIntent !== "function" || typeof markIntent !== "function" ||
+      typeof closeIntent !== "function" ||
       typeof remover !== "function")
     throw new Error("photo_index_services_missing");
   // L'album doit être vérifié avant upload par le contrôleur appelant.
@@ -29,8 +30,13 @@ export async function uploadAndIndexPhoto({
   } catch {
     result = { status: 503, error: "index_unavailable" };
   }
-  if (result?.status === 201 && result.photo)
-    return { status: 201, photo: result.photo };
+  if (result?.status === 201 && result.photo) {
+    try {
+      const closure = await closeIntent({fileId:uploaded.driveFileId,status:"indexed"});
+      if(closure?.status===200)return {status:201,photo:result.photo};
+    } catch { /* The photo is indexed; never delete it on journal failure. */ }
+    return {status:503,error:"upload_journal_close_failed",indexed:true};
+  }
   // A lost index response may conceal a successful commit. Never delete on uncertainty.
   let indexStatus;
   try {
@@ -38,9 +44,12 @@ export async function uploadAndIndexPhoto({
   } catch {
     indexStatus = null;
   }
-  if (indexStatus?.indexed === true)
+  if (indexStatus?.indexed === true) {
+    try { await closeIntent({fileId:uploaded.driveFileId,status:"indexed"}); }
+    catch { /* Preserve photo and unresolved journal for later repair. */ }
     return { status: 503, error: "index_commit_uncertain", cleaned: false,
       reconciliationRequired: false, indexed: true };
+  }
   if (indexStatus?.indexed !== false) {
     let queued = false;
     try {
@@ -55,6 +64,8 @@ export async function uploadAndIndexPhoto({
   // Never claim that cleanup succeeded unless the Drive API confirms it.
   try {
     await remover({ env, fileId: uploaded.driveFileId, fetcher });
+    const closure = await closeIntent({fileId:uploaded.driveFileId,status:"deleted"});
+    if(closure?.status!==200)return {status:503,error:"upload_journal_close_failed",cleaned:true};
     return { status: result?.status || 503, error: result?.error || "index_failed", cleaned: true };
   } catch {
     // Never hide an orphan: durable queue registration is mandatory for recovery.
