@@ -90,3 +90,6 @@ Retour utilisateur : logos visibles en 1.0.2 ; les réduire. Anciennes pages cas
 
 ## 18/12/2026 — Bandeau supérieur fixe (1.0.4)
 À la demande de l'utilisateur, `version-b/assets/css/style.css` applique `position:sticky;top:0` au bandeau `.top.wrap`, fond écru semi-opaque, léger flou, taille réduite et priorité d'empilement sous le diaporama. CSS rechargé avec `?v=1.0.4` sur dix pages HTML ; numéro 1.0.4 affiché. Développement commité, pas de test visuel réel. À reprendre : vérifier sur smartphone défilement, barre basse, absence de recouvrement, page albums et diaporama, puis ajuster si besoin.
+
+## 18/12/2026 — Bleu ardoise validé (1.0.5)
+L'utilisateur a explicitement validé la simulation du bloc « Bonjour Papa ! » en bleu ardoise. Intégration dans `version-b/assets/css/style.css` : fond #526B7A, boutons secondaires #3D5666, textes clairs et action principale ivoire. L'accueil recharge CSS via `?v=1.0.5` ; version affichée 1.0.5 sur les dix pages. Validation esthétique de la proposition obtenue ; contrôle du rendu réel après déploiement encore à faire. Ne pas modifier le reste de la charte écrue sans demande.
