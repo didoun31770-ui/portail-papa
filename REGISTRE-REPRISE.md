@@ -456,3 +456,12 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 
 ### Prompt de reprise immédiate
 « Reprends le projet Portail Papa (`didoun31770-ui/portail-papa`) en consultant d'abord `REGISTRE-REPRISE.md` et `REGISTRE-A-FAIRE.md`. Le Worker Cloudflare `atc-papa-documents` est réellement déployé et `/health` confirmé, Durable Object `PAPA_ALBUMS` opérationnel, clé Firebase présente, upload désactivé. L'interface albums privés est déjà sur GitHub et reliée au Worker. Décision validée : utiliser le compte Google ATC Documents existant, avec un dossier Google Drive distinct et privé pour Papa. Termine la configuration OAuth et Drive du Worker Papa sans modifier Ispagnac, puis fais un test réel de deux photos et de leur consultation. Ne redéveloppe pas ce qui existe ; limite les tests aux derniers points indispensables, maintiens les deux registres et respecte l'interdiction Base64. »
+
+
+### 2026-12-18 — Diagnostic Drive OAuth (non déployé)
+- Secrets Cloudflare confirmés par utilisateur : PAPA_GOOGLE_CLIENT_ID, PAPA_GOOGLE_CLIENT_SECRET, PAPA_GOOGLE_REFRESH_TOKEN ; PAPA_DRIVE_ROOT_FOLDER_ID corrigé à partir du lien Drive fourni (casse `...LUivK3...`). Ne jamais consigner les secrets.
+- 404 Google OAuth Playground avant correction d'identifiant ; cause non encore vérifiée après correction.
+- Commit `bf48047316530accb8fadd5236f0b71d8c65f28f` : ajout de `GET /v1/papa/admin/drive-diagnostic` dans `backend/papa-worker/src/index.js`, protégé par Firebase et rôle superadmin, lecture seule. Réponse sans jeton ni ID Drive ; états oauth/drive et code HTTP Drive seulement.
+- État : code GitHub modifié ; **déploiement Cloudflare et tests réels non réalisés** ; `PAPA_UPLOAD_ENABLED=false` à conserver.
+- Prochaine action : vérifier syntaxe/tests, déployer Worker Papa uniquement, tester endpoint avec authentification superadmin ; corriger toute anomalie puis décider activation upload.
+- Prompt de reprise : « Reprends didoun31770-ui/portail-papa, lis REGISTRE-REPRISE.md et REGISTRE-A-FAIRE.md ; vérifie le commit bf480473 et le déploiement effectif du Worker atc-papa-documents ; valide le diagnostic Drive superadmin sans divulguer les secrets ; laisse PAPA_UPLOAD_ENABLED=false jusqu'aux tests. »
