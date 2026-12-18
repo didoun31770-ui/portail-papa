@@ -202,3 +202,5 @@
 | PAPA-117 | Validé en émulateur ; production inchangée | 7 tests réussis, 0 échec | GitHub Actions exécution 50316578644 (18/12/2026) : suite de règles Firestore locale réussie (7/7). L'audit complet, le Worker photos et les essais sur comptes réels restent à faire ; ne pas confondre avec validation de production. |
 
 | PAPA-118 | Haute | Page de connexion développée, recette réelle en attente | `version-b/compte.html` et ressources séparées ; accès depuis Réglages, connexion e-mail/mot de passe ATC Portails, déconnexion, états d'erreur. Google volontairement désactivé pour éviter un compte doublon. Aucune lecture Firestore ni ouverture des souvenirs ; règles de production deny-all. Tester le domaine réel et l'UID du compte. |
+
+| PAPA-119 | En attente de validation réelle | Connexion Firebase e-mail/mot de passe confirmée par utilisateur sur le site ; diagnostic lecture seule du profil Firestore ajouté à `version-b/compte.html` (bouton « Vérifier mes droits Firestore »). Tant que production deny-all, refus attendu. Déploiement des règles testé en émulateur mais non exécuté en production ; ne pas ouvrir les albums. |
