@@ -230,3 +230,6 @@ Audit direct GitHub de `js/sejours-famille.js`, `js/firebase-family-stays.js`, `
 
 ## PAPA-095 — décision validée
 L'utilisateur exclut la gestion des chevauchements. Ne pas reproduire les conflits, avertissements ou règles de priorité du calendrier Ispagnac. Seuls dates valides, propositions, confirmations, WhatsApp et sécurité d'accès restent dans le périmètre. Voir docs/PAPA-094-AGENDA-COLLABORATIF.md.
+
+## PAPA-096 — simplification validée
+Agenda privé à deux, **sans approbation**. Chacun peut créer, modifier, confirmer et supprimer les rendez-vous, deux statuts proposé/confirmé, WhatsApp facultatif. Aucun chevauchement à gérer. Cette décision prévaut sur les exigences d'accord, de conflits et de permissions asymétriques décrites antérieurement. Backend Firebase isolé toujours à réaliser.
