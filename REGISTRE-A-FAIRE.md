@@ -353,3 +353,12 @@
 - [x] Worker déployé version `f44b5bfc-30e1-465e-88e0-685c68a4797a`.
 - [ ] Relancer diagnostic dans Mon compte, relever uniquement le code `reason`.
 - [ ] Corriger la cause vérifiée, sans réduire les contrôles d'accès ni activer l'upload.
+
+
+### PAPA-177 — Diagnostic Firebase après correction JWT
+- **Priorité : haute ; statut : déployé, validation manuelle attendue.**
+- [x] Correction regex de diagnostic, sans changement de la fonction d'autorisation.
+- [x] 193/193 tests réussis.
+- [x] Déploiement Worker version `2d3ae276-e6e0-42ec-9c9e-44858cf5f941`.
+- [ ] Relancer « Tester la connexion Google Drive » depuis Mon compte et relever le message exact.
+- [ ] Valider OAuth et accès au dossier Papa ; uploads toujours désactivés.
