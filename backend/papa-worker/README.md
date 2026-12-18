@@ -90,3 +90,7 @@ La file dispose désormais d'une réservation transactionnelle `/reconciliation/
 ## Requêtes Drive lentes
 
 La suppression compensatoire et la réconciliation utilisent désormais un signal d'abandon par requête Google Drive (`AbortSignal.timeout`, 20 secondes par requête, maximum configurable 60 secondes dans le code). Les deux étapes de suppression — lecture des métadonnées et `DELETE` — sont bornées. Avec un lot de dix incidents, une exécution séquentielle peut encore durer plusieurs minutes ; le bail de cinq minutes doit être confronté à cette durée et aux délais OAuth lors des tests réels. Le signal d'abandon ne prouve pas qu'une suppression distante n'a pas eu lieu ; le prochain passage gère le HTTP 404 comme une suppression déjà effective.
+
+## Contrôle préliminaire des dimensions des photographies
+
+`src/image-dimensions.js` lit les dimensions déclarées dans les structures PNG (IHDR), JPEG (SOF) et WebP (VP8X/VP8L/VP8) avant tout appel OAuth/Drive. Les fichiers sont refusés si leurs dimensions sont nulles, supérieures à 12 000 pixels par côté ou dépassent 40 millions de pixels. Cette lecture ne décode **pas** intégralement les images, ne garantit pas l'intégrité de tous les blocs ni la validité des CRC PNG ; un décodage complet et les contrôles EXIF/miniatures restent nécessaires avant mise en production. La route d'import reste désactivée.
