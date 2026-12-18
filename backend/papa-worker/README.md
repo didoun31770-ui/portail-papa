@@ -30,3 +30,9 @@
 3. Vérifier les refus anonymes, hors groupe, désactivés et les comptes de projets Firebase différents.
 4. Tester création/liste sur deux appareils, puis non-régression Ispagnac.
 5. Seulement après validation, activer les écrans collaboratifs.
+
+## Préparation des photographies (non raccordée)
+
+Le module `src/photos.js` reconnaît les signatures binaires JPEG, PNG et WebP, refuse les déclarations MIME incohérentes et impose une limite initiale de 20 Mio. Il **ne constitue pas** un service d'import : aucun upload Drive, aucun décodage de dimensions, aucune transformation EXIF ou miniature n'est encore disponible. Les tests `tests/photos.test.mjs` portent uniquement sur ces validations élémentaires.
+
+Les tests `tests/auth.test.mjs` simulent Identity Toolkit et Firestore pour vérifier les refus (projet Firebase erroné, jeton expiré, compte inactif, membre absent) et les droits des deux rôles. Ces simulations ne remplacent pas des tests d'intégration réels.
