@@ -369,3 +369,10 @@
 - [x] Diagnostic détaillé d'en-tête déployé : `bc538da8-04d5-4736-8dc5-88f28b87b3a8`.
 - [ ] Refaire « Tester la connexion Google Drive » dans Mon compte, relever uniquement le code d'erreur.
 - [ ] Résoudre l'authentification puis valider OAuth/Drive ; uploads désactivés.
+
+
+### PAPA-179 — Renouvellement du lien de vérification Firebase
+- **Priorité : haute ; statut : code publié, validation utilisateur attendue.**
+- [x] Boutons « Renvoyer un e-mail de vérification » et « Actualiser mon statut » ajoutés à Mon compte.
+- [ ] Confirmer réception et ouverture du nouveau lien, puis statut e-mail vérifié.
+- [ ] Relancer diagnostic Google Drive ; uploads toujours désactivés.
