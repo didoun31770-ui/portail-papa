@@ -233,3 +233,6 @@ L'utilisateur exclut la gestion des chevauchements. Ne pas reproduire les confli
 
 ## PAPA-096 — simplification validée
 Agenda privé à deux, **sans approbation**. Chacun peut créer, modifier, confirmer et supprimer les rendez-vous, deux statuts proposé/confirmé, WhatsApp facultatif. Aucun chevauchement à gérer. Cette décision prévaut sur les exigences d'accord, de conflits et de permissions asymétriques décrites antérieurement. Backend Firebase isolé toujours à réaliser.
+
+## PAPA-097 — nouveau besoin métier validé
+Le calendrier père/fils devra intégrer ultérieurement le flux iCal de réservation Lodgify du pigeonnier pour bloquer les jours incompatibles avec des sorties. Source en lecture seule, lien iCal privé côté serveur, affichage de périodes « indisponible » sans données voyageurs. Règle métier à préciser : toutes les dates réservées ou seulement arrivées/départs. Les conflits avec Lodgify sont à signaler ; toujours aucune gestion de chevauchement entre propositions familiales. Voir `docs/PAPA-094-AGENDA-COLLABORATIF.md`. **Aucune connexion Lodgify effectuée.**
