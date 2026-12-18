@@ -31,7 +31,7 @@ test("recovery marks a found file without deleting it",async()=>{
   const calls=[];
   const store={fetch:async(url,init)=>{
     calls.push(url);
-    if(url.endsWith("/list"))return Response.json({entries:[{intentId,name,status:"reserved"}]});
+    if(url.endsWith("/list"))return Response.json({entries:[{intentId,name,status:"reserved",createdAt:"2026-01-01T00:00:00.000Z"}]});
     assert.equal(JSON.parse(init.body).fileId,file.id);
     return Response.json({marked:true});
   }};
@@ -53,4 +53,23 @@ test("lookup outage leaves intention for later recovery",async()=>{
   const result=await inspectUploadIntents({env:{PAPA_DRIVE_ROOT_FOLDER_ID:rootFolderId},store,
     tokenProvider:async()=>({accessToken}),lookup:async()=>{throw Error("Drive down");}});
   assert.equal(result.failed,1);
+});
+
+test("fresh upload intent is never recovered while upload may be in flight",async()=>{
+  let lookups=0;
+  const store={fetch:async()=>Response.json({entries:[{intentId,name,status:"reserved",createdAt:"2026-12-18T16:00:00.000Z"}]})};
+  const result=await inspectUploadIntents({env:{PAPA_DRIVE_ROOT_FOLDER_ID:rootFolderId},
+    store,now:Date.parse("2026-12-18T16:05:00.000Z"),
+    tokenProvider:async()=>{throw Error("token must not be fetched");},
+    lookup:async()=>{lookups++;return file;}});
+  assert.equal(result.inspected,0);assert.equal(lookups,0);
+});
+test("stale upload intent can be recovered after minimum age",async()=>{
+  const store={fetch:async(url)=>url.endsWith("/list")
+    ?Response.json({entries:[{intentId,name,status:"reserved",createdAt:"2026-12-18T15:00:00.000Z"}]})
+    :Response.json({marked:true})};
+  const result=await inspectUploadIntents({env:{PAPA_DRIVE_ROOT_FOLDER_ID:rootFolderId},
+    store,now:Date.parse("2026-12-18T16:05:00.000Z"),
+    tokenProvider:async()=>({accessToken}),lookup:async()=>file});
+  assert.equal(result.found,1);
 });
