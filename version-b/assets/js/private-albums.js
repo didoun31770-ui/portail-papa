@@ -80,7 +80,7 @@ upload.addEventListener("submit",async event=>{
 });
 commentForm.addEventListener("submit",async event=>{
   event.preventDefault();if(!albumId)return;
-  try{await api("/v1/papa/albums/"+albumId+"/comments",{method:"POST",body:{text:commentText.value.trim()}});
+  try{await api("/v1/papa/albums/"+albumId+"/comments",{method:"POST",body:{body:commentText.value.trim()}});
     commentText.value="";await selectAlbum(albumId);message("Commentaire ajouté.");
   }catch(error){message(error.message);}
 });
