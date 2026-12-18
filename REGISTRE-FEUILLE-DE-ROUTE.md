@@ -28,3 +28,6 @@ Auditer les sources et droits du Worker ATC Documents ; définir un espace Papa 
 
 ### Point d'étape R2 — PAPA-085 (18/12/2026)
 Contrat de sécurité et audit du client Ispagnac documentés dans [docs/PAPA-085-STOCKAGE-PARTAGE.md](docs/PAPA-085-STOCKAGE-PARTAGE.md). **R2 non terminé** : code serveur et droits de déploiement du Worker ATC Documents non identifiés. Ne pas activer les transferts Papa avant contrôle serveur et tests d'accès.
+
+### Ajustement ergonomique — PAPA-086
+Page Souvenirs allégée : un bouton ouvre une fenêtre explicative, aucun panneau de brouillons. Lors de R3, remplacer l'information par le véritable parcours créer/importer, 10 photos max, optimisation automatique silencieuse et animation indiquant les étapes **réelles** pour chaque photo. Aucune simulation d'upload en R1.
