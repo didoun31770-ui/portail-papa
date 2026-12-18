@@ -186,3 +186,5 @@
 | PAPA-109 | Haute | Correctif GitHub commité ; recette Android en attente | Souvenirs : ajout d'un espace de défilement sous les albums (110px + safe-area) pour rendre la dernière rangée visible au-dessus de la barre fixe ; cache CSS actualisé. Vérifier les trois vues et les pages albums sur téléphone. |
 
 | PAPA-110 | Normale | Correctif commité ; recette mobile en attente | Supprimer le bouton redondant « Départ… » de Carburants ; conserver la boîte de choix initiale et le sélecteur d'origine existant. Vérifier recherche domicile et première utilisation. |
+
+| PAPA-111 | Haute | Correctif commité ; recette Android en attente | Pages détaillées Jalberterie/Savignac : dégager le bas des contenus de la barre fixe, pouvoir scroller jusqu'au bouton « Donner mon avis » ; vérifier les deux pages sur smartphone. |
