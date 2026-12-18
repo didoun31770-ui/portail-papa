@@ -102,7 +102,7 @@ export async function findPrivatePhotoByName({fetcher=fetch,rootFolderId,accessT
     throw new Error("invalid_drive_timeout");
   const escaped=name.replace(/'/g,"\\'");
   const query="'"+rootFolderId+"' in parents and name = '"+escaped+"' and trashed = false";
-  const url=API+"?q="+encodeURIComponent(query)+"&fields="+encodeURIComponent("nextPageToken,files(id,name,mimeType,parents,trashed)")+"&page_size=100";
+  const url=API+"?q="+encodeURIComponent(query)+"&fields="+encodeURIComponent("nextPageToken,files(id,name,mimeType,parents,trashed)")+"&pageSize=100";
   const response=await fetcher(url,{headers:{authorization:"Bearer "+accessToken},redirect:"manual",signal:AbortSignal.timeout(timeoutMs)});
   if(!response.ok)throw new Error("drive_lookup_failed_"+response.status);
   const data=await response.json();
