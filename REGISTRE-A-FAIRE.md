@@ -386,3 +386,12 @@
 - [ ] Choisir solution à droits minimaux : sélection Google Picker ou dossier créé par l'application, avec préservation/migration explicite des sous-dossiers existants.
 - [ ] Tester GET dossier puis les transferts contrôlés ; ne pas activer PAPA_UPLOAD_ENABLED avant validation.
 - [ ] Supprimer les deux registres .md de /www public du site ATC en conservant les copies privées.
+
+
+### PAPA-181 — Dossier OAuth Drive créé, vérifications et sécurité
+- **Priorité : haute ; statut : en cours.**
+- [x] POST Drive API avec drive.file : HTTP 200, dossier « Papa - ATC Documents » créé (ID 1Il5mS1lqvo5nIrLGfbYwMLUCw3UKFZsI).
+- [ ] GET nouveau dossier par API et diagnostic Worker après mise à jour de PAPA_DRIVE_ROOT_FOLDER_ID.
+- [ ] Traiter exposition d'un access token Bearer dans la conversation : révoquer autorisation OAuth, générer et enregistrer un nouveau Refresh Token Cloudflare avant activation.
+- [ ] Préserver l'ancien dossier et ses sous-dossiers ; planifier migration contrôlée.
+- [ ] Maintenir PAPA_UPLOAD_ENABLED=false jusqu'à validation de sécurité et transferts.
