@@ -1,0 +1,6 @@
+/* Portail Papa : cache de l'interface uniquement ; données touristiques toujours en réseau. */
+const CACHE="portail-papa-shell-v1";
+const SHELL=["./index.html","./parametres.html","./assets/css/style.css","./assets/js/bottom-nav.js","./assets/js/theme-install.js","./assets/icons/portail-sauge.svg"];
+self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(cache=>Promise.allSettled(SHELL.map(url=>cache.add(url)))).then(()=>self.skipWaiting()))});
+self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("portail-papa-shell-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener("fetch",event=>{const request=event.request;if(request.method!=="GET"||new URL(request.url).origin!==self.location.origin)return;const url=new URL(request.url);if(!url.pathname.startsWith(new URL("./",self.registration.scope).pathname))return;if(!["document","style","script","image"].includes(request.destination))return;event.respondWith(fetch(request).then(response=>{if(response.ok&&response.type==="basic"){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(request,copy)).catch(()=>{})}return response}).catch(()=>caches.match(request).then(cached=>cached||Response.error())))});
