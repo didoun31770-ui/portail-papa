@@ -395,3 +395,13 @@
 - [ ] Traiter exposition d'un access token Bearer dans la conversation : révoquer autorisation OAuth, générer et enregistrer un nouveau Refresh Token Cloudflare avant activation.
 - [ ] Préserver l'ancien dossier et ses sous-dossiers ; planifier migration contrôlée.
 - [ ] Maintenir PAPA_UPLOAD_ENABLED=false jusqu'à validation de sécurité et transferts.
+
+
+### PAPA-182 — Connexion OAuth/Drive validée en production
+- **Priorité : haute ; statut : validation connexion réussie, sécurité restante.**
+- [x] GET nouveau dossier via Drive API : HTTP 200.
+- [x] Variable PAPA_DRIVE_ROOT_FOLDER_ID mise à jour et déployée.
+- [x] Diagnostic réel Mon compte : OAuth réussi, dossier « Papa - ATC Documents » accessible.
+- [ ] Révoquer autorisation Google ATC Documents en raison de la divulgation du Bearer ; émettre un nouveau Refresh Token et le remplacer via Wrangler sans le publier.
+- [ ] Revérifier diagnostic OAuth/Drive après rotation ; contrôler sous-dossiers et essais réels avant activation upload.
+- [ ] Maintenir PAPA_UPLOAD_ENABLED=false ; préserver dossier historique.
