@@ -37,3 +37,32 @@ export async function listUploadIntents(storage){
   const entries=await storage.get("upload-intents")||[];
   return {status:200,entries:entries.filter(x=>x.status==="reserved"||x.status==="uploaded")};
 }
+
+const TERMINAL=new Set(["indexed","deleted"]);
+export async function closeUpload(storage,{fileId,status}){
+  if(!DRIVE.test(fileId)||!TERMINAL.has(status))
+    return {status:400,error:"invalid_upload_closure"};
+  return storage.transaction(async tx=>{
+    const entries=await tx.get("upload-intents")||[];
+    const index=entries.findIndex(e=>e.fileId===fileId);
+    if(index<0)return {status:404,error:"upload_intent_missing"};
+    const previous=entries[index];
+    if(TERMINAL.has(previous.status))
+      return previous.status===status?{status:200,closed:true}:{status:409,error:"terminal_conflict"};
+    if(previous.status!=="uploaded")return {status:409,error:"intent_not_uploaded"};
+    entries[index]={...previous,status,closedAt:new Date().toISOString()};
+    await tx.put("upload-intents",entries);
+    return {status:200,closed:true};
+  });
+}
+export async function pruneClosedUploads(storage,{now=Date.now(),retentionMs=30*24*60*60*1000}={}){
+  if(!Number.isSafeInteger(now)||!Number.isSafeInteger(retentionMs)||
+    retentionMs<7*24*60*60*1000)return {status:400,error:"invalid_retention"};
+  return storage.transaction(async tx=>{
+    const entries=await tx.get("upload-intents")||[];
+    const retained=entries.filter(e=>!TERMINAL.has(e.status)||
+      !Number.isFinite(Date.parse(e.closedAt))||now-Date.parse(e.closedAt)<retentionMs);
+    if(retained.length!==entries.length)await tx.put("upload-intents",retained);
+    return {status:200,removed:entries.length-retained.length,retained:retained.length};
+  });
+}
