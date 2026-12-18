@@ -27,3 +27,6 @@ Publication GitHub Pages et DNS OVH validés par l’utilisateur, HTTPS confirm�
 
 ## Prompt de reprise actualisé
 « Ouvrir REGISTRE-REPRISE.md et REGISTRE-A-FAIRE.md dans didoun31770-ui/portail-papa. Vérifier la branche main et les pages souvenirs publiées, sans modifier les fonctionnalités historiques. Le domaine HTTPS est confirmé. Les trois pages souvenirs sont des structures sans photographies. Retrouver les photos dans Drive Portails/Papa, obtenir sélection et légendes, optimiser les images séparément en WebP et compléter assets/js/souvenirs.js. Contrôler absence de Base64, liens et non-régression avant validation. »
+
+## 18/12/2026 — Préparation des galeries photos V1
+Photos originales vérifiées dans Drive. Sélection retenue : 7 cascade d'Ars et 6 via ferrata. Versions WebP optimisées et script assets/js/souvenirs.js préparés dans le ZIP local `Portail-Papa-Photos-Selection-V1.zip` (7,6 Mo). Contrôle automatique : 13 ressources présentes, absence de Base64/Data URI. **Le ZIP n'a pas encore été transféré dans GitHub : galeries en ligne toujours vides.** La vidéo n'est pas intégrée. Après transfert des fichiers binaires dans `assets/images/souvenirs/`, remplacer `assets/js/souvenirs.js` avec la version du ZIP, puis vérifier les pages et tests de non-régression. Ne pas considérer les images comme publiées avant lecture GitHub et contrôle navigateur.
