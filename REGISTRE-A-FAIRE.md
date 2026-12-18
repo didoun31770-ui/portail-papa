@@ -279,3 +279,5 @@
 | PAPA-156 | Haute | Batterie intégrée multi-format | `tests/image-pipeline.integration.test.mjs` : dix scénarios JPEG/PNG/WebP (fichiers avec/sans métadonnées, CRC, RIFF, MIME), vérification qu'aucun OAuth ni Drive n'est sollicité si rejet. CI 50328306454 à confirmer. Prochain lot : décodage réel, import borné, droits, Drive et essais bout-en-bout. |
 
 | PAPA-157 | Haute | Batterie intégration validée | CI 50328534415, job 155249750180 : **143/143 tests réussis**, dix nouveaux scénarios intégrés ; fixtures WebP corrigées (signature et padding RIFF). À faire : décodage/réencodage réels, import borné, autorisations, essais Google Drive dédiés et UI bout-en-bout. |
+
+| PAPA-158 | Critique | Fuite potentielle d'identifiant Drive corrigée et lecture bornée | `src/upload-boundary.js` : DTO public en liste blanche et lecture streaming plafonnée à 20 Mio, Content-Length facultatif, erreurs de taille ; `src/index.js` raccordé. 7 tests intégration. CI 50329271248 : 150/150 tests réussis. À faire : tests authentification/stockage bout-en-bout et OAuth réel ; route upload toujours désactivée. |
