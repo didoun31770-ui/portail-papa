@@ -39,7 +39,7 @@ test("recovery marks a found file without deleting it",async()=>{
   const result=await inspectUploadIntents({env:{PAPA_DRIVE_ROOT_FOLDER_ID:rootFolderId},store,now:Date.parse("2026-12-18T16:05:00.000Z"),
     tokenProvider:async()=>({accessToken}),
     lookup:async()=>file});
-  assert.deepEqual(result,{inspected:1,found:1,missing:0,failed:0});
+  assert.deepEqual(result,{inspected:1,found:1,missing:0,failed:0,closed:0,unresolved:1});
   assert.equal(calls.length,3);
 });
 test("missing upload is not marked or deleted",async()=>{
@@ -102,4 +102,43 @@ test("index outage never closes recovered journal",async()=>{
     now:Date.parse("2026-12-18T16:05:00Z"),
     tokenProvider:async()=>({accessToken}),lookup:async()=>file});
   assert.equal(result.failed,1);assert.equal(closed,0);
+});
+
+test("already-uploaded indexed file closes without Drive token or lookup",async()=>{
+  const actions=[];
+  const store={fetch:async(url,init)=>{
+    actions.push(url);
+    if(url.endsWith("/list"))return Response.json({entries:[{
+      intentId,name,status:"uploaded",fileId:file.id,createdAt:"2026-01-01T00:00:00Z"}]});
+    if(url.endsWith("/photos/is-indexed"))return Response.json({indexed:true});
+    if(url.endsWith("/close"))return Response.json({closed:true});
+    throw Error("unexpected operation");
+  }};
+  const result=await inspectUploadIntents({env:{},store,now:Date.parse("2026-12-18T16:05:00Z"),
+    tokenProvider:async()=>{throw Error("token must not be fetched");},
+    lookup:async()=>{throw Error("Drive lookup must not run");}});
+  assert.equal(result.closed,1);assert.equal(result.failed,0);
+  assert.equal(actions.length,3);
+});
+test("uploaded but unindexed file remains open for manual investigation",async()=>{
+  const actions=[];
+  const store={fetch:async(url)=>{
+    actions.push(url);
+    if(url.endsWith("/list"))return Response.json({entries:[{
+      intentId,name,status:"uploaded",fileId:file.id,createdAt:"2026-01-01T00:00:00Z"}]});
+    if(url.endsWith("/photos/is-indexed"))return Response.json({indexed:false});
+    throw Error("must not close or delete unindexed file");
+  }};
+  const result=await inspectUploadIntents({env:{},store,now:Date.parse("2026-12-18T16:05:00Z")});
+  assert.equal(result.unresolved,1);assert.equal(result.closed,0);assert.equal(result.failed,0);
+  assert.equal(actions.length,2);
+});
+test("uploaded file with unavailable index stays unresolved",async()=>{
+  const store={fetch:async(url)=>{
+    if(url.endsWith("/list"))return Response.json({entries:[{
+      intentId,name,status:"uploaded",fileId:file.id,createdAt:"2026-01-01T00:00:00Z"}]});
+    return new Response(null,{status:503});
+  }};
+  const result=await inspectUploadIntents({env:{},store,now:Date.parse("2026-12-18T16:05:00Z")});
+  assert.equal(result.failed,1);assert.equal(result.closed,0);
 });
