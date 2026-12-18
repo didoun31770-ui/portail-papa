@@ -54,3 +54,7 @@ Le module **ne crée pas** la première autorisation OAuth : elle nécessite une
 `src/upload.js` relie la validation de signature, le renouvellement OAuth **côté serveur** et l'adaptateur d'upload privé Drive. Elle produit un nom UUID, impose 20 Mio et retourne seulement les métadonnées (jamais le jeton OAuth). Cinq tests couvrent les refus avant appel réseau et la transmission correcte au dossier Papa.
 
 **Ce n'est pas encore une fonctionnalité utilisable :** la chaîne n'est pas raccordée à une route HTTP, aucun dossier Drive réel n'est provisionné, aucun index photo n'est persisté, et aucun mécanisme de reprise/compensation n'existe en cas d'échec après transfert. Il faut ajouter quotas par utilisateur, vérification des dimensions et décodage sécurisé, dédoublonnage, stockage des miniatures et tests d'intégration avant activation.
+
+## Index privé des photos
+
+`src/photo-index.js` ajoute un index transactionnel Durable Object : 500 photos maximum par album et 250 par contributeur/album, unicité des IDs Drive dans un album, métadonnées publiques sans ID Drive. La route authentifiée `GET /v1/papa/albums/:id/photos` consulte cet index. La méthode interne `photos/register` existe dans le Durable Object mais **aucune route publique ne l'appelle** : pas d'ajout de photo possible tant que l'upload réel et sa compensation ne sont pas finalisés. L'index n'est pas encore une base de données de production.
