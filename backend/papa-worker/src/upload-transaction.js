@@ -6,16 +6,19 @@ import { deletePrivatePhoto } from "./drive.js";
 
 export async function uploadAndIndexPhoto({
   env, albumId, uploaderUid, bytes, declaredType,
-  indexer, checkIndexed, enqueueReconciliation, remover = async ({ env, fileId, fetcher }) => {
+  indexer, checkIndexed, reserveIntent, markIntent, enqueueReconciliation, remover = async ({ env, fileId, fetcher }) => {
     const { accessToken } = await refreshPapaDriveAccessToken(env, { fetcher });
     return deletePrivatePhoto({ fetcher, rootFolderId: env.PAPA_DRIVE_ROOT_FOLDER_ID, accessToken, fileId });
   }, uploader, tokenProvider, fetcher,
 }) {
-  if (typeof indexer !== "function" || typeof checkIndexed !== "function" || typeof remover !== "function")
+  if (typeof indexer !== "function" || typeof checkIndexed !== "function" ||
+      typeof reserveIntent !== "function" || typeof markIntent !== "function" ||
+      typeof remover !== "function")
     throw new Error("photo_index_services_missing");
   // L'album doit être vérifié avant upload par le contrôleur appelant.
   const uploaded = await preparePrivatePhotoUpload({
     env, bytes, declaredType, uploader, tokenProvider, fetcher,
+    albumId, uploaderUid, reserveIntent, markIntent,
   });
   let result;
   try {
