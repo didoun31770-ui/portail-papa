@@ -293,8 +293,8 @@ function render(){
  const options={query:$("query").value,category:$("category").value,radius:Number($("radius").value),favoritesOnly:explorerSource!=="family"&&$("favorites").checked,favorites:fav};
  if(!$("dates").hidden){options.from=$("from").value;options.to=$("to").value}
  const sourceRows=personal?sharedRecords():explorerMode&&!agendaMode?(explorerSource==="family"?sharedRecords().filter(r=>!r.location||r.location.distanceKm<=options.radius):tourRecords):records;
- let list=personal?familySelection(sourceRows):familySelection(filterRecords(sourceRows,options).filter(r=>!agendaMode||eventDate(r,agendaFrom,agendaTo)).sort((a,b)=>agendaMode?eventDate(a,agendaFrom,agendaTo).localeCompare(eventDate(b,agendaFrom,agendaTo)):0));if(explorerMode&&!agendaMode&&view!=="map"&&!personal&&!(explorerSource==="family"&&familyTop)){const counts=new Map();for(const e of sharedEntries){if(!counts.has(e.placeId))counts.set(e.placeId,new Set());counts.get(e.placeId).add(e.ownerUid)}list=sortExplorerRows(list,selectedSort(),fav,new Map([...counts].map(([id,uids])=>[id,uids.size])))}visibleRecords=list;drawMap();
- $("count").textContent=(explorerSource==="family"&&familyTop?"Les incontournables de la famille · ":"")+list.length+(agendaMode?" événement(s)":" résultat(s)");
+ let list=personal?familySelection(sourceRows):familySelection(filterRecords(sourceRows,options).filter(r=>!agendaMode||eventDate(r,agendaFrom,agendaTo)).sort((a,b)=>agendaMode?eventDate(a,agendaFrom,agendaTo).localeCompare(eventDate(b,agendaFrom,agendaTo)):0));if(explorerMode&&!agendaMode&&view!=="map"&&!personal&&!(explorerSource==="family"&&familyTop)){const counts=new Map();for(const e of sharedEntries){if(!counts.has(e.placeId))counts.set(e.placeId,new Set());counts.get(e.placeId).add(e.ownerUid)}list=sortExplorerRows(list,selectedSort(),fav,new Map([...counts].map(([id,uids])=>[id,uids.size])))}if(papaTopActive){list=list.filter(r=>fav.has(r.id)).sort((a,b)=>a.label.localeCompare(b.label,"fr"));}visibleRecords=list;drawMap();
+ $("count").textContent=(papaTopActive?"Mes envies de sorties · ":explorerSource==="family"&&familyTop?"Les incontournables de la famille · ":"")+list.length+(agendaMode?" événement(s)":" résultat(s)");
  if(personal){$("count").textContent="Top 10 de "+(sharedProfiles.find(p=>p.uid===personalTopUid)?.firstName||"moi")+" · "+list.length+" lieu(x)"+(!topReady?" · indisponible":view==="map"&&list.some(r=>!r.location)?" · "+list.filter(r=>!r.location).length+" sans coordonnées":"");const leave=el("button","Quitter le Top 10");leave.type="button";leave.className="exit-personal-top";leave.onclick=()=>{personalTopUid="";familyMemberFilter="";mapInitialized=false;updateFamilyControls();render()};$("count").append(leave)}
  photoObserver?.disconnect();$("results").replaceChildren();
  for(const r of list.slice(0,limit)){
@@ -343,7 +343,7 @@ async function expand(){
   const oldSub=$("sub").value,oldTheme=$("theme").value,oldAudience=$("audience").value,oldPets=$("pets").value,oldInternet=$("internet").value;
   categories();refreshFacets();paintShortcuts();
   for(const [id,value] of [["theme",oldTheme],["audience",oldAudience],["pets",oldPets],["internet",oldInternet]])if(!$(id).disabled&&[...$(id).options].some(o=>o.value===value))$(id).value=value;
-  limit=40;render();$("status").textContent="";
+  limit=40;render();$("status").textContent="";papaOpenLinkedFiche();
  }catch(e){if(token===epoch&&request===requestId){if(root.href!==localRoot.href){await load(true);return}$("status").textContent="Erreur de chargement : "+e.message}}
 }
 async function load(forceLocal=false){
@@ -398,13 +398,41 @@ function appendDetailLocation(actions,record,openedFrom){
  if(openedFrom!=="grid"&&openedFrom!=="list")return;
  const center=detailActionIcon(el("button",""),"location","Localiser");center.type="button";center.className="action";center.title="Recentrer la carte Ispagnac sur ce lieu";center.onclick=()=>centerDetailOnMap(record);actions.append(center);
 }
+
+let papaTopActive=false,papaSharedOpened=false;
+function papaShareLink(r){const u=new URL(location.href);u.searchParams.set("zone",document.getElementById("zone").value);u.searchParams.set("fiche",r.id);u.searchParams.delete("v");return u.href}
+function papaShareButton(r){
+ const b=el("button","Partager");b.type="button";b.className="action papa-share";b.setAttribute("aria-label","Partager "+r.label);
+ b.onclick=async()=>{const url=papaShareLink(r),message="Cette sortie pourrait nous plaire : "+r.label+" — "+url;
+ try{if(navigator.share){await navigator.share({title:r.label,text:"Cette sortie pourrait nous plaire : "+r.label,url});return}
+ if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(message);b.textContent="Lien copié";return}
+ window.prompt("Copier ce lien pour partager l’activité :",url)}catch(e){if(e.name!=="AbortError")window.prompt("Copier ce lien pour partager l’activité :",url)}
+ };return b;
+}
+function papaFavoriteButton(r){
+ const b=el("button","");b.type="button";b.className="action papa-favorite";
+ const refresh=()=>{const selected=ownFavorites().has(r.id);b.textContent=selected?"♥ Dans mes favoris":"♡ Ajouter aux favoris";b.setAttribute("aria-pressed",String(selected))};
+ refresh();b.onclick=async()=>{try{await toggleFavorite(r);refresh();render()}catch(e){b.textContent="Favori indisponible"}};return b;
+}
+function papaDetailActions(body,r){
+ if(!r||r.family)return;const wrap=el("div","");wrap.className="actions papa-detail-actions";wrap.append(papaFavoriteButton(r),papaShareButton(r));body.insertBefore(wrap,body.children[1]||null);
+}
+function papaTopSetup(){
+ const b=$("papaTop");if(!b)return;
+ b.onclick=()=>{papaTopActive=!papaTopActive;b.setAttribute("aria-pressed",String(papaTopActive));b.textContent=papaTopActive?"Quitter mon Top":"Mon Top";$("favorites").checked=papaTopActive;limit=40;render();};
+}
+function papaOpenLinkedFiche(){
+ if(papaSharedOpened)return;const id=new URLSearchParams(location.search).get("fiche");if(!id)return;
+ const r=records.find(x=>x.id===id);if(!r)return;papaSharedOpened=true;detail(r);
+}
+
 let detailRevision=0;
 async function detail(r,openedFrom=view){
  const rev=++detailRevision;const stillOpen=()=>rev===detailRevision&&$("detail").open;
  activeFavoriteDetail=null;
  if(r.family){const body=$("body");body.replaceChildren(el("h2",r.label),el("p",r.detail?"Recommandations familiales":"Informations conservées dans les recommandations familiales"));for(const n of r.notes||[])body.append(el("p",String(n.by||"Membre")+" : "+String(n.text||"")));if(!$("detail").open)$("detail").showModal();$("detail").scrollTop=0;const actions=el("div","");actions.className="actions detail-actions";appendDetailLocation(actions,r,openedFrom);if(actions.children.length)body.insertBefore(actions,body.children[1]||null);if(openedFrom!=="top10")mountFavoriteDetail(body,r);return;}
  const body=$("body");body.replaceChildren(el("h2",r.label),el("p","Chargement…"));if(!$("detail").open)$("detail").showModal();$("detail").scrollTop=0;
- try{let data;try{data=await getJSON(new URL(r.detail,base))}catch(e){if(!stillOpen()||base.href===localRoot.href)throw e;data=await getJSON(new URL(r.detail,localRoot))}if(!stillOpen())return;const f=data.normalized;body.replaceChildren(el("h2",r.label),el("p",f.description||f.shortDescription||"Description indisponible"));
+ try{let data;try{data=await getJSON(new URL(r.detail,base))}catch(e){if(!stillOpen()||base.href===localRoot.href)throw e;data=await getJSON(new URL(r.detail,localRoot))}if(!stillOpen())return;const f=data.normalized;body.replaceChildren(el("h2",r.label),el("p",f.description||f.shortDescription||"Description indisponible"));papaDetailActions(body,r);
  for(const p of f.periods||[])body.append(el("p",p.start+" – "+p.end));
  const dateText=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v.split("-").reverse().join("/"): "";
  const periods=(f.openingHoursRaw||[]).map(h=>[dateText(h.validFrom),dateText(h.validThrough)]).filter(p=>p.some(Boolean));
@@ -531,7 +559,7 @@ if(agendaMode){
  bar.append(summary);document.body.append(cal,periods);$("explorerSources").after(bar);setView("grid");
 }
 
-setupSortControl();initShared();
+setupSortControl();papaTopSetup();initShared();
 window.addEventListener('pagehide',()=>stopFamilySession());
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 
