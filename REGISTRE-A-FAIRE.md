@@ -78,3 +78,5 @@
 | PAPA-053 | Normale | Développé, vérification mobile en attente | Supprimer le titre « Carburants et recharge » et son paragraphe d'introduction pour afficher les filtres immédiatement sous le bandeau fixe. Page Carburants V1.0.7. |
 
 | PAPA-054 | Haute | Développé, rendu smartphone à vérifier | Accueil V1.0.8 : encart « Bonjour Papa ! » compact bleu ardoise, deux icônes SVG téléphone (lien tel: autorisé explicitement pour site public) et itinéraire Waze. « Préparer une visite » reste accessible via « Notre prochaine sortie ». |
+
+| PAPA-055 | Normale | Proposition intégrée, validation visuelle en attente | Carte « Notre prochaine escapade » fond ivoire, accent bleu ardoise, texte personnel, lien « Trouver une idée » vers Visites ; accueil V1.0.9. |
