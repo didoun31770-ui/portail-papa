@@ -1,0 +1,35 @@
+// Compensation d'un import Drive si l'index privé échoue.
+// Cette orchestration ne doit être appelée qu'après authentification du membre Papa.
+import { preparePrivatePhotoUpload } from "./upload.js";
+
+export async function uploadAndIndexPhoto({
+  env, albumId, uploaderUid, bytes, declaredType,
+  indexer, remover, uploader, tokenProvider, fetcher,
+}) {
+  if (typeof indexer !== "function" || typeof remover !== "function")
+    throw new Error("photo_index_services_missing");
+  // L'album doit être vérifié avant upload par le contrôleur appelant.
+  const uploaded = await preparePrivatePhotoUpload({
+    env, bytes, declaredType, uploader, tokenProvider, fetcher,
+  });
+  let result;
+  try {
+    result = await indexer({
+      albumId, uploaderUid, driveFileId: uploaded.driveFileId,
+      mimeType: uploaded.mimeType, size: uploaded.size,
+    });
+  } catch {
+    result = { status: 503, error: "index_unavailable" };
+  }
+  if (result?.status === 201 && result.photo)
+    return { status: 201, photo: result.photo };
+  // Never claim that cleanup succeeded unless the Drive API confirms it.
+  try {
+    await remover({ env, fileId: uploaded.driveFileId, fetcher });
+    return { status: result?.status || 503, error: result?.error || "index_failed", cleaned: true };
+  } catch {
+    // Requires an operations alert and a manual/automatic reconciliation queue.
+    return { status: 503, error: "orphan_photo_cleanup_failed", cleaned: false,
+      reconciliationRequired: true };
+  }
+}
