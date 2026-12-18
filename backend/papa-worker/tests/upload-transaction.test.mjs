@@ -9,6 +9,7 @@ const base = {
   env, albumId, uploaderUid:"father", bytes, declaredType:"image/jpeg",
   tokenProvider:async()=>({accessToken:"server-only-access-token"}),
   uploader:async()=>({id:"PrivatePhotoFile123"}),
+  checkIndexed:async()=>({indexed:false}),
 };
 test("successful index does not delete uploaded Drive photo",async()=>{
   let removed=0;
@@ -114,4 +115,35 @@ test("invalid Drive timeout rejects before network",async()=>{
     rootFolderId:env.PAPA_DRIVE_ROOT_FOLDER_ID,
     accessToken:"server-only-access-token",fileId:"PrivatePhotoFile123",timeoutMs:300000,
   }),/invalid_drive_timeout/);
+});
+
+test("lost index response with committed photo never triggers deletion",async()=>{
+  let removed=0;
+  const r=await uploadAndIndexPhoto({...base,
+    indexer:async()=>{throw Error("response_lost");},
+    checkIndexed:async()=>({indexed:true}),
+    remover:async()=>{removed++;},
+  });
+  assert.equal(removed,0);assert.equal(r.indexed,true);
+  assert.equal(r.cleaned,false);
+});
+test("index lookup outage queues incident without deleting",async()=>{
+  let removed=0,recorded;
+  const r=await uploadAndIndexPhoto({...base,
+    indexer:async()=>{throw Error("response_lost");},
+    checkIndexed:async()=>{throw Error("index_down");},
+    enqueueReconciliation:async entry=>{recorded=entry;return {status:201};},
+    remover:async()=>{removed++;},
+  });
+  assert.equal(removed,0);assert.equal(r.queued,true);
+  assert.equal(recorded.reason,"index_check_unavailable");
+});
+test("invalid index response never permits deletion",async()=>{
+  let removed=0;
+  const r=await uploadAndIndexPhoto({...base,
+    indexer:async()=>({status:409,error:"quota"}),
+    checkIndexed:async()=>({indexed:"false"}),
+    remover:async()=>{removed++;},
+  });
+  assert.equal(removed,0);assert.equal(r.reconciliationRequired,true);
 });
