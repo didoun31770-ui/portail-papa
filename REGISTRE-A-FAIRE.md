@@ -344,3 +344,12 @@
 - [ ] Confirmer que le bouton apparaît sur la page Mon compte publiée.
 - [ ] Tester OAuth et accès au dossier Papa en production, diagnostiquer éventuel 403/404.
 - [ ] Maintenir `PAPA_UPLOAD_ENABLED=false`.
+
+
+### PAPA-176 — Résoudre refus Worker sur diagnostic Drive
+- **Priorité : haute ; statut : diagnostic détaillé déployé, test utilisateur attendu.**
+- [x] Diagnostic `reason` ajouté côté Worker et interface.
+- [x] 193/193 tests locaux réussis.
+- [x] Worker déployé version `f44b5bfc-30e1-465e-88e0-685c68a4797a`.
+- [ ] Relancer diagnostic dans Mon compte, relever uniquement le code `reason`.
+- [ ] Corriger la cause vérifiée, sans réduire les contrôles d'accès ni activer l'upload.
