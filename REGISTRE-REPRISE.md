@@ -198,3 +198,6 @@ Audit : Ispagnac `js/family-albums-api.mjs` utilise le Worker `atc-documents.wis
 
 ## 18/12/2026 — Registres de pilotage structurés
 L'utilisateur demande trois registres : idées, reprise et feuille de route. `REGISTRE-REPRISE.md` préexiste et est conservé ; `REGISTRE-IDEES.md` et `REGISTRE-FEUILLE-DE-ROUTE.md` sont créés à la racine du dépôt. `REGISTRE-A-FAIRE.md` reste le registre opérationnel obligatoire. Roadmap R0–R5 : R2 audit Worker ATC Documents / stockage isolé Papa est la priorité ; R3 albums partagés non implémentés. Consulter systématiquement les quatre registres au début de la prochaine reprise. Prompt actualisé disponible dans la feuille de route.
+
+## 18/12/2026 — PAPA-085 audit de sécurité
+Audit du client `ispagnac-demo/js/family-albums-api.mjs` : Worker ATC Documents, Firebase `getIdToken()`, routes `/family/photo-*` ; contrôle client présent mais **ne prouve pas** l'isolation serveur. Recherche des sources Worker dans GitHub connecté infructueuse. Création de `docs/PAPA-085-STOCKAGE-PARTAGE.md` avec contrat d'isolation, autorisations, tests et prompt de reprise. Aucun déploiement serveur, aucun transfert Papa, aucune confirmation de sécurité backend. Prochaine action : retrouver la source du Worker réellement déployé ; ne pas réutiliser les routes Ispagnac sans vérification.
