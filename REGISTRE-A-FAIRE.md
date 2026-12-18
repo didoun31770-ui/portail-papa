@@ -62,3 +62,5 @@
 | PAPA-044 | Haute | À tester | Contrôler l'affichage effectif des deux fichiers WebP historiques, les chemins relatifs depuis /version-b/, le responsive mobile et les contrastes après changement de palette. |
 
 | PAPA-045 | Haute | Développé, vérification publique en attente | Affichage uniforme « Version 1.0.1 » sous PORTAIL PAPA dans le bandeau des huit pages principales de la version de référence ; incrémenter à chaque livraison visible. |
+
+| PAPA-046 | Haute | Correctif commité, test utilisateur en attente | Logos non visibles signalés : fichiers WebP confirmés présents dans GitHub, forçage rechargement CSS/JS des actualités par ?v=1.0.2 ; version 1.0.2 harmonisée sur huit pages. Vérifier affichage réel et réseau si problème persiste. |
