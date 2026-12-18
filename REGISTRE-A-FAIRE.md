@@ -223,3 +223,5 @@
 | PAPA-128 | Haute | Tests unitaires réussis ; intégration en attente | GitHub Actions `Papa Worker checks`, run 50320866899, job 155223074189 : 9/9 tests réussis, syntaxe et contrôle absence d'images Base64 réussis. Aucun test Firebase/Cloudflare/Drive réel, aucun déploiement. |
 
 | PAPA-129 | Haute | Tests unitaires réussis ; non déployé | Commentaires d'albums : API lecture/création/suppression, auteur ou superadmin, quota et validations. GitHub Actions run 50321165658 : 12/12 tests Node, syntaxe et absence d'images Base64 réussis. Photos et commentaires par photo, Drive, tests Firebase réels et déploiement restent à faire. |
+
+| PAPA-130 | Haute | Code et tests ajoutés ; CI en attente | Ajout `backend/papa-worker/tests/auth.test.mjs` (9 cas Firebase simulés), `src/photos.js` (signatures JPEG/PNG/WebP, 20 Mio) et `tests/photos.test.mjs` (7 cas). Workflow CI étendu à tous les fichiers `*.test.mjs` ; exécution 50321655026 encore en file d'attente lors de la vérification. Pas d'upload Drive ni de déploiement. |
