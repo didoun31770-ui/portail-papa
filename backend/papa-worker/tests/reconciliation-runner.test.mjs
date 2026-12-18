@@ -8,6 +8,7 @@ function mockStore(entries){
   const outcomes=[];
   return {outcomes,store:{async fetch(url,init){
     if(url.endsWith("/claim"))return Response.json({entries});
+    if(url.endsWith("/photos/is-indexed"))return Response.json({indexed:false});
     if(url.endsWith("/resolve")){
       const item=JSON.parse(init.body);outcomes.push(item);
       return Response.json({entry:item});
@@ -54,7 +55,7 @@ test("unavailable index stops before Google",async()=>{
     tokenProvider:async()=>{throw Error("should not reach");}}),/list_unavailable/);
 });
 test("failed outcome persistence stops processing",async()=>{
-  const store={async fetch(url){return url.endsWith("/claim")?Response.json({entries:[entry]}):new Response(null,{status:503});}};
+  const store={async fetch(url){return url.endsWith("/claim")?Response.json({entries:[entry]}):url.endsWith("/photos/is-indexed")?Response.json({indexed:false}):new Response(null,{status:503});}};
   await assert.rejects(reconcileOrphans({env,store,tokenProvider:async()=>({accessToken:"server-token"}),
     remover:async()=>true}),/outcome_not_saved/);
 });
@@ -81,4 +82,33 @@ test("unrelated metadata error does not masquerade as success",async()=>{
   });
   assert.equal(result.failed,1);
   assert.equal(outcomes[0].removed,false);
+});
+
+test("indexed photo is never deleted during reconciliation",async()=>{
+  let removed=0;const outcomes=[];
+  const store={async fetch(url,init){
+    if(url.endsWith("/claim"))return Response.json({entries:[entry]});
+    if(url.endsWith("/photos/is-indexed"))return Response.json({indexed:true});
+    if(url.endsWith("/resolve")){outcomes.push(JSON.parse(init.body));return Response.json({});}
+    throw Error("unexpected");
+  }};
+  const result=await reconcileOrphans({env,store,
+    tokenProvider:async()=>({accessToken:"server-token"}),
+    remover:async()=>{removed++;}});
+  assert.equal(removed,0);assert.equal(result.removed,1);
+  assert.equal(outcomes[0].removed,true);
+});
+test("unavailable index check fails closed without deletion",async()=>{
+  let removed=0;const outcomes=[];
+  const store={async fetch(url,init){
+    if(url.endsWith("/claim"))return Response.json({entries:[entry]});
+    if(url.endsWith("/photos/is-indexed"))return new Response(null,{status:503});
+    if(url.endsWith("/resolve")){outcomes.push(JSON.parse(init.body));return Response.json({});}
+    throw Error("unexpected");
+  }};
+  const result=await reconcileOrphans({env,store,
+    tokenProvider:async()=>({accessToken:"server-token"}),
+    remover:async()=>{removed++;}});
+  assert.equal(removed,0);assert.equal(result.failed,1);
+  assert.equal(outcomes[0].error,"photo_index_check_unavailable");
 });
