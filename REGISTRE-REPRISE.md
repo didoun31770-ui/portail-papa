@@ -33,3 +33,6 @@ Photos originales vérifiées dans Drive. Sélection retenue : 7 cascade d'Ars e
 
 ## 18/12/2026 — Liens Drive intégrés
 L'utilisateur a confirmé les deux dossiers partagés en mode « Toute personne disposant du lien — Lecteur ». Liens ajoutés et commités aux pages `souvenirs/cascade-ars.html` et `souvenirs/via-ferrata.html`. Accès anonyme non testé indépendamment. Images WebP encore absentes du dépôt : le connecteur GitHub disponible ne permet pas de transmettre directement les octets du ZIP local. ZIP de livraison disponible dans la conversation, à téléverser via GitHub ; activer ensuite le JS de galerie du ZIP et tester 13 images.
+
+## 18/12/2026 — Galeries activées
+Les 13 images WebP ont été retrouvées dans le dépôt, mais sous `assets/images/assets/images/souvenirs/` (dossier imbriqué lors du téléversement). `assets/js/souvenirs.js` pointe temporairement sur ce chemin existant et affiche les 7+6 photos, chacune avec lien individuel vers l'original Drive. Contrôles de structure GitHub : 13 fichiers non vides, noms attendus, absence d'images Base64 dans le JS. **Contrôle en navigateur réel et vérification de déploiement GitHub Pages encore à faire**. À terme déplacer les fichiers dans `assets/images/souvenirs/` et ajuster le JS de façon atomique. Conserver les liens Drive des albums.
