@@ -67,3 +67,47 @@ test("Durable Object creates an album with server UID", async () => {
   assert.equal(stored[0].creatorUid, "uid-test");
   assert.equal(stored[0].title, "Cascade d'Ars");
 });
+
+test("album comments require an existing album", async () => {
+  const state = { storage: { async get(key) { return key === "albums" ? [] : undefined; } } };
+  const id = "11111111-1111-4111-8111-111111111111";
+  const r = await new PapaAlbums(state).fetch(request("/comments/list", "POST",
+    { "content-type": "application/json" }, JSON.stringify({ albumId: id })));
+  assert.equal(r.status, 404);
+});
+
+test("album comment can be created, listed and removed by its author", async () => {
+  const albumId = "11111111-1111-4111-8111-111111111111";
+  const records = new Map([["albums", [{ id: albumId }]]]);
+  const storage = {
+    async get(k) { return records.get(k); },
+    async transaction(fn) { return fn({ get: async k => records.get(k), put: async (k, v) => records.set(k, v) }); },
+  };
+  const obj = new PapaAlbums({ storage });
+  const post = (action, data) => obj.fetch(request(action, "POST",
+    { "content-type": "application/json" }, JSON.stringify(data)));
+  const created = await post("/comments/create", { albumId, body: "Quel beau souvenir !", uid: "father" });
+  assert.equal(created.status, 201);
+  const { comment } = await created.json();
+  const listed = await post("/comments/list", { albumId });
+  assert.equal((await listed.json()).comments.length, 1);
+  const forbidden = await post("/comments/delete", { albumId, commentId: comment.id, uid: "other", role: "contributor" });
+  assert.equal(forbidden.status, 403);
+  const removed = await post("/comments/delete", { albumId, commentId: comment.id, uid: "father", role: "contributor" });
+  assert.equal(removed.status, 200);
+  assert.equal(records.get("comments:" + albumId).length, 0);
+});
+
+test("superadmin can moderate another author's album comment", async () => {
+  const albumId = "11111111-1111-4111-8111-111111111111";
+  const commentId = "22222222-2222-4222-8222-222222222222";
+  let comments = [{ id: commentId, authorUid: "father" }];
+  const storage = { async transaction(fn) { return fn({
+    async get() { return comments; },
+    async put(key, value) { comments = value; },
+  }); } };
+  const r = await new PapaAlbums({ storage }).fetch(request("/comments/delete", "POST",
+    { "content-type": "application/json" }, JSON.stringify({ albumId, commentId, uid: "admin", role: "superadmin" })));
+  assert.equal(r.status, 200);
+  assert.equal(comments.length, 0);
+});
