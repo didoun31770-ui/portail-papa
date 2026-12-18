@@ -17,7 +17,7 @@ const jpeg=(extras=[])=>Uint8Array.from([255,216,...extras,
   255,192,0,17,8,0,100,0,200,3,1,17,0,2,17,0,3,17,0,255,218]);
 const le=n=>[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];
 const webp=(extras=[])=>{
-  const vp8=[86,80,56,32,...le(13),0,0,0,0x9d,1,0x2a,100,0,50,0,0,0,0];
+  const vp8=[86,80,56,32,...le(13),0,0,0,0x9d,1,0x2a,100,0,50,0,0,0,0,0];
   const body=[87,69,66,80,...vp8,...extras.flat()];
   return Uint8Array.from([82,73,70,70,...le(body.length),...body]);
 };
