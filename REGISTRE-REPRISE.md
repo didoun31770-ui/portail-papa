@@ -21,3 +21,9 @@ Créer un dépôt dédié (pas dans le dépôt privé du pilotage), y déposer l
 
 ## Prompt de reprise
 « Reprendre la publication du Portail Papa à partir de REGISTRE-REPRISE.md et REGISTRE-A-FAIRE.md. Vérifier le dépôt réel et l'état DNS avant modification. Site statique déjà refactorisé sans Base64 graphique ; cible portail.papa.latelierdescuriosites.fr. Ne pas redévelopper les fonctions existantes. Préserver l'original et les ressources séparées. Terminer publication GitHub Pages, OVH, HTTPS, tests navigateur et mises à jour des registres. »
+
+## Évolution du 18/12/2026 — souvenirs
+Publication GitHub Pages et DNS OVH validés par l’utilisateur, HTTPS confirmé OK. Rubrique « Nos moments ensemble » développée : lien depuis index.html, pages souvenirs/index.html, cascade-ars.html, via-ferrata.html et prochaine-sortie.html. CSS dédié assets/css/souvenirs.css, script galerie assets/js/souvenirs.js, albums encore vides. Pas de photos inventées, ni de liens publics directs vers le Drive. Dossiers Drive créés : Portails/Papa/Cascade d'Ars, Via ferrata Saint-Antonin, Prochaine sortie. Tests utilisateur et sélection des photos restent en attente. L’ancien état de publication ci-dessus est historique et remplacé par cette section.
+
+## Prompt de reprise actualisé
+« Ouvrir REGISTRE-REPRISE.md et REGISTRE-A-FAIRE.md dans didoun31770-ui/portail-papa. Vérifier la branche main et les pages souvenirs publiées, sans modifier les fonctionnalités historiques. Le domaine HTTPS est confirmé. Les trois pages souvenirs sont des structures sans photographies. Retrouver les photos dans Drive Portails/Papa, obtenir sélection et légendes, optimiser les images séparément en WebP et compléter assets/js/souvenirs.js. Contrôler absence de Base64, liens et non-régression avant validation. »
