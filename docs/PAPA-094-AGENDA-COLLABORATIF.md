@@ -36,3 +36,6 @@ Date : 18/12/2026. Statut : **audit du code effectué ; backend Papa non déploy
 
 ## Reprise
 « Reprendre PAPA-094 dans didoun31770-ui/portail-papa. Lire REGISTRE-REPRISE.md, REGISTRE-A-FAIRE.md et docs/PAPA-094-AGENDA-COLLABORATIF.md. Auditer l'état GitHub réel. Mettre en place un backend Firebase isolé pour deux participants autorisés ; reprendre uniquement les fonctions et UI pertinentes d'Ispagnac ; vérifier les règles serveur et la non-régression avant d'activer l'agenda partagé. Ne jamais présenter le formulaire WhatsApp comme un agenda synchronisé. »
+
+## Décision utilisateur — simplification
+La gestion des chevauchements est **hors périmètre** du Portail Papa. Ne pas importer `findConflicts`, `overlaps`, les alertes de conflit, les priorités ni les règles d'accord liées aux périodes communes d'Ispagnac. Plusieurs propositions peuvent concerner les mêmes dates sans blocage. Conserver seulement la validation des dates, les statuts proposé/confirmé, les droits d'accès et WhatsApp. Cette décision remplace toute mention précédente demandant des tests ou avertissements de chevauchement.
