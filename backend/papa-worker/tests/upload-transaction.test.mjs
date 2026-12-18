@@ -10,6 +10,8 @@ const base = {
   tokenProvider:async()=>({accessToken:"server-only-access-token"}),
   uploader:async()=>({id:"PrivatePhotoFile123"}),
   checkIndexed:async()=>({indexed:false}),
+  reserveIntent:async()=>({status:201}),
+  markIntent:async()=>({status:200}),
 };
 test("successful index does not delete uploaded Drive photo",async()=>{
   let removed=0;
@@ -146,4 +148,23 @@ test("invalid index response never permits deletion",async()=>{
     remover:async()=>{removed++;},
   });
   assert.equal(removed,0);assert.equal(r.reconciliationRequired,true);
+});
+
+test("failed durable reservation prevents OAuth and Drive upload",async()=>{
+  let called=0;
+  await assert.rejects(uploadAndIndexPhoto({...base,
+    reserveIntent:async()=>({status:503}),
+    tokenProvider:async()=>{called++;return {accessToken:"server-token"};},
+    uploader:async()=>{called++;return {id:"PrivatePhotoFile123"};},
+    indexer:async()=>({status:201,photo:{id:"p"}}),
+  }),/upload_intent_not_reserved/);
+  assert.equal(called,0);
+});
+test("lost journal confirmation stops indexing after upload",async()=>{
+  let indexed=0;
+  await assert.rejects(uploadAndIndexPhoto({...base,
+    markIntent:async()=>({status:503}),
+    indexer:async()=>{indexed++;return {status:201,photo:{id:"p"}};},
+  }),/upload_intent_not_marked/);
+  assert.equal(indexed,0);
 });
