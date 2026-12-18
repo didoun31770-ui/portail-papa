@@ -318,3 +318,6 @@ L'utilisateur a transmis une copie du code compilé Cloudflare `ATC Documents`, 
 
 ## 18/12/2026 — PAPA-125, sauvegarde et durcissement préparé
 Le code ATC Documents 0.6.24 est archivé dans le dépôt privé `didoun31770-ui/atelier-des-curiosites/archives/atc-documents/2026-12-18/`. Audit approfondi : `photos()` et `recipePhotos()` contrôlent l'identité avant accès au cache ; **corrige** la première suspicion de fuite anonyme, non démontrée. Un candidat de durcissement de la façade et un test statique 4/4 sont archivés dans le même dossier ; **aucun déploiement**. Reprise : consulter `AUDIT-INITIAL.md` et `atc-documents-hardening-candidate.js`, préparer service Papa isolé de `ispagnac-famille`, tester les autorisations et la non-régression avant mise en production.
+
+## 18/12/2026 — PAPA-126, architecture backend Papa isolée
+Document `docs/ARCHITECTURE-SOUVENIRS-PAPA.md` créé et `version-b/CONTRAT-SOUVENIRS.md` actualisé : Worker Cloudflare Papa séparé de celui d'Ispagnac, Firebase `atc-portails`, dossier Drive et Durable Object distincts, droits superadmin/contributor, API albums/photos/commentaires, plan de tests et prompt de reprise. **Conception uniquement** : aucune route Papa active, aucune configuration Cloudflare/Firebase/Drive modifiée, aucune photo déplacée. Reprendre par implémentation du Worker Papa et tests, sans changer Ispagnac.
