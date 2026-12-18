@@ -1,4 +1,4 @@
-import {photoIssue,photoMime,optimizePhoto,BATCH_MAX} from "./photo-optimize.mjs";
+import {photoIssue,photoMime,BATCH_MAX} from "./photo-optimize.mjs";
 const host=document.querySelector(".album-actions");
 if(host){
 const panel=document.createElement("section");panel.className="photo-prepare";
