@@ -513,3 +513,11 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - L'utilisateur indique que le premier lien de vérification a expiré.
 - Ajout dans `version-b/compte.html` et `version-b/assets/js/account.js` des actions Firebase `sendEmailVerification`, `reload` et rafraîchissement du jeton, sans toucher aux permissions.
 - Déploiement GitHub effectué ; validation navigateur utilisateur et envoi réel en attente. Upload toujours désactivé.
+
+### 2026-12-18 — OAuth production validé, dossier Drive inaccessible
+- Utilisateur a vérifié son e-mail Firebase ; session superadmin et diagnostic opérationnels.
+- Google Cloud ATC Services : Branding complété, site public latelierdescuriosites.fr et politique de confidentialité publiés, OAuth passé du mode Test au mode Production.
+- Nouveau Refresh Token émis après publication et enregistré dans le secret Cloudflare PAPA_GOOGLE_REFRESH_TOKEN ; **aucune valeur secrète consignée**.
+- Test réel Mon compte : « OAuth réussi, mais accès Drive non validé (HTTP 404). » Donc rafraîchissement OAuth OK, mais dossier existant Papa non accessible à ce client avec la portée drive.file ; cause probable : dossier préexistant non créé/ouvert par l'application (ou identité/ID), non encore prouvée.
+- Prochaine action : vérifier accès au dossier avec même identité et portée, puis privilégier un dossier créé par l'application via Drive API (ou accès explicitement accordé par Google Picker) sans élargir à drive global sans consentement. Préserver dossiers/photos existants et vérifier toute migration avant modification.
+- PAPA_UPLOAD_ENABLED=false ; ne pas relancer OAuth ni toucher Ispagnac. Prompt : « Reprends Portail Papa, lis les deux registres ; OAuth Google en production et secret refresh actualisé ; diagnostic Drive OAuth OK mais HTTP 404 sur dossier Papa. Résoudre l'accès drive.file au dossier sans secrets ni élargissement injustifié, garder upload désactivé et préserver les dossiers existants. »
