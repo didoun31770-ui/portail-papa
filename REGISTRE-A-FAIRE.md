@@ -229,3 +229,5 @@
 | PAPA-131 | Haute | Module Drive créé, tests CI en attente | `backend/papa-worker/src/drive.js` : adaptateur upload multipart et lecture privée avec vérification d'appartenance au dossier Papa ; neuf tests simulés dans `tests/drive.test.mjs`. CI run 50321972234 lancée, résultat à vérifier. Fournisseur OAuth Papa, dossier réel, intégration routes, index atomique, miniatures et tests réels non réalisés. |
 
 | PAPA-132 | Haute | Tests simulés validés | CI GitHub Actions run 50321972234, job 155226892763 : **37/37 tests réussis**, syntaxe et contrôle Base64 réussis. Restent OAuth réel, Drive privé, upload et lecture intégrés, miniatures, commentaires par photo et tests réels. |
+
+| PAPA-133 | Haute | Module OAuth préparé ; tests simulés réussis | `backend/papa-worker/src/oauth.js` : renouvellement jeton Google Drive via credentials Papa dédiés, sans secrets committés ; 7 tests `tests/oauth.test.mjs`. CI run 50322218221 : 44/44 tests réussis, syntaxe et contrôle Base64 réussis. Autorisation OAuth initiale, secrets Cloudflare, dossier Drive réel, branchement upload et déploiement toujours à faire. |
