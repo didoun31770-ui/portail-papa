@@ -81,3 +81,6 @@ Demande utilisateur : version B trop terne, réutiliser les logos historiques et
 
 ## 18/12/2026 — Version visible dans l'en-tête
 À la demande de l'utilisateur, sous « PORTAIL PAPA », affichage uniforme de « Version 1.0.1 » sur les huit pages HTML principales de `version-b/` (accueil, carburants, météo, paramètres, actualités, souvenirs, visites, remarques). Ce numéro est un repère de livraison, pas une preuve de test fonctionnel. Penser à l'incrémenter sur chaque livraison, idéalement via une source commune ultérieurement. Contrôle de propagation GitHub Pages et navigateur encore à effectuer.
+
+## 18/12/2026 — Logos absents sur appareil utilisateur
+Signalement : logos Jalberterie et Savignac-Mona non visibles malgré intégration dynamique via `version-b/assets/js/news.js`. Vérification GitHub : `assets/images/jal-logo.webp` et `assets/images/sav-logo.webp` existent bien comme fichiers binaires. Hypothèse de cache JS/CSS ; ajout de suffixes de version `?v=1.0.2` sur les références CSS/JS dans accueil et actualités, numéro de version 1.0.2 synchronisé sur huit pages. Aucun test visuel réel réalisé ; si logos toujours absents, examiner réseau, chargement JS et DOM des cartes avant autre correction.
