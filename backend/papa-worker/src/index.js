@@ -1,3 +1,4 @@
+import { inspectUploadIntents } from "./upload-intent-recovery.js";
 import { reserveUpload, markUpload, listUploadIntents } from "./upload-intents.js";
 import { publicPhoto, readBoundedPhotoBody } from "./upload-boundary.js";
 import { reconcileOrphans } from "./reconciliation-runner.js";
@@ -187,9 +188,14 @@ export class PapaAlbums {
 export default {
   async scheduled(_event, env, ctx) {
     // Opt-in only. Never run on the Ispagnac Worker.
-    if (env.PAPA_RECONCILIATION_ENABLED !== "true" || !env.PAPA_ALBUMS) return;
+    if (!env.PAPA_ALBUMS) return;
+    const reconcile = env.PAPA_RECONCILIATION_ENABLED === "true";
+    const inspect = env.PAPA_INTENT_RECOVERY_ENABLED === "true";
+    if (!reconcile && !inspect) return;
     const store = env.PAPA_ALBUMS.get(env.PAPA_ALBUMS.idFromName("papa-albums-v1"));
-    ctx.waitUntil(reconcileOrphans({ env, store }));
+    // Independent opt-in switches: neither recovery mode is enabled by default.
+    if (inspect) ctx.waitUntil(inspectUploadIntents({ env, store }));
+    if (reconcile) ctx.waitUntil(reconcileOrphans({ env, store }));
   },
   async fetch(request, env) {
     const url = new URL(request.url);
