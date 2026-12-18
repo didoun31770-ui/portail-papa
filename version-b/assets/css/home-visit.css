@@ -22,3 +22,9 @@
 .visit-forecast-day{display:grid;grid-template-columns:85px minmax(0,1fr) auto;align-items:center;gap:7px;border-bottom:1px solid var(--line);padding:7px 0;font-size:12px}
 .visit-forecast-day strong{font-size:12px}.visit-forecast-day span{color:var(--muted);min-width:0}.visit-forecast-day b{font-size:12px;white-space:nowrap}
 @media(max-width:420px){.visit-forecast-day{grid-template-columns:70px minmax(0,1fr);gap:3px 7px}.visit-forecast-day b{grid-column:2;grid-row:2}}
+
+.visit-proposal{display:grid;gap:11px}.visit-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.visit-proposal label{display:grid;gap:5px;font-weight:650;font-size:13px}.visit-proposal input,.visit-proposal textarea{width:100%;min-width:0;background:white;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}
+.visit-proposal .visit-button{justify-self:start;cursor:pointer}.visit-proposal .visit-button:disabled{opacity:.5;cursor:not-allowed}
+.visit-preview{background:#f1ead9;border-radius:10px;padding:9px 12px;font-size:13px}.visit-preview:empty{display:none}
+@media(max-width:420px){.visit-dates{grid-template-columns:1fr}}
