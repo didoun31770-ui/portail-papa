@@ -192,3 +192,5 @@
 | PAPA-112 | Haute | Correctif commité ; recette Android en attente | Venir me voir : même dégagement bas de page que les deux domaines pour voir complètement météo et itinéraires au-dessus de la barre fixe. |
 
 | PAPA-113 | Normale | Nettoyage commité ; vérification visuelle en attente | Supprimer les pieds de page « Version B expérimentale » dans Météo et Remarques ; retirer les mentions « Version B » des en-têtes Venir/Jalberterie/Savignac et du titre HTML accueil. Conserver les pieds de page informatifs. Audit des pages HTML principales réalisé, autres chemins secondaires à vérifier si nécessaire. |
+
+| PAPA-114 | Haute | Conception documentée ; implémentation et tests en attente | ATC Portails : compte administrateur créé dans Authentication et users/{uid} (superadmin, active), règles Firestore toujours deny-all. Contrat de droits par portail dans docs/ATC-PORTAILS-AUTORISATIONS.md. Préparer règles, émulateur, Worker, liaison Google et non-régression avant activation. |
