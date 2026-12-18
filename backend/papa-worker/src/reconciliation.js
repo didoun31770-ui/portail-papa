@@ -29,7 +29,7 @@ export async function listPendingOrphans(storage, limit = 50) {
   const queue = await storage.get("orphan-queue") || [];
   return { status: 200, entries: queue.filter(x => x.status === "pending").slice(0, limit) };
 }
-export async function recordOrphanOutcome(storage, { fileId, removed, error = null }) {
+export async function recordOrphanOutcome(storage, { fileId, removed, error = null, leaseToken = null }) {
   if (!safeId(fileId) || typeof removed !== "boolean" ||
       (!removed && (typeof error !== "string" || error.length < 1 || error.length > 200)))
     return { status: 400, error: "invalid_reconciliation_result" };
@@ -38,15 +38,39 @@ export async function recordOrphanOutcome(storage, { fileId, removed, error = nu
     const index = queue.findIndex(x => x.fileId === fileId);
     if (index < 0) return { status: 404, error: "entry_not_found" };
     const entry = queue[index];
-    if (entry.status !== "pending") return { status: 409, error: "already_resolved" };
+    if (entry.status !== "pending" && entry.status !== "leased") return { status: 409, error: "already_resolved" };
+    if (entry.status === "leased" && (typeof leaseToken !== "string" || leaseToken !== entry.leaseToken))
+      return { status: 409, error: "lease_mismatch" };
     const attempts = entry.attempts + 1;
     const updated = {
       ...entry, attempts, lastError: removed ? null : error,
       status: removed ? "resolved" : attempts >= MAX_ATTEMPTS ? "manual_review" : "pending",
       updatedAt: new Date().toISOString(),
+      leaseToken: null, leaseUntil: null,
     };
     queue[index] = updated;
     await tx.put("orphan-queue", queue);
     return { status: 200, entry: updated };
+  });
+}
+
+const LEASE_MS = 5 * 60 * 1000;
+export async function claimPendingOrphans(storage, { limit = 10, now = Date.now() } = {}) {
+  if (!Number.isSafeInteger(limit) || limit < 1 || limit > 50 ||
+      !Number.isSafeInteger(now) || now < 0)
+    return { status: 400, error: "invalid_claim" };
+  return storage.transaction(async tx => {
+    const queue = await tx.get("orphan-queue") || [];
+    const selected = [];
+    const updated = queue.map(entry => {
+      if (selected.length >= limit || !["pending", "leased"].includes(entry.status) ||
+          (entry.status === "leased" && entry.leaseUntil > now)) return entry;
+      const leaseToken = crypto.randomUUID();
+      const leased = { ...entry, status: "leased", leaseToken, leaseUntil: now + LEASE_MS };
+      selected.push({ fileId: entry.fileId, leaseToken });
+      return leased;
+    });
+    if (selected.length) await tx.put("orphan-queue", updated);
+    return { status: 200, entries: selected };
   });
 }
