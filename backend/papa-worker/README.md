@@ -7,12 +7,15 @@
 - `GET /health` : diagnostic public, sans données personnelles.
 - `GET /v1/papa/albums` : liste des albums après authentification Firebase `atc-portails` et vérification des droits.
 - `POST /v1/papa/albums` : création d'album (titre validé), après les mêmes contrôles.
+- `GET /v1/papa/albums/:id/comments` : lire les commentaires d'un album existant.
+- `POST /v1/papa/albums/:id/comments` : publier un commentaire de 1 à 1 000 caractères.
+- `DELETE /v1/papa/albums/:id/comments/:commentId` : supprimer son commentaire ; superadmin peut modérer.
 - `PapaAlbums` : Durable Object SQLite distinct, index d'albums uniquement, limite de 100.
 - Les requêtes anonymes et comptes non membres sont refusés ; rôle `superadmin` global ou `contributor` Papa actif.
 
 ## Limites et prérequis
 
-- Aucun accès Google Drive, photo ou commentaire n'est encore implémenté.
+- Les commentaires **d'albums** sont implémentés en préparation (liste, création, suppression par auteur ou superadmin). Les commentaires **de photographies**, l'accès Google Drive et les photos ne sont pas encore implémentés.
 - `wrangler.toml.example` est une configuration **d'exemple**, pas une configuration de production.
 - `FIREBASE_WEB_API_KEY` doit correspondre à `atc-portails`. La clé Web Firebase est publique, mais les secrets OAuth Drive ne doivent jamais être committés.
 - CORS autorise actuellement uniquement l'origine GitHub Pages `https://didoun31770-ui.github.io`. Avant domaine personnalisé, ajouter la nouvelle origine de manière explicite et testée ; CORS n'est pas une autorisation.
