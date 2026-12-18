@@ -1,0 +1,74 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { uploadAndIndexPhoto } from "../src/upload-transaction.js";
+import { deletePrivatePhoto } from "../src/drive.js";
+const env = { PAPA_DRIVE_ROOT_FOLDER_ID: "PapaPrivateFolder123" };
+const bytes = Uint8Array.from([255,216,255,224,1,2,3,4,5,6,7,8]);
+const albumId = "11111111-1111-4111-8111-111111111111";
+const base = {
+  env, albumId, uploaderUid:"father", bytes, declaredType:"image/jpeg",
+  tokenProvider:async()=>({accessToken:"server-only-access-token"}),
+  uploader:async()=>({id:"PrivatePhotoFile123"}),
+};
+test("successful index does not delete uploaded Drive photo",async()=>{
+  let removed=0;
+  const r=await uploadAndIndexPhoto({...base,
+    indexer:async()=>({status:201,photo:{id:"photo1"}}),
+    remover:async()=>{removed++;},
+  });
+  assert.equal(r.status,201);
+  assert.equal(removed,0);
+});
+test("failed index triggers Drive cleanup",async()=>{
+  let removed=0;
+  const r=await uploadAndIndexPhoto({...base,
+    indexer:async()=>({status:409,error:"photo_quota"}),
+    remover:async({fileId})=>{assert.equal(fileId,"PrivatePhotoFile123");removed++;},
+  });
+  assert.equal(r.status,409);
+  assert.equal(r.cleaned,true);
+  assert.equal(removed,1);
+});
+test("index exception triggers cleanup",async()=>{
+  const r=await uploadAndIndexPhoto({...base,
+    indexer:async()=>{throw Error("storage_down");},
+    remover:async()=>true,
+  });
+  assert.equal(r.status,503);
+  assert.equal(r.cleaned,true);
+});
+test("failed cleanup reports reconciliation requirement",async()=>{
+  const r=await uploadAndIndexPhoto({...base,
+    indexer:async()=>({status:409,error:"quota"}),
+    remover:async()=>{throw Error("drive_down");},
+  });
+  assert.equal(r.reconciliationRequired,true);
+  assert.equal(r.cleaned,false);
+});
+test("invalid image never calls index or remover",async()=>{
+  let called=0;
+  await assert.rejects(uploadAndIndexPhoto({...base,declaredType:"image/png",
+    indexer:async()=>{called++;},
+    remover:async()=>{called++;},
+  }),/image_signature/);
+  assert.equal(called,0);
+});
+test("Drive deletion requires membership in Papa folder",async()=>{
+  let count=0;
+  const fetcher=async()=>{count++;return new Response(JSON.stringify({parents:["OtherFolder12345"]}),{status:200});};
+  await assert.rejects(deletePrivatePhoto({fetcher,rootFolderId:env.PAPA_DRIVE_ROOT_FOLDER_ID,
+    accessToken:"server-only-access-token",fileId:"PrivatePhotoFile123"}),/outside_papa/);
+  assert.equal(count,1);
+});
+test("Drive deletion after parent verification expects HTTP 204",async()=>{
+  let count=0;
+  const fetcher=async(url,init)=>{
+    count++;
+    if(count===1)return new Response(JSON.stringify({parents:[env.PAPA_DRIVE_ROOT_FOLDER_ID]}),{status:200});
+    assert.equal(init.method,"DELETE");
+    return new Response(null,{status:204});
+  };
+  assert.equal(await deletePrivatePhoto({fetcher,rootFolderId:env.PAPA_DRIVE_ROOT_FOLDER_ID,
+    accessToken:"server-only-access-token",fileId:"PrivatePhotoFile123"}),true);
+  assert.equal(count,2);
+});
