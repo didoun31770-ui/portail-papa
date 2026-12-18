@@ -69,7 +69,7 @@ try {
       const result = await response.json();
       if (!response.ok) {
         driveStatus.textContent = response.status === 403
-          ? 'Accès refusé par le Worker (' + (result.error || 'HTTP 403') + ').'
+          ? 'Accès refusé par le Worker (' + (result.reason || result.error || 'HTTP 403') + ').'
           : 'Diagnostic indisponible (HTTP ' + response.status + ').';
       } else if (result.oauth === 'ok' && result.drive === 'ok') {
         driveStatus.textContent = 'Connexion OAuth réussie. Dossier Drive accessible : ' + (result.folderName || 'Papa') + '.';
