@@ -36,3 +36,9 @@
 Le module `src/photos.js` reconnaît les signatures binaires JPEG, PNG et WebP, refuse les déclarations MIME incohérentes et impose une limite initiale de 20 Mio. Il **ne constitue pas** un service d'import : aucun upload Drive, aucun décodage de dimensions, aucune transformation EXIF ou miniature n'est encore disponible. Les tests `tests/photos.test.mjs` portent uniquement sur ces validations élémentaires.
 
 Les tests `tests/auth.test.mjs` simulent Identity Toolkit et Firestore pour vérifier les refus (projet Firebase erroné, jeton expiré, compte inactif, membre absent) et les droits des deux rôles. Ces simulations ne remplacent pas des tests d'intégration réels.
+
+## Adaptateur Drive privé (non raccordé)
+
+`src/drive.js` prépare l'upload multipart et la lecture privée Google Drive. Il exige un dossier racine Papa validé, des noms de fichiers générés côté serveur et un jeton OAuth **fourni par un composant serveur de confiance**. Avant lecture, il vérifie que le fichier appartient au dossier Papa ; aucune permission de partage public n'est créée. Les tests `tests/drive.test.mjs` simulent l'API Google Drive ; ils ne prouvent pas qu'un compte OAuth réel dispose des droits requis.
+
+**Important :** ce module n'est pas encore appelé par les routes publiques du Worker. Il ne contient aucun fournisseur OAuth, aucune gestion de renouvellement de jeton, aucun endpoint upload photo et aucune miniature. Ne jamais transmettre de jeton depuis le navigateur. Avant intégration, imposer la validation binaire `src/photos.js`, un mécanisme d'index atomique, le contrôle des dimensions et les protections anti-doublons.
