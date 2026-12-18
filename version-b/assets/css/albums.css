@@ -30,3 +30,11 @@
 .album-list[data-view=grid] .album-card .thumbs button{display:none;width:100%;aspect-ratio:4/3}
 .album-list[data-view=grid] .album-card .thumbs button:first-child{display:block}
 @media(max-width:420px){.souvenirs-toolbar{gap:7px}.souvenirs-toolbar h1{font-size:19px}.souvenirs-toolbar .album-actions button{font-size:12px;padding:9px 10px}.album-views button{padding:8px 9px}}
+
+/* Barre unique : trois vues à gauche, création à droite. */
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.souvenirs-toolbar{margin:12px 0 14px;gap:8px;flex-wrap:nowrap;min-width:0}
+.souvenirs-toolbar .album-views{justify-content:flex-start;gap:5px;margin:0;min-width:0}
+.souvenirs-toolbar .album-views button{width:43px;height:42px;padding:0;display:grid;place-items:center;font-size:23px;line-height:1;flex:0 0 auto}
+.souvenirs-toolbar .album-actions button{height:42px;padding:0 14px;white-space:nowrap;font-size:14px}
+@media(max-width:380px){.souvenirs-toolbar .album-views button{width:39px;height:40px}.souvenirs-toolbar .album-actions button{height:40px;padding:0 10px;font-size:13px}}
