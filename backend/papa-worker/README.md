@@ -48,3 +48,9 @@ Les tests `tests/auth.test.mjs` simulent Identity Toolkit et Firestore pour vér
 `src/oauth.js` prépare le renouvellement du jeton d'accès Google Drive à partir d'un refresh token propre au Portail Papa. Variables **Cloudflare secrètes** : `PAPA_GOOGLE_CLIENT_ID`, `PAPA_GOOGLE_CLIENT_SECRET`, `PAPA_GOOGLE_REFRESH_TOKEN` ; variable de configuration `PAPA_DRIVE_ROOT_FOLDER_ID`. Ne pas recopier le refresh token ni les secrets d'Ispagnac. Le compte Google doit autoriser le scope minimal `drive.file` et avoir créé ou autorisé le dossier racine Papa ; un dossier créé manuellement hors périmètre de l'application peut ne pas être accessible avec `drive.file`.
 
 Le module **ne crée pas** la première autorisation OAuth : elle nécessite une procédure interactive Google, à documenter et effectuer uniquement lors de l'installation. Il ne contient pas de credentials réels. Aucun endpoint public ne doit accepter ou exposer ces secrets. Les tests simulent l'endpoint de renouvellement ; ils ne prouvent pas que Google délivrera un jeton réel.
+
+## Chaîne d'import (préparation hors ligne)
+
+`src/upload.js` relie la validation de signature, le renouvellement OAuth **côté serveur** et l'adaptateur d'upload privé Drive. Elle produit un nom UUID, impose 20 Mio et retourne seulement les métadonnées (jamais le jeton OAuth). Cinq tests couvrent les refus avant appel réseau et la transmission correcte au dossier Papa.
+
+**Ce n'est pas encore une fonctionnalité utilisable :** la chaîne n'est pas raccordée à une route HTTP, aucun dossier Drive réel n'est provisionné, aucun index photo n'est persisté, et aucun mécanisme de reprise/compensation n'existe en cas d'échec après transfert. Il faut ajouter quotas par utilisateur, vérification des dimensions et décodage sécurisé, dédoublonnage, stockage des miniatures et tests d'intégration avant activation.
