@@ -1,5 +1,5 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendEmailVerification } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const config = Object.freeze({
   apiKey: 'AIzaSyC3Cj3MqyD5ADHGhZBBw0utW_b73KgmDCY',
@@ -13,6 +13,10 @@ const status = document.getElementById('account-status');
 const form = document.getElementById('account-form');
 const logout = document.getElementById('account-logout');
 const identity = document.getElementById('account-identity');
+const emailVerification = document.getElementById('email-verification');
+const emailVerificationStatus = document.getElementById('email-verification-status');
+const emailVerificationSend = document.getElementById('email-verification-send');
+const emailVerificationRefresh = document.getElementById('email-verification-refresh');
 const submit = document.getElementById('account-submit');
 const diagnostic = document.getElementById('firestore-diagnostic');
 const firestoreStatus = document.getElementById('firestore-status');
@@ -37,6 +41,35 @@ try {
   const auth = getAuth(app);
   const db = getFirestore(app);
   let currentUser = null;
+  emailVerificationSend.addEventListener('click', async () => {
+    if (!currentUser || currentUser.emailVerified) return;
+    emailVerificationSend.disabled = true;
+    emailVerificationStatus.textContent = 'Envoi du nouveau lien en cours…';
+    try {
+      await sendEmailVerification(currentUser);
+      emailVerificationStatus.textContent = 'Nouveau lien envoyé à ton adresse e-mail. Vérifie aussi les courriers indésirables, puis clique sur « Actualiser mon statut ».';
+    } catch (error) {
+      emailVerificationStatus.textContent = error?.code === 'auth/too-many-requests'
+        ? 'Trop de demandes. Patiente avant de demander un autre e-mail.'
+        : 'Envoi impossible (' + (error?.code || 'erreur réseau') + ').';
+    } finally { emailVerificationSend.disabled = false; }
+  });
+  emailVerificationRefresh.addEventListener('click', async () => {
+    if (!currentUser) return;
+    emailVerificationRefresh.disabled = true;
+    try {
+      await currentUser.reload();
+      await currentUser.getIdToken(true);
+      const verified = currentUser.emailVerified;
+      emailVerification.hidden = verified;
+      emailVerificationStatus.textContent = verified
+        ? 'Adresse e-mail vérifiée. Tu peux relancer le diagnostic Google Drive.'
+        : 'Adresse encore non vérifiée. Ouvre le lien reçu par e-mail, puis réessaie.';
+      status.textContent = verified ? 'Adresse e-mail vérifiée. Connexion active.' : 'Connexion active ; vérification de l’adresse e-mail en attente.';
+    } catch (error) {
+      emailVerificationStatus.textContent = 'Actualisation impossible (' + (error?.code || 'erreur réseau') + ').';
+    } finally { emailVerificationRefresh.disabled = false; }
+  });
   firestoreCheck.addEventListener('click', async () => {
     if (!currentUser) return;
     firestoreCheck.disabled = true;
@@ -86,6 +119,8 @@ try {
   onAuthStateChanged(auth, user => {
     currentUser = user;
     const loggedIn = Boolean(user);
+    emailVerification.hidden = !loggedIn || Boolean(user?.emailVerified);
+    emailVerificationStatus.textContent = loggedIn && !user.emailVerified ? 'Ton adresse e-mail doit être vérifiée pour accéder au diagnostic sécurisé.' : '';
     diagnostic.hidden = !loggedIn;
     driveDiagnostic.hidden = !loggedIn;
     driveStatus.textContent = loggedIn ? 'Test réservé au superadministrateur.' : '';
