@@ -2,3 +2,21 @@
 .tour-card .tour-link{display:inline-block;margin:8px 14px 4px 0}.tour-photo{margin:14px 0}.tour-photo img{width:100%;max-height:420px;object-fit:cover;border-radius:12px}.tour-photo figcaption{font-size:11px;color:#526b7a;margin-top:4px}#detail-body{margin-bottom:100px}
 
 .tour-fav{border:1px solid #b5c3c9;border-radius:10px;background:#f3f6f7;color:#3d5666;padding:9px 12px;font:inherit;cursor:pointer;margin:8px 0}.tour-fav[aria-pressed=true]{background:#e2edf0}.tour-favorites{display:flex;align-items:center;gap:6px;white-space:nowrap}
+
+/* V1.0.13 : vues volontairement distinctes. */
+.tour-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));align-items:stretch}
+.tour-grid .tour-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.tour-card-media{height:170px;background:linear-gradient(145deg,#e1e9e9,#c8d6da);position:relative;overflow:hidden}
+.tour-card-media::before{content:'Découverte';position:absolute;inset:0;display:grid;place-items:center;color:#526b7a;font-size:13px}
+.tour-card-image{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
+.tour-card-image[hidden]{display:none}
+.tour-image-credit{position:absolute;bottom:0;left:0;right:0;z-index:2;background:#182a2bb8;color:white;font-size:10px;padding:4px 7px}
+.tour-card-content{padding:14px;min-width:0}
+.tour-list .tour-card{display:block;padding:13px 15px}
+.tour-list .tour-card-content{padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.tour-list .tour-card h2{grid-column:1/-1;margin:0;font-size:16px}
+.tour-list .tour-category,.tour-list .tour-meta{margin:0}
+.tour-list .tour-fav{grid-column:2;grid-row:2/4;margin:0}
+.tour-list .tour-link{margin:3px 12px 0 0}
+@media(max-width:600px){.tour-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tour-grid .tour-card h2{font-size:15px}.tour-grid .tour-card-content{padding:10px}.tour-grid .tour-card-media{height:125px}.tour-grid .tour-fav{font-size:12px;padding:7px}.tour-list .tour-card-content{grid-template-columns:minmax(0,1fr)}.tour-list .tour-fav{grid-column:1;grid-row:auto;justify-self:start}}
+@media(max-width:350px){.tour-grid{grid-template-columns:1fr}}
