@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<base href="../">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#f4efe5" name="theme-color"/>
+<meta content="noindex,nofollow" name="robots"/>
+<title>Portail Papa</title>
+<link href="assets/css/style.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="top"><span id="portal-label">Portail Papa</span><button class="gear" data-open="settings" type="button"><span aria-hidden="true">⚙</span>Réglages</button></header>
+<main>
+<section class="hero"><h1 id="greeting">Bonjour Papa</h1></section>
+<div aria-label="Retrouver Sylvain" class="visitbar">
+<a class="tile primary" href="https://waze.com/ul?ll=44.137844%2C1.897587&amp;navigate=yes" id="route-link"><span aria-hidden="true" class="icon">⌖</span><span><span id="route-label">Aller voir son fils</span><small>Itinéraire vers la Jalberterie</small></span></a>
+<button class="tile" id="call-button" type="button"><span aria-hidden="true" class="icon">☎</span><span>Téléphoner<small>Sylvain</small></span></button>
+</div>
+<h2 class="section">Les deux domaines</h2>
+<div class="grid places">
+<button class="tile place" data-open="jal" type="button"><span class="brand"><img alt="" id="jal-logo" src="assets/images/jal-logo.webp"/></span><span><b>Domaine de la Jalberterie</b><small>Site et livret d’accueil</small></span></button>
+<button class="tile place" data-open="sav" type="button"><span class="brand"><img alt="" id="sav-logo" src="assets/images/sav-logo.webp"/></span><span><b>Château de Savignac-Mona</b><small>Site et livret d’accueil</small></span></button>
+</div>
+<h2 class="section">Nos moments ensemble</h2>
+<a class="tile" href="souvenirs/index.html"><span aria-hidden="true" class="icon">♡</span><span>Nos moments ensemble<small>La cascade d’Ars, la via ferrata… et notre prochaine sortie</small></span></a>
+<h2 class="section">Au quotidien</h2>
+<div class="grid tools">
+<button class="tile" data-open="fuel" type="button"><span aria-hidden="true" class="icon">◈</span><span>Stations-service<small>Comparer les prix</small></span></button>
+<button class="tile" data-open="weather" type="button"><span aria-hidden="true" class="icon">☀</span><span>Météo<small>Varen ou une autre commune</small></span></button>
+<button class="tile" data-open="visits" type="button"><span aria-hidden="true" class="icon">▦</span><span>Disponibilités et visites<small>Préparer une visite à la Jalberterie</small></span></button>
+<button class="tile" data-open="notes" type="button"><span aria-hidden="true" class="icon">☑</span><span>Recommandations<small>Noter, cocher et transmettre</small></span></button>
+</div>
+</main>
+<dialog aria-labelledby="jal-title" id="jal"><div class="dialog-head"><h2 id="jal-title">La Jalberterie</h2></div><div class="stack" id="jal-links"></div></dialog>
+<dialog aria-labelledby="sav-title" id="sav"><div class="dialog-head"><h2 id="sav-title">Savignac-Mona</h2></div><div class="stack" id="sav-links"></div></dialog>
+<dialog aria-labelledby="contact-title" id="contact"><div class="dialog-head"><h2 id="contact-title">Téléphoner à Sylvain</h2></div><div class="stack"><p>Renseigne son numéro dans les réglages pour lancer l’appel d’un seul geste.</p><button class="control primary" data-open="settings" type="button">Ouvrir les réglages</button></div></dialog>
+<dialog aria-labelledby="fuel-title" id="fuel">
+<div class="dialog-head"><h2 id="fuel-title">Stations-service</h2></div>
+<form class="stack" id="fuel-form">
+<label class="field">Point de départ<select id="fuel-origin"><option selected="" value="gps">Autour de moi</option><option value="domain">La Jalberterie</option><option value="address">Autre adresse ou commune</option></select></label>
+<label class="field" hidden="" id="fuel-address-row">Adresse ou commune<input id="fuel-address" maxlength="160" placeholder="Par exemple Montauban"/></label>
+<div class="field-grid">
+<label class="field">Carburant<select id="fuel-type"><option value="gazole">Gazole</option><option value="sp95">SP95</option><option value="sp98">SP98</option><option value="e10">E10</option><option value="e85">E85</option><option value="gplc">GPLc</option></select></label>
+<label class="field">Rayon<select id="fuel-radius"><option>5</option><option>10</option><option>15</option><option selected="">20</option><option>30</option><option>50</option></select></label>
+</div>
+<button class="control primary" type="submit">Afficher les prix</button>
+<label class="field">Trier par<select id="fuel-sort"><option selected="" value="distance">Distance</option><option value="price">Prix</option></select></label>
+<p class="status" id="fuel-status" role="status"></p><ul class="list" id="fuel-results"></ul>
+<p class="muted">Rayon en kilomètres à vol d’oiseau. Prix déclarés par les stations. <a href="https://www.prix-carburants.gouv.fr/" rel="noopener" target="_blank">Source officielle</a></p>
+</form>
+</dialog>
+<dialog aria-labelledby="weather-title" id="weather">
+<div class="dialog-head"><h2 id="weather-title">Météo</h2></div>
+<div class="stack">
+<form class="stack" id="weather-form"><label class="field">Commune ou code postal<input id="weather-place" maxlength="160" placeholder="Varen" required=""/></label><div class="row"><button class="control primary" type="submit">Rechercher</button><button class="control" id="weather-varen" type="button">Météo à Varen</button></div></form>
+<p class="status" id="weather-status" role="status"></p><div class="stack" id="weather-results"></div>
+<p class="muted">Source <a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo</a></p>
+</div>
+</dialog>
+<dialog aria-labelledby="visits-title" id="visits">
+<div class="dialog-head"><h2 id="visits-title">Disponibilités et visites</h2></div>
+<div class="stack">
+<p id="calendar-info">Le calendrier du gîte reste à relier au portail. Tu peux déjà proposer un créneau à Sylvain.</p>
+<div id="calendar-link"></div>
+<form class="stack" id="visit-form"><div class="field-grid"><label class="field">Date souhaitée<input id="visit-date" required="" type="date"/></label><label class="field">Heure<input id="visit-time" required="" type="time"/></label></div><label class="field">Un mot pour Sylvain<textarea id="visit-note" maxlength="500" rows="2"></textarea></label><button class="control primary" type="submit">Préparer la demande</button></form>
+</div>
+</dialog>
+<dialog aria-labelledby="notes-title" id="notes">
+<div class="dialog-head"><h2 id="notes-title">Recommandations</h2></div>
+<div class="stack">
+<form class="stack" id="notes-form"><label class="field">Une idée pour Sylvain<textarea id="note-text" maxlength="500" required="" rows="2"></textarea></label><button class="control" type="submit">Ajouter à ma liste</button></form>
+<p class="status" id="notes-status" role="status"></p>
+<ul class="list" id="note-list"></ul>
+<button class="control primary" disabled="" id="notes-send" type="button">Transmettre la sélection</button>
+</div>
+</dialog>
+<dialog aria-labelledby="share-title" id="share">
+<div class="dialog-head"><h2 id="share-title">Message pour Sylvain</h2></div>
+<div class="stack"><label class="field">Message à transmettre<textarea id="share-text" rows="7"></textarea></label><div class="row"><a class="control primary" hidden="" id="share-sms">Ouvrir dans SMS</a><button class="control" hidden="" id="share-device" type="button">Partager</button><button class="control" id="share-copy" type="button">Copier</button></div><p class="status" id="share-status" role="status"></p></div>
+</dialog>
+<dialog aria-labelledby="settings-title" id="settings">
+<div class="dialog-head"><h2 id="settings-title">Réglages</h2></div>
+<form class="stack" id="settings-form">
+<div class="field-grid"><label class="field">Nom du portail<input maxlength="35" name="name" required=""/></label><label class="field">Bouton d’itinéraire<input maxlength="55" name="routeLabel" required=""/></label></div>
+<label class="field">Numéro de Sylvain<input autocomplete="off" maxlength="24" name="phone" placeholder="06… ou +33…" type="tel"/></label>
+<details><summary>Modifier les liens</summary><div class="stack" id="settings-links"></div></details>
+<p class="muted">Les réglages et les recommandations sont propres à ce navigateur.</p>
+<button class="control primary" type="submit">Enregistrer</button>
+<p class="status" id="settings-status" role="status"></p>
+</form>
+<details><summary>Créer un autre portail familial</summary><form class="stack" id="duplicate-form">
+<label class="field">Nom du nouveau portail<input id="duplicate-name" maxlength="35" placeholder="Par exemple Guillaume" required=""/></label>
+<label class="field">Bouton d’itinéraire<input id="duplicate-route" maxlength="55" placeholder="Par exemple Aller voir son frère" required=""/></label>
+<p class="muted">La copie reprend les accès publics. Les recommandations et le numéro saisi restent dans ce portail.</p>
+<button class="control" type="submit">Télécharger la copie HTML</button>
+<p class="status" id="duplicate-status" role="status"></p>
+</form></details>
+</dialog>
+<script id="profile" type="application/json">{"id":"papa","name":"Papa","routeLabel":"Aller voir son fils"}</script>
+<script defer="" src="assets/js/app.js"></script>
+</body>
+</html>
