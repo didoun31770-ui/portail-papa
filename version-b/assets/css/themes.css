@@ -1,0 +1,22 @@
+/* Six chartes Portail Papa — couleurs sémantiques et éléments d'interface */
+body{background:var(--bg);color:var(--ink)}
+.top .mark,.mark{background:var(--dark)}
+.hero,.hero.hero-compact{background:var(--dark);box-shadow:0 12px 30px color-mix(in srgb,var(--dark) 18%,transparent)}
+.hero-compact .hero-greeting p{color:#f3f5f6}
+.quick a{background:var(--dark);color:white}.quick small{color:#edf2f4}
+.hero-shortcuts a,.next{background:var(--card);color:var(--ink)}
+.next{border-color:var(--line)}.nexticon{background:var(--accent);color:var(--dark)}.next a,.settings{color:var(--dark)}
+.memory,.domain,.article,.form,.services a,.weather-hour,.weather-day,.nav-editor,.theme-editor,.install-editor{background:var(--card);color:var(--ink)}
+.newsitem{background:var(--accent)}.bottom{background:var(--card);border-color:var(--line)}.bottom a{color:var(--ink)}
+.bottom a[aria-current=page]{color:var(--dark)}.nav-editor-actions button,.install-actions button{background:var(--dark);color:#fff}
+.theme-editor,.install-editor{border:1px solid var(--line);border-radius:18px;padding:18px;max-width:700px;margin:18px 0}
+.theme-editor h2,.install-editor h2{margin:0 0 8px;font-size:21px}
+.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.theme-option{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.theme-option[aria-pressed=true]{border-color:var(--dark);box-shadow:0 0 0 2px var(--accent)}
+.theme-swatch{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:62px;background:var(--swatch-bg);border-radius:9px;color:var(--swatch);font-size:30px}
+.theme-swatch span:last-child{font-size:20px}
+.install-editor{margin-bottom:120px}.install-editor ol{padding-left:22px}.install-editor li{margin:10px 0}
+.install-actions{display:flex;flex-wrap:wrap;gap:10px}.install-actions button{padding:11px;border:0;border-radius:10px}
+html[data-papa-theme=nuit] .form input,html[data-papa-theme=nuit] .form select{background:#e8eff4;color:#17232f}
+@media(min-width:650px){.theme-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
