@@ -64,3 +64,6 @@
 | PAPA-045 | Haute | Développé, vérification publique en attente | Affichage uniforme « Version 1.0.1 » sous PORTAIL PAPA dans le bandeau des huit pages principales de la version de référence ; incrémenter à chaque livraison visible. |
 
 | PAPA-046 | Haute | Correctif commité, test utilisateur en attente | Logos non visibles signalés : fichiers WebP confirmés présents dans GitHub, forçage rechargement CSS/JS des actualités par ?v=1.0.2 ; version 1.0.2 harmonisée sur huit pages. Vérifier affichage réel et réseau si problème persiste. |
+
+| PAPA-047 | Haute | Développé, tests mobile en attente | Les deux cartes souvenirs de l'accueil pointent vers des pages d'album dédiées en version B, mosaïque à deux colonnes, angles arrondis, diaporama au clic, navigation flèches et balayage. |
+| PAPA-048 | Normale | Développé, validation visuelle en attente | Logos des domaines réduits (58 px et 52 px sur petits écrans) ; version visible 1.0.3. |
