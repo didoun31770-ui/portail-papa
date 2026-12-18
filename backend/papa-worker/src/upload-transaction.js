@@ -64,7 +64,9 @@ export async function uploadAndIndexPhoto({
   // Never claim that cleanup succeeded unless the Drive API confirms it.
   try {
     await remover({ env, fileId: uploaded.driveFileId, fetcher });
-    const closure = await closeIntent({fileId:uploaded.driveFileId,status:"deleted"});
+    let closure;
+    try { closure = await closeIntent({fileId:uploaded.driveFileId,status:"deleted"}); }
+    catch { return {status:503,error:"upload_journal_close_failed",cleaned:true}; }
     if(closure?.status!==200)return {status:503,error:"upload_journal_close_failed",cleaned:true};
     return { status: result?.status || 503, error: result?.error || "index_failed", cleaned: true };
   } catch {
