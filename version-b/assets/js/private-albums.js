@@ -65,6 +65,26 @@ form.addEventListener("submit",async event=>{
     title.value="";await refresh();message("Album créé.");
   }catch(error){message(error.message);}
 });
+async function normalizePhoto(image){
+  // Decode and re-encode in memory: removes EXIF/GPS and respects device orientation.
+  // Never uses Base64, Data URI or canvas.toDataURL().
+  const bitmap=await createImageBitmap(image,{imageOrientation:"from-image"});
+  try{
+    const maxSide=3000;
+    const scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
+    const width=Math.max(1,Math.round(bitmap.width*scale));
+    const height=Math.max(1,Math.round(bitmap.height*scale));
+    const canvas=document.createElement("canvas");
+    canvas.width=width;canvas.height=height;
+    const ctx=canvas.getContext("2d");
+    if(!ctx)throw Error("Traitement photo indisponible.");
+    ctx.drawImage(bitmap,0,0,width,height);
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",0.86));
+    canvas.width=0;canvas.height=0;
+    if(!blob)throw Error("Conversion photo indisponible.");
+    return blob;
+  }finally{bitmap.close();}
+}
 upload.addEventListener("submit",async event=>{
   event.preventDefault();
   if(!albumId||!file.files.length)return;
@@ -73,7 +93,8 @@ upload.addEventListener("submit",async event=>{
     message("Photo JPEG, PNG ou WebP de 20 Mio maximum.");return;
   }
   const button=upload.querySelector("button");button.disabled=true;message("Transfert en cours…");
-  try{await api("/v1/papa/albums/"+albumId+"/photos",{method:"POST",body:image,mime:image.type});
+  try{const normalized=await normalizePhoto(image);
+    await api("/v1/papa/albums/"+albumId+"/photos",{method:"POST",body:normalized,mime:"image/jpeg"});
     file.value="";await selectAlbum(albumId);message("Photographie enregistrée.");
   }catch(error){message("Transfert non confirmé : "+error.message);}
   finally{button.disabled=false;}
