@@ -268,3 +268,6 @@ Prompt de reprise : « Lire les deux registres dans didoun31770-ui/portail-papa.
 
 ## 18/12/2026 — V1.0.8 Actualités plus aérées
 Suite à capture Android V1.0.7, augmentation ciblée des espaces internes des cartes, entre les cartes, autour des identités et des actions ; logos légèrement agrandis. `version-b/assets/css/style.css` et `version-b/actualites.html` modifiés avec cache CSS renouvelé. Aucun lien ni contenu métier modifié. Commit GitHub effectué ; validation visuelle Android et non-régression restent à confirmer.
+
+## 18/12/2026 — PAPA-109, défilement complet des photos Souvenirs
+Capture Android : la dernière rangée de photos est masquée par la barre de navigation inférieure fixe. Ajout de `padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px))` sur `.album-list` dans `version-b/assets/css/albums.css`, sans modifier le contenu ni la disposition des photos. Cache CSS renouvelé dans `version-b/souvenirs/index.html` et `version-b/souvenirs/via-ferrata.html`. Commits GitHub effectués ; test sur Android et les trois modes d'affichage à valider.
