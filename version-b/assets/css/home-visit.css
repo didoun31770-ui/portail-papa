@@ -37,3 +37,66 @@
 .visit-date.today{border:2px solid var(--dark)}.visit-date.endpoint{background:var(--dark);color:white}.visit-date.selected-range{background:#d9e7de}.visit-date:disabled{opacity:.3;cursor:not-allowed}
 .visit-date:focus-visible{outline:3px solid #3479b7;outline-offset:2px}
 .visit-calendar .note{margin:12px 0 0}
+
+/* PAPA-101 — accueil compact, adaptation à la hauteur du viewport.
+   Portée volontairement limitée à l'accueil; logos et photos inchangés. */
+.home-screen{min-height:100dvh}
+.home-screen main.wrap{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+.home-screen .top.wrap{min-height:51px;padding:5px 0}
+.home-screen .top .mark{width:32px;height:32px;font-size:19px;border-radius:9px}
+.home-screen .top .brand{gap:7px}
+.home-screen .hero.hero-compact{min-height:0;margin:8px 0 12px;padding:12px 14px;border-radius:15px}
+.home-screen .hero-compact h1{font-size:clamp(21px,4vw,27px);margin-bottom:2px}
+.home-screen .hero-compact .hero-greeting p{font-size:11px}
+.home-screen .hero-shortcuts a{width:40px;height:40px;border-radius:11px}
+.home-screen .hero-shortcuts svg{width:20px;height:20px}
+.home-screen .section{margin:0 0 10px}
+.home-screen .sectionhead{margin-bottom:7px;align-items:center}
+.home-screen .sectionhead h2,.home-screen .home-news h2{font-size:clamp(18px,3vw,22px);margin:0}
+.home-screen .sectionhead p{font-size:11px}
+.home-screen .sectionhead>a{font-size:11px}
+.home-screen .twocol{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.home-screen .memory{border-radius:12px}
+.home-screen .memory img{height:clamp(68px,13vh,125px);object-fit:cover}
+.home-screen .memory div{padding:7px 9px}
+.home-screen .memory strong{font-size:12px;line-height:1.2}
+.home-screen .memory small{font-size:10px;margin-top:1px;line-height:1.2}
+.home-screen .next{display:flex;flex-wrap:nowrap;align-items:center;gap:9px;padding:9px 11px;margin:0 0 11px;border-radius:13px}
+.home-screen .nexticon{width:33px;height:33px;font-size:21px;border-radius:9px}
+.home-screen .next div{min-width:0;flex:1}
+.home-screen .next h2{font-size:clamp(15px,2.7vw,19px);margin:0;line-height:1.2}
+.home-screen .next p{display:none}
+.home-screen .next a{font-size:11px;white-space:normal;line-height:1.2;max-width:125px}
+.home-screen .home-news{margin:0}
+.home-screen .home-news h2{margin-bottom:7px}
+.home-screen .home-domains{gap:9px}
+.home-screen .home-domain{gap:8px;padding:7px 9px;border-radius:12px}
+.home-screen .home-domain img{width:39px;height:39px;padding:3px;flex:none}
+.home-screen .home-domain strong{font-size:12px;line-height:1.2}
+.home-screen .home-domain small{font-size:10px;line-height:1.2;margin-top:2px}
+@media(max-width:380px){
+ .home-screen .home-domains{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-screen .hero-shortcuts{gap:5px}
+ .home-screen .hero-shortcuts a{width:36px;height:36px}
+ .home-screen .hero-compact .hero-greeting p{display:none}
+ .home-screen .home-domain img{width:32px;height:32px}
+ .home-screen .home-domain{padding:6px;gap:5px}
+ .home-screen .home-domain strong{font-size:11px}
+ .home-screen .home-domain small{font-size:9px}
+ .home-screen .next a{max-width:100px}
+}
+@media(max-width:680px) and (max-height:740px){
+ .home-screen .hero.hero-compact{margin:5px 0 8px;padding:9px 11px}
+ .home-screen .section{margin-bottom:7px}
+ .home-screen .memory img{height:clamp(55px,10vh,85px)}
+ .home-screen .memory div{padding:5px 8px}
+ .home-screen .next{padding:7px 9px;margin-bottom:7px}
+ .home-screen .home-news h2{margin-bottom:5px}
+ .home-screen .home-domain img{width:33px;height:33px}
+}
+@media(max-width:680px) and (max-height:610px){
+ .home-screen .sectionhead p,.home-screen .memory small,.home-screen .home-domain small{display:none}
+ .home-screen .memory img{height:52px}
+ .home-screen .nexticon{width:28px;height:28px}
+ .home-screen .home-domain img{width:28px;height:28px}
+}
