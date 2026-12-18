@@ -111,3 +111,32 @@ test("superadmin can moderate another author's album comment", async () => {
   assert.equal(r.status, 200);
   assert.equal(comments.length, 0);
 });
+
+test("private photo reference is only available for existing album and photo",async()=>{
+  const albumId="11111111-1111-4111-8111-111111111111";
+  const photoId="22222222-2222-4222-8222-222222222222";
+  const storage={get:async key=>key==="albums"?[{id:albumId}]:
+    key==="photos:"+albumId?[{id:photoId,driveFileId:"PrivateDriveFile123",mimeType:"image/jpeg"}]:undefined};
+  const obj=new PapaAlbums({storage});
+  const response=await obj.fetch(request("/photos/read-reference","POST",
+    {"content-type":"application/json"},JSON.stringify({albumId,photoId})));
+  assert.equal(response.status,200);
+  assert.equal((await response.json()).fileId,"PrivateDriveFile123");
+  const missing=await obj.fetch(request("/photos/read-reference","POST",
+    {"content-type":"application/json"},JSON.stringify({albumId,photoId:"33333333-3333-4333-8333-333333333333"})));
+  assert.equal(missing.status,404);
+});
+test("private photo read rejects anonymous requests before accessing storage",async()=>{
+  const albumId="11111111-1111-4111-8111-111111111111";
+  const photoId="22222222-2222-4222-8222-222222222222";
+  const r=await worker.fetch(request("/v1/papa/albums/"+albumId+"/photos/"+photoId),{
+    PAPA_ALBUMS:{idFromName(){throw Error("must not reach private storage");}},
+  });
+  assert.equal(r.status,403);
+});
+test("private photo read refuses unsupported methods",async()=>{
+  const albumId="11111111-1111-4111-8111-111111111111";
+  const photoId="22222222-2222-4222-8222-222222222222";
+  const r=await worker.fetch(request("/v1/papa/albums/"+albumId+"/photos/"+photoId,"DELETE"),{});
+  assert.equal(r.status,405);
+});
