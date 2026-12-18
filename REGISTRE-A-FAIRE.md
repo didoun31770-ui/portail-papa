@@ -362,3 +362,10 @@
 - [x] Déploiement Worker version `2d3ae276-e6e0-42ec-9c9e-44858cf5f941`.
 - [ ] Relancer « Tester la connexion Google Drive » depuis Mon compte et relever le message exact.
 - [ ] Valider OAuth et accès au dossier Papa ; uploads toujours désactivés.
+
+
+### PAPA-178 — Vérifier la cause précise du refus Firebase
+- **Priorité : haute ; statut : déployé, test utilisateur attendu.**
+- [x] Diagnostic détaillé d'en-tête déployé : `bc538da8-04d5-4736-8dc5-88f28b87b3a8`.
+- [ ] Refaire « Tester la connexion Google Drive » dans Mon compte, relever uniquement le code d'erreur.
+- [ ] Résoudre l'authentification puis valider OAuth/Drive ; uploads désactivés.
