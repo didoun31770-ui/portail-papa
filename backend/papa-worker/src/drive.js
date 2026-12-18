@@ -73,19 +73,22 @@ export async function readPrivatePhoto({ fetcher = fetch, rootFolderId, accessTo
   return { bytes: new Uint8Array(buffer), mimeType: info.mimeType };
 }
 
-export async function deletePrivatePhoto({ fetcher = fetch, rootFolderId, accessToken, fileId }) {
+export async function deletePrivatePhoto({ fetcher = fetch, rootFolderId, accessToken, fileId, timeoutMs = 20000 }) {
+  if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1000 || timeoutMs > 60000)
+    throw new Error("invalid_drive_timeout");
+  const signal = AbortSignal.timeout(timeoutMs);
   validateDriveConfig({ rootFolderId, accessToken });
   if (typeof fileId !== "string" || !ID.test(fileId)) throw new Error("invalid_file_id");
   const headers = { authorization: "Bearer " + accessToken };
   // Do not delete arbitrary Drive files: verify the dedicated Papa parent first.
   const meta = await fetcher(API + "/" + encodeURIComponent(fileId) +
-    "?fields=id,parents,trashed", { headers, redirect: "manual" });
+    "?fields=id,parents,trashed", { headers, redirect: "manual", signal });
   if (!meta.ok) throw new Error("drive_delete_metadata_failed_" + meta.status);
   const info = await meta.json();
   if (info.trashed || !Array.isArray(info.parents) || !info.parents.includes(rootFolderId))
     throw new Error("drive_delete_outside_papa");
   const res = await fetcher(API + "/" + encodeURIComponent(fileId), {
-    method: "DELETE", headers, redirect: "manual",
+    method: "DELETE", headers, redirect: "manual", signal,
   });
   if (res.status !== 204) throw new Error("drive_delete_failed_" + res.status);
   return true;
