@@ -506,3 +506,10 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Worker `atc-papa-documents` version `bc538da8-04d5-4736-8dc5-88f28b87b3a8` : déploiement confirmé par la sortie Wrangler.
 - `diagnoseAuthorization` distingue maintenant en-tête absent, schéma/format incorrect, longueur excessive et clé Firebase manquante. Aucun jeton affiché.
 - `PAPA_UPLOAD_ENABLED=false` confirmé ; test manuel de connexion Drive attendu.
+
+
+### 2026-12-18 — Vérification d'adresse Firebase (Portail Papa)
+- Diagnostic Worker `firebase_email_unverified` : jeton reçu et identité reconnue, mais e-mail non confirmé.
+- L'utilisateur indique que le premier lien de vérification a expiré.
+- Ajout dans `version-b/compte.html` et `version-b/assets/js/account.js` des actions Firebase `sendEmailVerification`, `reload` et rafraîchissement du jeton, sans toucher aux permissions.
+- Déploiement GitHub effectué ; validation navigateur utilisateur et envoi réel en attente. Upload toujours désactivé.
