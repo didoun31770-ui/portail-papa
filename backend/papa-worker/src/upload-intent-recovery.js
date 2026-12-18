@@ -26,6 +26,22 @@ export async function inspectUploadIntents({env,store,fetcher=fetch,
         body:JSON.stringify({intentId:entry.intentId,fileId:file.id}),
       });
       if(!marked.ok)throw new Error("intent_mark_unavailable");
+      // A recovered file may already be indexed after a lost response.
+      // Close only after authoritative index confirmation; otherwise keep it open.
+      const checked=await store.fetch("https://internal/photos/is-indexed",{
+        method:"POST",headers:{"content-type":"application/json"},
+        body:JSON.stringify({fileId:file.id}),
+      });
+      if(!checked.ok)throw new Error("recovered_index_check_unavailable");
+      const index=await checked.json();
+      if(typeof index.indexed!=="boolean")throw new Error("recovered_index_check_invalid");
+      if(index.indexed){
+        const closed=await store.fetch("https://internal/upload-intents/close",{
+          method:"POST",headers:{"content-type":"application/json"},
+          body:JSON.stringify({fileId:file.id,status:"indexed"}),
+        });
+        if(!closed.ok)throw new Error("recovered_close_unavailable");
+      }
       found++;
     }catch{failed++;}
   }
