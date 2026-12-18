@@ -280,3 +280,6 @@ Capture Android : le dernier bloc « Partager une remarque » est masqué par la
 
 ## 18/12/2026 — PAPA-112, défilement complet Venir me voir
 Application de la classe CSS `domain-detail-page` à `version-b/venir.html` pour réutiliser le dégagement de 120px + safe-area déjà présent dans `home-visit.css` (PAPA-111). Cache CSS actualisé à v8. Calendrier, météo, itinéraires et JS inchangés. Validation Android en attente.
+
+## 18/12/2026 — PAPA-113, nettoyage des mentions expérimentales
+Audit des pages HTML principales de `version-b/` (Météo, Remarques, Accueil, Actualités, Carburants, Venir, Jalberterie, Savignac, Paramètres, Tourisme, Souvenirs et albums historiques). Suppression des deux pieds de page « Version B expérimentale » dans `meteo.html` et `remarques.html` ; retrait de « Version B » dans l'en-tête des pages `venir.html`, `jalberterie.html`, `savignac.html` et dans le titre navigateur de `index.html`. Conservation des mentions utiles concernant les prix carburants et les originaux des photos. Modifications commitées ; contrôle visuel et exploration exhaustive des sous-pages non réalisés.
