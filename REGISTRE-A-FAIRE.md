@@ -215,3 +215,5 @@
 | PAPA-124 | Audit initial réalisé ; sécurisation haute priorité | Code Cloudflare reçu, version annoncée 0.6.24 (2206 lignes). Archive ZIP locale créée, non publiée sur GitHub. Vérifier et corriger exemption d'authentification des routes `...photo-thumb-batch` avant mutualisation ; archiver le code dans dépôt privé et préparer backend Papa séparé. |
 
 | PAPA-125 | Haute | En cours | Worker ATC Documents 0.6.24 archivé dans dépôt privé `atelier-des-curiosites`; audit approfondi : contrôles d'identité internes présents sur miniatures (pas de fuite anonyme démontrée). Durcissement de façade préparé et 4 contrôles statiques réussis, non déployé. Préparer isolation Firebase `atc-portails` et Drive Papa, tests réels requis. |
+
+| PAPA-126 | Haute | Conception réalisée | Architecture de service Papa indépendant documentée dans `docs/ARCHITECTURE-SOUVENIRS-PAPA.md` ; contrat `version-b/CONTRAT-SOUVENIRS.md` actualisé. Reste à implémenter Worker indépendant, Drive privé, provisionner père et tester API avant activation. |
