@@ -116,3 +116,5 @@
 
 | PAPA-073 | Haute | Développé, tests Android et liens à valider | Bouton Partager sur les fiches DATAtourisme : Web Share API Android, sinon copie lien/prompt ; URL `?zone=jalberterie&fiche=<id>` ouvre la fiche après chargement du catalogue (rayon 60 km sur lien partagé). Bouton favori sur la fiche. Bouton `Mon Top` affiche les favoris personnels triés alphabétiquement, sans inventer de classement collectif. Tester partage WhatsApp/SMS, ouverture fiche, favoris, retour et vues. |
 | PAPA-074 | Moyenne | À concevoir | Top 10 collectif réellement partagé entre père et utilisateur : définir authentification, droits, stockage partagé, votes, score et confidentialité. Ne pas confondre avec `Mon Top` local, qui n'est pas un palmarès de votes. |
+
+| PAPA-075 | Haute | Développé, tests smartphone en attente | Reprise de l'ergonomie Ispagnac : bouton trophée Top 10, dialogue listant favoris, ajout au classement (10 maximum), flèches ↑↓, retrait ×, enregistrement local et visualisation ordonnée en liste. Vérifier ouverture, persistance, réordonnancement, accessibilité et retour. Ne pas confondre avec synchronisation Firebase (non réalisée). |
