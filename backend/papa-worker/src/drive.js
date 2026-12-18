@@ -72,3 +72,21 @@ export async function readPrivatePhoto({ fetcher = fetch, rootFolderId, accessTo
   if (buffer.byteLength > MAX) throw new Error("drive_file_oversized");
   return { bytes: new Uint8Array(buffer), mimeType: info.mimeType };
 }
+
+export async function deletePrivatePhoto({ fetcher = fetch, rootFolderId, accessToken, fileId }) {
+  validateDriveConfig({ rootFolderId, accessToken });
+  if (typeof fileId !== "string" || !ID.test(fileId)) throw new Error("invalid_file_id");
+  const headers = { authorization: "Bearer " + accessToken };
+  // Do not delete arbitrary Drive files: verify the dedicated Papa parent first.
+  const meta = await fetcher(API + "/" + encodeURIComponent(fileId) +
+    "?fields=id,parents,trashed", { headers, redirect: "manual" });
+  if (!meta.ok) throw new Error("drive_delete_metadata_failed_" + meta.status);
+  const info = await meta.json();
+  if (info.trashed || !Array.isArray(info.parents) || !info.parents.includes(rootFolderId))
+    throw new Error("drive_delete_outside_papa");
+  const res = await fetcher(API + "/" + encodeURIComponent(fileId), {
+    method: "DELETE", headers, redirect: "manual",
+  });
+  if (res.status !== 204) throw new Error("drive_delete_failed_" + res.status);
+  return true;
+}
