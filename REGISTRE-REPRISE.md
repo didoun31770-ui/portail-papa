@@ -526,3 +526,10 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Google Drive API POST /drive/v3/files sous portée drive.file : HTTP 200, dossier « Papa - ATC Documents » créé, ID 1Il5mS1lqvo5nIrLGfbYwMLUCw3UKFZsI. Dossier original 1eDFBuDX0USu_vGxIppagzLUivK3Ld0E2 inaccessible API (404), mais accessible dans Drive web ; ne pas le modifier.
 - Incident sécurité : un access token Bearer Google a été collé dans le chat. Conseiller révocation de l'autorisation OAuth et nouvelle émission du Refresh Token Cloudflare avant activation de transferts ; ne pas enregistrer le jeton dans le dépôt.
 - Prochaines étapes : GET du nouveau dossier avec OAuth Playground, puis remplacer uniquement PAPA_DRIVE_ROOT_FOLDER_ID côté Worker, vérifier diagnostic superadmin, préparer migration sans perdre les dossiers originaux, maintenir PAPA_UPLOAD_ENABLED=false.
+
+### 2026-12-18 — Diagnostic Drive production réussi
+- GET API du nouveau dossier OAuth : HTTP 200, nom « Papa - ATC Documents ».
+- Variable Cloudflare PAPA_DRIVE_ROOT_FOLDER_ID remplacée par 1Il5mS1lqvo5nIrLGfbYwMLUCw3UKFZsI ; utilisateur a déployé.
+- Diagnostic réel interface Mon compte : « Connexion OAuth réussie. Dossier Drive accessible : Papa - ATC Documents. » **Connexion Firebase/OAuth/Drive validée en production.**
+- Bloquant sécurité : access token OAuth publié dans conversation ; révoquer autorisation Google de l'application ATC Documents, puis refaire OAuth Playground et enregistrer nouveau refresh token Cloudflare. Cette révocation invalidera le jeton actuellement stocké, donc ne pas tester Worker entre révocation et rotation.
+- Upload reste désactivé ; sous-dossiers albums et transferts réels non testés. Ancien dossier Papa conservé intact.
