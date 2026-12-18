@@ -143,3 +143,5 @@
 | PAPA-086 | Haute | Interface simplifiée développée ; test navigateur en attente | Souvenirs : suppression des grands encarts de préparation et brouillons ; un bouton « + Créer un album / Importer » ouvre une message box d'information. Aucun upload simulé. Après sécurisation du Worker : transformer cette fenêtre en flux direct (album, sélection 10 max, optimisation automatique, animation et détail des étapes par photo). Vérifier mobile/PC. |
 
 | PAPA-087 | Moyenne | Développé sur GitHub ; tests mobile/PC à valider | Souvenirs : titre compact, bouton « + Nouvel album » aligné à droite ; trois vues Liste / Mosaïque / Étendue ; mémorisation locale du mode ; 13 photos et diaporama préservés. Vérifier rendu responsive et non-régression. |
+
+| PAPA-088 | Moyenne | Développé sur GitHub ; contrôle smartphone à faire | Fusionner titre/actions/vues de Souvenirs en une seule barre : titre masqué visuellement mais accessible, trois boutons icônes avec libellés accessibles, bouton « + Album » ; CSS responsive, vérifier sur petit écran. |
