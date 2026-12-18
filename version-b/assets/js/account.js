@@ -17,6 +17,10 @@ const submit = document.getElementById('account-submit');
 const diagnostic = document.getElementById('firestore-diagnostic');
 const firestoreStatus = document.getElementById('firestore-status');
 const firestoreCheck = document.getElementById('firestore-check');
+const driveDiagnostic = document.getElementById('drive-diagnostic');
+const driveStatus = document.getElementById('drive-status');
+const driveCheck = document.getElementById('drive-check');
+const DRIVE_DIAGNOSTIC_URL = 'https://atc-papa-documents.wispy-dust-cc1c.workers.dev/v1/papa/admin/drive-diagnostic';
 function showError(error) {
   const messages = {
     'auth/invalid-credential': 'Identifiants incorrects ou compte non reconnu.',
@@ -53,10 +57,38 @@ try {
         : 'Vérification indisponible : ' + (error?.code || 'erreur de connexion') + '.';
     } finally { firestoreCheck.disabled = false; }
   });
+  driveCheck.addEventListener('click', async () => {
+    if (!currentUser) return;
+    driveCheck.disabled = true;
+    driveStatus.textContent = 'Vérification OAuth et Drive en cours…';
+    try {
+      const token = await currentUser.getIdToken();
+      const response = await fetch(DRIVE_DIAGNOSTIC_URL, {
+        method: 'GET', headers: { Authorization: 'Bearer ' + token }, cache: 'no-store'
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        driveStatus.textContent = response.status === 403
+          ? 'Accès refusé : vérifier les droits superadmin du Worker.'
+          : 'Diagnostic indisponible (HTTP ' + response.status + ').';
+      } else if (result.oauth === 'ok' && result.drive === 'ok') {
+        driveStatus.textContent = 'Connexion OAuth réussie. Dossier Drive accessible : ' + (result.folderName || 'Papa') + '.';
+      } else if (result.oauth === 'ok') {
+        driveStatus.textContent = 'OAuth réussi, mais accès Drive non validé (' +
+          (result.driveStatus ? 'HTTP ' + result.driveStatus : result.drive) + ').';
+      } else {
+        driveStatus.textContent = 'Échec du renouvellement OAuth ou configuration indisponible.';
+      }
+    } catch {
+      driveStatus.textContent = 'Impossible de joindre le diagnostic. Vérifier la connexion et les autorisations CORS.';
+    } finally { driveCheck.disabled = false; }
+  });
   onAuthStateChanged(auth, user => {
     currentUser = user;
     const loggedIn = Boolean(user);
     diagnostic.hidden = !loggedIn;
+    driveDiagnostic.hidden = !loggedIn;
+    driveStatus.textContent = loggedIn ? 'Test réservé au superadministrateur.' : '';
     firestoreStatus.textContent = loggedIn ? 'Clique sur « Vérifier mes droits Firestore » pour contrôler les règles réellement publiées.' : '';
     form.hidden = loggedIn;
     logout.hidden = !loggedIn;
