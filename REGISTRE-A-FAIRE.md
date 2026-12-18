@@ -167,3 +167,5 @@
 | PAPA-099 | Moyenne | Calendrier local développé ; tests Android en attente | Calendrier mensuel interactif sur Venir, sélection arrivée/départ, mois précédent/suivant, dates passées désactivées ; aucune fausse disponibilité, synchronisation Lodgify et Firebase à réaliser. |
 
 | PAPA-100 | Haute | Module serveur et tests créés ; tests à exécuter ; connexion non active | Parseur iCal Lodgify strict sans données voyageurs, plages fusionnées, DTEND exclusif, événements annulés ignorés ; service privé, secret iCal, authentification, synchronisation et validation du flux réel restent à réaliser. |
+
+| PAPA-101 | Haute | Développé sur GitHub ; validation mobile en attente | Accueil Version B compact sur un écran : suppression footer textuel, réduction marges, photos souvenirs, bandeau escapade et cartes actualités ; logos miniatures Jalberterie et Savignac-Mona expressément conservés. Vérifier absence de scroll sur le smartphone cible et accessibilité petites hauteurs. |
