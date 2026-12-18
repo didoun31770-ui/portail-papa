@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import {parseLodgifyCalendar,intersectsBooking} from "../server/lodgify-ical.mjs";
+const wrap=body=>"BEGIN:VCALENDAR\r\nVERSION:2.0\r\n"+body+"\r\nEND:VCALENDAR";
+const event=(a,b)=>"BEGIN:VEVENT\r\nDTSTART;VALUE=DATE:"+a+"\r\nDTEND;VALUE=DATE:"+b+"\r\nEND:VEVENT";
+const p=parseLodgifyCalendar(wrap(event("20270108","20270111")));
+assert.deepEqual(p,[{start:"2027-01-08",endExclusive:"2027-01-11",lastOccupiedDay:"2027-01-10"}]);
+assert.equal(intersectsBooking("2027-01-09","2027-01-10",p),true);
+assert.equal(intersectsBooking("2027-01-11","2027-01-12",p),false);
+assert.deepEqual(parseLodgifyCalendar(wrap(event("20270108","20270111")+"\r\n"+event("20270111","20270113"))),[{start:"2027-01-08",endExclusive:"2027-01-13",lastOccupiedDay:"2027-01-12"}]);
+assert.deepEqual(parseLodgifyCalendar(wrap("BEGIN:VEVENT\r\nSTATUS:CANCELLED\r\nDTSTART;VALUE=DATE:20270108\r\nDTEND;VALUE=DATE:20270111\r\nEND:VEVENT")),[]);
+assert.throws(()=>parseLodgifyCalendar(wrap("BEGIN:VEVENT\r\nDTSTART:20270108T160000Z\r\nDTEND:20270109T100000Z\r\nEND:VEVENT")),/horaire/);
+assert.throws(()=>parseLodgifyCalendar(wrap("BEGIN:VEVENT\r\nRRULE:FREQ=DAILY\r\nDTSTART;VALUE=DATE:20270108\r\nDTEND;VALUE=DATE:20270111\r\nEND:VEVENT")),/Récurrences/);
+assert.throws(()=>parseLodgifyCalendar("invalid"),/incomplet/);
+console.log("PAPA-100 : tests du parseur iCal réussis");
