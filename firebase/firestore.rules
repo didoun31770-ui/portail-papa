@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function activeUser() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true;
+    }
+    function superAdmin() {
+      return activeUser()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'superadmin';
+    }
+    function papaMember() {
+      return activeUser()
+        && exists(/databases/$(database)/documents/portals/papa/members/$(request.auth.uid))
+        && get(/databases/$(database)/documents/portals/papa/members/$(request.auth.uid)).data.active == true
+        && get(/databases/$(database)/documents/portals/papa/members/$(request.auth.uid)).data.role == 'contributor';
+    }
+
+    match /users/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || superAdmin());
+      allow list: if superAdmin();
+      // No client may create or change roles, including a superadmin.
+      allow create, update, delete: if false;
+    }
+
+    match /portals/papa/members/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || superAdmin());
+      allow list: if superAdmin();
+      // Membership is provisioned in the Firebase console or a future audited backend.
+      allow create, update, delete: if false;
+    }
+
+    // Stage 1: the photos, albums, comments, other portals and all unknown paths
+    // stay inaccessible through the Firestore client SDK.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
