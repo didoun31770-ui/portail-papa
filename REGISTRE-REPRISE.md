@@ -399,3 +399,6 @@ Ajout `backend/papa-worker/src/webp-integrity.js` et sept tests dans `tests/webp
 
 ## 18/12/2026 — PAPA-152, CI WebP validée
 Workflow https://github.com/didoun31770-ui/portail-papa/actions/runs/50327123153, job 155244891112 : **116/116 tests réussis**, syntaxe et contrôle Base64 réussis. Validation WebP RIFF intégrée au chemin d'upload, mais pas de décodage complet ni de tests sur un corpus réel. Aucun déploiement, route upload désactivée. Reprise : contrôle JPEG/EXIF et tests réels OAuth/Drive.
+
+## 18/12/2026 — PAPA-153, en-têtes JPEG et métadonnées EXIF
+Création `backend/papa-worker/src/jpeg-integrity.js`, six tests `tests/jpeg-integrity.test.mjs`, branchement dans `src/upload.js` avant OAuth/Drive. Refus des segments malformés, SOF dupliqué, cumul EXIF APP1 >256 Kio. CI https://github.com/didoun31770-ui/portail-papa/actions/runs/50327467406, job 155246046173 : **122/122 tests réussis**, syntaxe et contrôle Base64 réussis. Limites : aucun décodage complet, EXIF/GPS non supprimés. Ne pas activer les imports avant politique confidentialité EXIF, tests réels et déploiement isolé. Ispagnac inchangé.
