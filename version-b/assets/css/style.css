@@ -60,3 +60,14 @@ body{background:var(--bg)}
 .next p{color:#4e6056;font-size:13px;line-height:1.45;margin:0}
 .next a{color:#526b7a;font-size:13px;font-weight:750;white-space:nowrap}
 @media(max-width:680px){.next{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:9px 12px}.next a{grid-column:2;justify-self:start;margin:0}}
+
+/* Navigation personnalisable — PAPA-076 */
+.bottom .nav-glyph{font-size:23px;line-height:1.1;display:block}
+.nav-editor{background:#fffcf5;border:1px solid #d5d6c6;border-radius:18px;padding:18px;margin:20px 0 110px;max-width:700px}
+.nav-editor h2{margin:0 0 6px;font-size:21px}.nav-editor p{font-size:13px;color:#526b7a}
+.nav-editor-row{display:flex;align-items:center;gap:8px;min-height:54px;border-bottom:1px solid #d5d6c6}
+.nav-editor-row strong{flex:1;min-width:0;font-size:13px}.nav-editor-row input{width:19px;height:19px}
+.nav-editor-row select{width:60px;min-height:40px;border-radius:8px;border:1px solid #bac8cb;background:white;font-size:21px}
+.nav-editor-row button{min-width:38px;min-height:40px;border:1px solid #bac8cb;border-radius:8px;background:#edf2f3;color:#34495e;font-size:19px}
+.nav-editor-row button:disabled{opacity:.35}.nav-editor-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.nav-editor-actions button{border:0;border-radius:10px;background:#3d5666;color:white;padding:12px}
