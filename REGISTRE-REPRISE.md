@@ -45,3 +45,6 @@ Création sur `main` d'une version indépendante dans `version-b/` : accueil mob
 
 ## Prompt de reprise — Version B
 « Dans didoun31770-ui/portail-papa, lire les deux registres et vérifier l'état réel du dépôt. Préserver index.html et maquette/. Travailler dans version-b/ pour la nouvelle alternative. Vérifier la prévisualisation Pages, les liens, images et formulaires, compléter les URL des livrets vérifiés, créer les premiers articles confirmés et choisir la transmission des remarques. Préparer la mutualisation du flux JSON entre portails sans divulguer d'informations privées. Ne jamais utiliser de Base64 graphique ; valider avec l'utilisateur avant toute bascule. »
+
+## 18/12/2026 — Correctif responsive actualités version B
+Retour utilisateur smartphone : cartes Jalberterie et Savignac côte à côte, excessivement allongées. Correctif CSS dans `version-b/assets/css/style.css` : sous 760 px, `#news.twocol` passe en une colonne ; liens internes restent deux colonnes sauf écrans très étroits (<360 px). Aucun changement à la production ni aux données. Vérification navigateur smartphone et validation utilisateur encore attendues.
