@@ -74,3 +74,5 @@
 
 | PAPA-051 | Haute | Développé, tests réels en attente | Recherche Carburants/Recharge automatique lors du changement de motorisation, origine, carburant, rayon et puissance ; adresse saisie temporisée 650 ms ; tri local sans nouvel appel routier. |
 | PAPA-052 | Haute | Développé, tests réels en attente | Étiquettes carte : prix ou puissance + distance routière OSRM en km, indépendamment du tri. Distances de la liste déjà routières. Tester lisibilité et performance avec nombreux marqueurs. |
+
+| PAPA-053 | Normale | Développé, vérification mobile en attente | Supprimer le titre « Carburants et recharge » et son paragraphe d'introduction pour afficher les filtres immédiatement sous le bandeau fixe. Page Carburants V1.0.7. |
