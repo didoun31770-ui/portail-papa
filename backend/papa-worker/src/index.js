@@ -1,7 +1,7 @@
 import { reconcileOrphans } from "./reconciliation-runner.js";
 import { uploadAndIndexPhoto } from "./upload-transaction.js";
 import { preflightPhotoUpload } from "./photo-preflight.js";
-import { enqueueOrphan, listPendingOrphans, recordOrphanOutcome } from "./reconciliation.js";
+import { enqueueOrphan, listPendingOrphans, claimPendingOrphans, recordOrphanOutcome } from "./reconciliation.js";
 import { listPhotoMetadata, registerPhoto } from "./photo-index.js";
 // Portail Papa — backend indépendant, phase 1 (albums uniquement).
 // Aucun accès Drive ni traitement photo dans cette phase.
@@ -91,6 +91,10 @@ export class PapaAlbums {
     if (action === "/reconciliation/enqueue" && request.method === "POST") {
       const result = await enqueueOrphan(this.state.storage, await request.json());
       return json(result.status, result.status < 300 ? { entry: result.entry, duplicate: result.duplicate || false } : { error: result.error }, false);
+    }
+    if (action === "/reconciliation/claim" && request.method === "POST") {
+      const result = await claimPendingOrphans(this.state.storage, await request.json());
+      return json(result.status, result.status === 200 ? { entries: result.entries } : { error: result.error }, false);
     }
     if (action === "/reconciliation/list" && request.method === "GET") {
       const result = await listPendingOrphans(this.state.storage);
