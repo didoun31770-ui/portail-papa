@@ -155,3 +155,5 @@
 | PAPA-093 | Haute | Proposition WhatsApp développée ; calendrier partagé en attente | Formulaire dates arrivée/départ non passées, contrôle départ > arrivée, message facultatif, aperçu et WhatsApp. Aucune réservation simulée, aucune donnée persistée. À tester sur Android. |
 
 | PAPA-094 | Haute | Audit effectué ; backend non déployé | Agenda privé à deux : audit Ispagnac réalisé, conception sécurisée dans docs/PAPA-094-AGENDA-COLLABORATIF.md ; confirmer identités et accès Firebase, créer espace isolé, règles, tests et UI partagée. |
+
+| PAPA-095 | Validé | Décision utilisateur | Supprimer entièrement la gestion des chevauchements du calendrier Papa ; plusieurs propositions aux mêmes dates sont acceptées sans alerte ni blocage. |
