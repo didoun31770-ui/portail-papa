@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { validateImageHeader, MAX_IMAGE_BYTES } from "../src/photos.js";
+const jpeg = Uint8Array.from([255,216,255,224,0,16,74,70,73,70,0,0]);
+const png = Uint8Array.from([137,80,78,71,13,10,26,10,0,0,0,13]);
+const webp = Uint8Array.from([82,73,70,70,40,0,0,0,87,69,66,80]);
+test("JPEG signature accepted", () => assert.equal(validateImageHeader(jpeg,"image/jpeg",100).ok,true));
+test("PNG signature accepted", () => assert.equal(validateImageHeader(png,"image/png",100).ok,true));
+test("WebP signature accepted", () => assert.equal(validateImageHeader(webp,"image/webp",100).ok,true));
+test("declared MIME mismatch rejected", () => assert.equal(validateImageHeader(jpeg,"image/png",100).error,"image_signature"));
+test("unknown image rejected", () => assert.equal(validateImageHeader(new Uint8Array(12),"image/jpeg",100).ok,false));
+test("oversized image rejected", () => assert.equal(validateImageHeader(jpeg,"image/jpeg",MAX_IMAGE_BYTES+1).error,"image_size"));
+test("unsupported image type rejected", () => assert.equal(validateImageHeader(jpeg,"image/svg+xml",100).error,"image_type"));
