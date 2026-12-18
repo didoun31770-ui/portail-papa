@@ -28,7 +28,7 @@ if(origin==='home'){home=await papaHome();if(!home)throw Error('Enregistre une a
 el('search').onclick=()=>search(false);
 // PAPA-104 : le domicile enregistré devient l'origine par défaut à chaque ouverture.
 const savedHome=(localStorage.getItem('portail-papa.home-address')||'').trim();
-if(savedHome){el('origin').value='home';sync();void search(true)}else{document.dispatchEvent(new Event('mobility:origin-request'))}
+if(savedHome){el('origin').value='home';sync();void search(true)}else{setTimeout(()=>document.dispatchEvent(new Event('mobility:origin-request')),0)}
 }
 // Adaptation Portail Papa : démarrage autonome et adresse du domicile enregistrée.
 async function papaHome(){const address=localStorage.getItem('portail-papa.home-address')?.trim();if(!address)return null;try{const r=await fetch('https://data.geopf.fr/geocodage/search?'+new URLSearchParams({q:address,limit:1}));const j=await r.json();return j.features?.[0]?.geometry?.coordinates?.slice().reverse()||null}catch{return null}}
