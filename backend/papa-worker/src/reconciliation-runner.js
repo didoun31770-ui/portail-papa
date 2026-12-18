@@ -23,11 +23,23 @@ export async function reconcileOrphans({
   for (const entry of selected) {
     let ok = false, error = null;
     try {
+      // Fail closed: never delete a file that has actually been committed to the photo index.
+      const lookup = await store.fetch("https://internal/photos/is-indexed", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ fileId: entry.fileId }),
+      });
+      if (!lookup.ok) throw new Error("photo_index_check_unavailable");
+      const status = await lookup.json();
+      if (typeof status.indexed !== "boolean") throw new Error("photo_index_check_invalid");
+      if (status.indexed) {
+        ok = true; // Queue incident resolved, file intentionally retained.
+      } else {
       await remover({
         fetcher, rootFolderId: env.PAPA_DRIVE_ROOT_FOLDER_ID,
         accessToken, fileId: entry.fileId,
       });
       ok = true;
+      }
     } catch (e) {
       // A file already absent from Drive needs no second deletion. This is safe
       // only for a queued file previously created by the Papa upload service.
