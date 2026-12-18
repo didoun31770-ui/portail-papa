@@ -28,3 +28,12 @@
 .visit-proposal .visit-button{justify-self:start;cursor:pointer}.visit-proposal .visit-button:disabled{opacity:.5;cursor:not-allowed}
 .visit-preview{background:#f1ead9;border-radius:10px;padding:9px 12px;font-size:13px}.visit-preview:empty{display:none}
 @media(max-width:420px){.visit-dates{grid-template-columns:1fr}}
+
+.visit-calendar{margin:12px 0 18px;padding:13px;border:1px solid var(--line);border-radius:14px}
+.visit-calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.visit-calendar-head strong{text-transform:capitalize}
+.visit-calendar-head button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:5px 13px;font-size:23px;cursor:pointer}.visit-calendar-head button:disabled{opacity:.35}
+.visit-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.visit-weekday{text-align:center;font-size:11px;color:var(--muted);padding:4px 0}
+.visit-date{aspect-ratio:1.2;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit;font-size:13px}
+.visit-date.today{border:2px solid var(--dark)}.visit-date.endpoint{background:var(--dark);color:white}.visit-date.selected-range{background:#d9e7de}.visit-date:disabled{opacity:.3;cursor:not-allowed}
+.visit-date:focus-visible{outline:3px solid #3479b7;outline-offset:2px}
+.visit-calendar .note{margin:12px 0 0}
