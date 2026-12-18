@@ -23,6 +23,6 @@ export function validateWebpContainer(bytes){
     }
     pos=end;
   }
-  return pos===bytes.length&&(primary===1||extended)
+  return pos===bytes.length&&primary===1
     ?{ok:true}:{ok:false,error:"webp_structure"};
 }
