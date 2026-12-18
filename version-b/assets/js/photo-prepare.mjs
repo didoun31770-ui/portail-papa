@@ -7,9 +7,16 @@ const intro=document.createElement("p");intro.textContent="Sélectionne jusqu’
 const input=document.createElement("input");input.type="file";input.accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp";input.multiple=true;input.setAttribute("aria-label","Choisir des photos à préparer");
 const check=document.createElement("button");check.type="button";check.textContent="Vérifier mes photos";
 const result=document.createElement("p");result.setAttribute("role","status");
-panel.append(heading,intro,input,check,result);host.after(panel);
+const drop=document.createElement("div");drop.className="photo-drop";drop.tabIndex=0;drop.textContent="Sur ordinateur : glisse ici tes photos depuis un dossier, ou utilise le bouton de sélection. Sur téléphone : sélectionne les photos dans ta galerie.";
+let chosen=[];const count=()=>{result.textContent=chosen.length+" photo(s) sélectionnée(s).";};
+input.addEventListener("change",()=>{chosen=[...input.files];count()});
+for(const event of ["dragenter","dragover"]){drop.addEventListener(event,e=>{e.preventDefault();drop.classList.add("dragging")})}
+for(const event of ["dragleave","drop"]){drop.addEventListener(event,e=>{e.preventDefault();drop.classList.remove("dragging")})}
+drop.addEventListener("drop",e=>{const files=[...e.dataTransfer.files];chosen=files;input.value="";count()});
+drop.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();input.click()}});
+panel.append(heading,intro,input,drop,check,result);host.after(panel);
 check.onclick=async()=>{
-const files=[...input.files];if(!files.length){result.textContent="Choisis au moins une photo.";return}
+const files=chosen;if(!files.length){result.textContent="Choisis au moins une photo.";return}
 if(files.length>BATCH_MAX){result.textContent="Limite de "+BATCH_MAX+" photos par lot.";return}
 const box=window.PapaPhotoMessages?.open({title:"Vérification des photos",message:"Analyse des fichiers sélectionnés…",operation:"verify",working:true});
 check.disabled=true;let valid=0,invalid=0,details=[];
