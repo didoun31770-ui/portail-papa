@@ -53,3 +53,7 @@
 | PAPA-037 | Haute | Développé, tests navigateur en attente | Carte carburants : repère distinct de la position de référence (GPS, adresse libre, domicile), visible même sans station ; recentrage sur repère et stations. |
 | PAPA-038 | Haute | Développé partiellement, validation graphique en attente | En-têtes de la version B : pictogramme maison existant cliquable vers accueil et accès Réglages harmonisé ; choisir/valider un logo définitif. |
 | PAPA-039 | Haute | À tester | Carte Leaflet : bascule liste/carte, changement d'origine, GPS refusé, adresse domicile modifiée, géocodage, 0 résultat, marqueur et centrage sur smartphone. |
+
+| PAPA-040 | Haute | Déployé dans main, validation publique en attente | Version B désignée référence utilisateur ; racine `index.html` redirige vers `version-b/`, ancienne page archivée dans `archive-version-originale/index.html`. |
+| PAPA-041 | Haute | À vérifier | Vérifier le domaine personnalisé, les liens, l'archive, les outils hérités, les fichiers et le parcours smartphone après bascule ; remplacer progressivement les renvois vers l'ancien portail. |
+| PAPA-042 | Normale | Réalisé, contrôle visuel en attente | Titre de la rubrique actualités remplacé par « Des nouvelles de chez nous » sur l'accueil et la page actualités. |
