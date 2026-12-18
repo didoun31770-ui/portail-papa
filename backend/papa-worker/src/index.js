@@ -1,3 +1,4 @@
+import { publicPhoto, readBoundedPhotoBody } from "./upload-boundary.js";
 import { reconcileOrphans } from "./reconciliation-runner.js";
 import { uploadAndIndexPhoto } from "./upload-transaction.js";
 import { preflightPhotoUpload } from "./photo-preflight.js";
@@ -221,15 +222,13 @@ export default {
       const mime = request.headers.get("content-type");
       if (!["image/jpeg", "image/png", "image/webp"].includes(mime))
         return json(415, { error: "invalid_photo_type" }, cors);
-      const sizeHeader = request.headers.get("content-length");
-      const length = sizeHeader === null ? NaN : Number(sizeHeader);
-      if (!Number.isSafeInteger(length) || length < 12 || length > 20 * 1024 * 1024)
-        return json(413, { error: "invalid_photo_size" }, cors);
       let bytes;
       try {
-        bytes = new Uint8Array(await request.arrayBuffer());
-        if (bytes.length !== length) return json(400, { error: "photo_size_mismatch" }, cors);
-      } catch { return json(400, { error: "invalid_photo_body" }, cors); }
+        bytes = await readBoundedPhotoBody(request);
+      } catch (error) {
+        return json(error?.message === "invalid_photo_size" ? 413 : 400,
+          { error: error?.message === "invalid_photo_size" ? "invalid_photo_size" : "invalid_photo_body" }, cors);
+      }
       try {
         const indexer = async metadata => {
           const res = await store.fetch("https://internal/photos/register", {
@@ -251,7 +250,7 @@ export default {
         });
         // Never leak the Drive file ID or OAuth token.
         return json(result.status, result.status === 201
-          ? { photo: result.photo }
+          ? { photo: publicPhoto(result.photo) }
           : { error: result.error, reconciliationRequired: result.reconciliationRequired || false,
               queued: result.queued || false }, cors);
       } catch { return json(503, { error: "photo_upload_unavailable" }, cors); }
