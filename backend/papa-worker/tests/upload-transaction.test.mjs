@@ -72,3 +72,25 @@ test("Drive deletion after parent verification expects HTTP 204",async()=>{
     accessToken:"server-only-access-token",fileId:"PrivatePhotoFile123"}),true);
   assert.equal(count,2);
 });
+
+test("failed cleanup persists orphan via reconciliation callback",async()=>{
+  let recorded;
+  const r=await uploadAndIndexPhoto({...base,
+    indexer:async()=>({status:409,error:"photo_quota"}),
+    remover:async()=>{throw Error("Drive unavailable");},
+    enqueueReconciliation:async entry=>{recorded=entry;return {status:201};},
+  });
+  assert.equal(r.queued,true);
+  assert.equal(r.reconciliationRequired,true);
+  assert.equal(recorded.fileId,"PrivatePhotoFile123");
+  assert.equal(recorded.albumId,albumId);
+});
+test("failed reconciliation enqueue is reported, not masked",async()=>{
+  const r=await uploadAndIndexPhoto({...base,
+    indexer:async()=>({status:409,error:"photo_quota"}),
+    remover:async()=>{throw Error("Drive unavailable");},
+    enqueueReconciliation:async()=>{throw Error("Storage unavailable");},
+  });
+  assert.equal(r.queued,false);
+  assert.equal(r.reconciliationRequired,true);
+});
