@@ -52,3 +52,11 @@ body{background:var(--bg)}
 .hero-shortcuts a{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:#fffcf5;color:#344d5b;touch-action:manipulation}
 .hero-shortcuts svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:380px){.hero.hero-compact{padding:14px 12px;gap:8px}.hero-shortcuts{gap:7px}.hero-shortcuts a{width:44px;height:44px}.hero-compact h1{font-size:22px}.hero-compact .hero-greeting p{font-size:12px}}
+
+/* 1.0.9 — carte escapade harmonisée avec la charte ivoire/ardoise */
+.next{background:#fffcf5;border:1px solid #d5d6c6;box-shadow:0 3px 14px #4e39240a;gap:14px;padding:17px 18px}
+.nexticon{background:#e7edf0;color:#526b7a;border-radius:12px;width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;font-size:26px}
+.next h2{font-size:clamp(20px,2.7vw,25px);margin:0 0 4px}
+.next p{color:#4e6056;font-size:13px;line-height:1.45;margin:0}
+.next a{color:#526b7a;font-size:13px;font-weight:750;white-space:nowrap}
+@media(max-width:680px){.next{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:9px 12px}.next a{grid-column:2;justify-self:start;margin:0}}
