@@ -236,3 +236,6 @@ Agenda privé à deux, **sans approbation**. Chacun peut créer, modifier, confi
 
 ## PAPA-097 — nouveau besoin métier validé
 Le calendrier père/fils devra intégrer ultérieurement le flux iCal de réservation Lodgify du pigeonnier pour bloquer les jours incompatibles avec des sorties. Source en lecture seule, lien iCal privé côté serveur, affichage de périodes « indisponible » sans données voyageurs. Règle métier à préciser : toutes les dates réservées ou seulement arrivées/départs. Les conflits avec Lodgify sont à signaler ; toujours aucune gestion de chevauchement entre propositions familiales. Voir `docs/PAPA-094-AGENDA-COLLABORATIF.md`. **Aucune connexion Lodgify effectuée.**
+
+## PAPA-098 — décision métier confirmée
+Bloquer **toute la période d'occupation** du pigeonnier issue du futur iCal Lodgify, car la visite du père à la maison inclut la découverte des travaux. Pas seulement les arrivées/départs. Respecter les dates de fin exclusives iCal ; les nouvelles propositions sont empêchées pendant l'occupation ; un rendez-vous existant devenu incompatible est signalé, non supprimé. La connexion Lodgify reste à développer.
