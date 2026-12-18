@@ -42,3 +42,13 @@ body{background:var(--bg)}
 .heroaction span{color:#637582}
 .quick a{background:#3d5666;color:#fff}
 .quick small{color:#e0eaf0}
+
+/* 1.0.8 — accueil familial compact, deux raccourcis accessibles */
+.hero.hero-compact{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 19px;margin:12px 0 23px;border-radius:18px;min-height:94px}
+.hero-compact .hero-greeting{min-width:0;flex:1}
+.hero-compact h1{font-size:clamp(23px,4vw,32px);line-height:1.15;margin:0 0 4px;font-weight:650}
+.hero-compact .hero-greeting p{font-size:13px;line-height:1.35;color:#e5edf1;margin:0}
+.hero-shortcuts{display:flex;align-items:center;gap:9px;flex:none}
+.hero-shortcuts a{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:#fffcf5;color:#344d5b;touch-action:manipulation}
+.hero-shortcuts svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:380px){.hero.hero-compact{padding:14px 12px;gap:8px}.hero-shortcuts{gap:7px}.hero-shortcuts a{width:44px;height:44px}.hero-compact h1{font-size:22px}.hero-compact .hero-greeting p{font-size:12px}}
