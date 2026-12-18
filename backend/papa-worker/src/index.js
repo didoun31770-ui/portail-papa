@@ -242,6 +242,36 @@ export default {
     }
     if (url.pathname === "/health" && request.method === "GET")
       return json(200, { service: "atc-papa-documents", phase: "albums", deployed: true }, cors);
+    if (url.pathname === "/v1/papa/admin/drive-diagnostic") {
+      if (request.method !== "GET") return json(405, { error: "method_denied" }, cors);
+      let admin;
+      try { admin = await authorize(request, env); }
+      catch { return json(503, { error: "auth_unavailable" }, cors); }
+      if (!admin || admin.role !== "superadmin") return json(403, { error: "access_denied" }, cors);
+      try {
+        const { accessToken } = await refreshPapaDriveAccessToken(env);
+        const folderId = env.PAPA_DRIVE_ROOT_FOLDER_ID;
+        const endpoint = "https://www.googleapis.com/drive/v3/files/" +
+          encodeURIComponent(folderId) + "?fields=id,name,mimeType,trashed";
+        const response = await fetch(endpoint, {
+          method: "GET",
+          headers: { authorization: "Bearer " + accessToken },
+          redirect: "manual",
+          signal: AbortSignal.timeout(10000),
+        });
+        if (!response.ok) return json(200, {
+          oauth: "ok", drive: "failed", driveStatus: response.status
+        }, cors);
+        const folder = await response.json();
+        if (folder?.id !== folderId ||
+            folder?.mimeType !== "application/vnd.google-apps.folder" ||
+            folder?.trashed === true)
+          return json(200, { oauth: "ok", drive: "invalid_folder" }, cors);
+        return json(200, { oauth: "ok", drive: "ok", folderName: folder.name }, cors);
+      } catch {
+        return json(200, { oauth: "failed", drive: "not_tested" }, cors);
+      }
+    }
     const albumRoute = url.pathname === "/v1/papa/albums";
     const photoParts = url.pathname.split("/");
     const photoListRoute = photoParts.length === 6 && photoParts[1] === "v1" &&
