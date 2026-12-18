@@ -149,3 +149,5 @@
 | PAPA-089 | Haute | Développé sur GitHub ; tests smartphone/PC à valider | Accueil épuré : bonjour, souvenirs, escapade, deux cartes domaines ; suppression blocs actualités/services pratiques ; pictogramme WhatsApp (partage sans destinataire présélectionné, numéro à confirmer). |
 | PAPA-090 | Haute | Page créée ; calendrier collaboratif en attente | Nouvelle page Venir : météo existante, Waze/Maps, proposition WhatsApp ; prochain chantier réutilisation sécurisée du calendrier Ispagnac (authentification deux personnes, propositions, confirmations, disponibilités). |
 | PAPA-091 | Moyenne | Pages de base créées ; contenus à compléter | Pages Jalberterie et Savignac-Mona : sites officiels, accès actualités/remarques, emplacement médias et livrets ; rechercher/vérifier PDF de presse et liens avant publication. |
+
+| PAPA-092 | Moyenne | Développé sur GitHub ; test réseau réel à effectuer | Afficher sur Venir les prévisions Open-Meteo réelles des cinq prochains jours, températures min/max, conditions et risque de pluie ; lien météo détaillée conservé, message d'erreur prévu. |
