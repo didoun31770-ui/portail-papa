@@ -31,3 +31,6 @@ Contrat de sécurité et audit du client Ispagnac documentés dans [docs/PAPA-08
 
 ### Ajustement ergonomique — PAPA-086
 Page Souvenirs allégée : un bouton ouvre une fenêtre explicative, aucun panneau de brouillons. Lors de R3, remplacer l'information par le véritable parcours créer/importer, 10 photos max, optimisation automatique silencieuse et animation indiquant les étapes **réelles** pour chaque photo. Aucune simulation d'upload en R1.
+
+### Ajustement présentation — PAPA-087
+Souvenirs propose désormais Liste, Mosaïque et Étendue, avec mémorisation locale et bouton d'album à côté du titre. Code livré, tests visuels et ergonomiques encore à valider.
