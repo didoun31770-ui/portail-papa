@@ -13,6 +13,21 @@ const ITEMS=[
 const icons=["⌂","⛽","↗","☷","▧","◇","☀","⚙","♡","☆","✦","⌕","▤","☰","♧","♜"];
 const root=new URL(document.currentScript.src,location.href);const base=new URL("../../",root);
 const byId=id=>ITEMS.find(i=>i.id===id);
+/* Réglages : bouton basculant, retour sûr à la dernière page du portail. */
+const LAST_PAGE="portail-papa:settings-return:v1";
+const homeUrl=new URL("index.html",base),settingsUrl=new URL("parametres.html",base);
+const onSettings=location.pathname===settingsUrl.pathname;
+function safeReturn(){
+ try{const raw=sessionStorage.getItem(LAST_PAGE);if(raw){const u=new URL(raw,location.href);if(u.origin===location.origin&&u.pathname.startsWith(base.pathname)&&u.pathname!==settingsUrl.pathname)return u.href}}catch{}
+ return homeUrl.href;
+}
+function toggleSettings(e){
+ if(onSettings){e.preventDefault();location.assign(safeReturn())}
+ else{try{sessionStorage.setItem(LAST_PAGE,location.href)}catch{}}
+}
+if(!onSettings){try{sessionStorage.setItem(LAST_PAGE,location.href)}catch{}}
+document.querySelectorAll('a.settings').forEach(a=>{a.setAttribute("aria-label",onSettings?"Fermer les réglages":"Ouvrir les réglages");if(onSettings){a.textContent="✕ Fermer";a.href=safeReturn()}a.addEventListener("click",toggleSettings)});
+
 const load=()=>{try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(Array.isArray(x)&&x.length&&x.length<=5&&x.every(y=>y&&byId(y.id)&&icons.includes(y.icon))&&new Set(x.map(y=>y.id)).size===x.length)return x}catch{}return DEFAULT.map(id=>({id,icon:byId(id).icon}))};
 const save=items=>{localStorage.setItem(KEY,JSON.stringify(items));render()};
 const lastPageKey="portail-papa:last-page:v1";
