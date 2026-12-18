@@ -60,3 +60,5 @@
 
 | PAPA-043 | Haute | Développé, validation visuelle en attente | Restaurer la charte historique écrue/ivoire/vert et afficher les logos Jalberterie et Savignac-Mona dans les cartes d'actualités de la version de référence. |
 | PAPA-044 | Haute | À tester | Contrôler l'affichage effectif des deux fichiers WebP historiques, les chemins relatifs depuis /version-b/, le responsive mobile et les contrastes après changement de palette. |
+
+| PAPA-045 | Haute | Développé, vérification publique en attente | Affichage uniforme « Version 1.0.1 » sous PORTAIL PAPA dans le bandeau des huit pages principales de la version de référence ; incrémenter à chaque livraison visible. |
