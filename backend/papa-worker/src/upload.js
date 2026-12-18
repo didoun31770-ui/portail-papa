@@ -1,3 +1,4 @@
+import { inspectImageDimensions } from "./image-dimensions.js";
 // Service d'import Papa : orchestration privée, non exposée par une route HTTP.
 // Le fournisseur de jeton est exclusivement serveur. Aucun contenu Base64.
 import { validateImageHeader, MAX_IMAGE_BYTES } from "./photos.js";
@@ -14,6 +15,8 @@ export async function preparePrivatePhotoUpload({
   if (bytes.byteLength > MAX_IMAGE_BYTES) throw new Error("image_size");
   const validation = validateImageHeader(bytes.subarray(0, 16), declaredType, bytes.byteLength);
   if (!validation.ok) throw new Error(validation.error);
+  const dimensions = inspectImageDimensions(bytes, validation.mime);
+  if (!dimensions.ok) throw new Error(dimensions.error);
   if (!env || typeof env.PAPA_DRIVE_ROOT_FOLDER_ID !== "string")
     throw new Error("missing_papa_folder");
   const name = crypto.randomUUID() + "." + EXT[validation.mime];
