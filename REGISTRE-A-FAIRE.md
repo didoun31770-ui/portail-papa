@@ -157,3 +157,5 @@
 | PAPA-094 | Haute | Audit effectué ; backend non déployé | Agenda privé à deux : audit Ispagnac réalisé, conception sécurisée dans docs/PAPA-094-AGENDA-COLLABORATIF.md ; confirmer identités et accès Firebase, créer espace isolé, règles, tests et UI partagée. |
 
 | PAPA-095 | Validé | Décision utilisateur | Supprimer entièrement la gestion des chevauchements du calendrier Papa ; plusieurs propositions aux mêmes dates sont acceptées sans alerte ni blocage. |
+
+| PAPA-096 | Haute | Décision validée ; implémentation en attente | Agenda privé à deux sans approbation : deux statuts proposé/confirmé ; droits égaux pour créer, modifier, confirmer et supprimer ; WhatsApp facultatif. |
