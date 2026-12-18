@@ -6,12 +6,12 @@ import { deletePrivatePhoto } from "./drive.js";
 
 export async function uploadAndIndexPhoto({
   env, albumId, uploaderUid, bytes, declaredType,
-  indexer, enqueueReconciliation, remover = async ({ env, fileId, fetcher }) => {
+  indexer, checkIndexed, enqueueReconciliation, remover = async ({ env, fileId, fetcher }) => {
     const { accessToken } = await refreshPapaDriveAccessToken(env, { fetcher });
     return deletePrivatePhoto({ fetcher, rootFolderId: env.PAPA_DRIVE_ROOT_FOLDER_ID, accessToken, fileId });
   }, uploader, tokenProvider, fetcher,
 }) {
-  if (typeof indexer !== "function" || typeof remover !== "function")
+  if (typeof indexer !== "function" || typeof checkIndexed !== "function" || typeof remover !== "function")
     throw new Error("photo_index_services_missing");
   // L'album doit être vérifié avant upload par le contrôleur appelant.
   const uploaded = await preparePrivatePhotoUpload({
@@ -28,6 +28,27 @@ export async function uploadAndIndexPhoto({
   }
   if (result?.status === 201 && result.photo)
     return { status: 201, photo: result.photo };
+  // A lost index response may conceal a successful commit. Never delete on uncertainty.
+  let indexStatus;
+  try {
+    indexStatus = await checkIndexed({ fileId: uploaded.driveFileId, albumId });
+  } catch {
+    indexStatus = null;
+  }
+  if (indexStatus?.indexed === true)
+    return { status: 503, error: "index_commit_uncertain", cleaned: false,
+      reconciliationRequired: false, indexed: true };
+  if (indexStatus?.indexed !== false) {
+    let queued = false;
+    try {
+      const queuedResult = await enqueueReconciliation?.({
+        fileId: uploaded.driveFileId, albumId, reason: "index_check_unavailable",
+      });
+      queued = queuedResult?.status === 201 || queuedResult?.status === 200;
+    } catch { /* Report unresolved incident without attempting deletion. */ }
+    return { status: 503, error: "index_check_unavailable", cleaned: false,
+      reconciliationRequired: true, queued };
+  }
   // Never claim that cleanup succeeded unless the Drive API confirms it.
   try {
     await remover({ env, fileId: uploaded.driveFileId, fetcher });
