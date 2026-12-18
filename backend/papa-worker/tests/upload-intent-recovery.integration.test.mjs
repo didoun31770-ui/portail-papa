@@ -35,7 +35,7 @@ test("recovery marks a found file without deleting it",async()=>{
     assert.equal(JSON.parse(init.body).fileId,file.id);
     return Response.json({marked:true});
   }};
-  const result=await inspectUploadIntents({env:{PAPA_DRIVE_ROOT_FOLDER_ID:rootFolderId},store,
+  const result=await inspectUploadIntents({env:{PAPA_DRIVE_ROOT_FOLDER_ID:rootFolderId},store,now:Date.parse("2026-12-18T16:05:00.000Z"),
     tokenProvider:async()=>({accessToken}),
     lookup:async()=>file});
   assert.deepEqual(result,{inspected:1,found:1,missing:0,failed:0});
@@ -44,7 +44,7 @@ test("recovery marks a found file without deleting it",async()=>{
 test("missing upload is not marked or deleted",async()=>{
   let calls=0;
   const store={fetch:async()=>{calls++;return Response.json({entries:[{intentId,name,status:"reserved"}]});}};
-  const result=await inspectUploadIntents({env:{PAPA_DRIVE_ROOT_FOLDER_ID:rootFolderId},store,
+  const result=await inspectUploadIntents({env:{PAPA_DRIVE_ROOT_FOLDER_ID:rootFolderId},store,now:Date.parse("2026-12-18T16:05:00.000Z"),
     tokenProvider:async()=>({accessToken}),lookup:async()=>null});
   assert.equal(result.missing,1);assert.equal(calls,1);
 });
