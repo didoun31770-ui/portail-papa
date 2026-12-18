@@ -141,3 +141,6 @@
 .news-landing-card:focus-visible{outline:3px solid #526b7a;outline-offset:3px}
 @media(max-width:680px){.news-landing-grid{gap:12px}.news-landing-card{min-height:clamp(210px,35vh,330px);padding:18px 10px;gap:12px}.news-landing-card img{width:clamp(70px,20vw,110px);height:clamp(70px,20vw,110px);padding:8px}.news-landing-card strong{font-size:clamp(17px,4vw,23px)}.news-landing-card small{font-size:12px}.news-landing-more{font-size:12px}}
 @media(max-width:360px){.news-landing-card{padding:13px 7px}.news-landing-card strong{font-size:16px}.news-landing-card small{font-size:11px}}
+
+/* PAPA-111 — pages domaines : accès au dernier bouton malgré le menu inférieur fixe. */
+.domain-detail-page main.wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom, 0px))}
