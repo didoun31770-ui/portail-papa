@@ -218,3 +218,6 @@ Titre « Nos souvenirs » masqué visuellement mais maintenu en h1 accessible. B
 - `version-b/jalberterie.html` et `version-b/savignac.html` : pages dédiées avec liens officiels et actualités ; médias/PDF et livrets non vérifiés donc pas de faux liens.
 - `version-b/assets/js/bottom-nav.js` : `venir` pointe désormais sur `venir.html` au lieu du GPS externe ; correction d'une double déclaration const (bug de syntaxe potentiel). Versions du script passées à `?v=4` sur les pages principales.
 - Tests : commits GitHub réalisés, **aucun test réel Android/PC, aucune validation utilisateur**. À vérifier : navigation et menu personnalisable, carte responsive, météo, liens externes, photos souvenirs, pages domaine, WhatsApp. Prochain développement : réemploi Firebase Ispagnac pour agenda privé à deux, après audit des règles de sécurité.
+
+## 18/12/2026 — PAPA-092 météo intégrée à Venir
+Création `version-b/assets/js/visit-forecast.js`, modification `version-b/venir.html` et `version-b/assets/css/home-visit.css`. Prévisions réelles Open-Meteo (5 jours, coordonnées Jalberterie), conditions, probabilité de pluie, min/max ; erreur explicite et lien vers `meteo.html`. Pas de clé API ni de données fictives. Commit GitHub réalisé, **chargement réseau et rendu mobile à vérifier par l'utilisateur**. Calendrier collaboratif toujours en attente d'authentification sécurisée.
