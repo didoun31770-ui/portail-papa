@@ -4,7 +4,7 @@
 Ce document décrit l'interface à raccorder. Il ne constitue pas un backend actif et ne donne aucun droit d'accès. Le site GitHub Pages reste public : **ne jamais considérer une page masquée comme une protection des photos**.
 
 ## Réutilisation ATC Documents
-Le Worker ATC Documents V0.6.4 et son OAuth Google Drive `drive.file` ont été signalés comme opérationnels pour Ispagnac. Son code source, ses routes et ses règles d'autorisation n'ont pas pu être localisés ni audités dans les dépôts accessibles lors de cette étape. **Ne pas réutiliser ses endpoints à l'aveugle.** Aucune clé OAuth, aucun jeton Firebase ni identifiant personnel dans le dépôt.
+Le code compilé du Worker ATC Documents, version annoncée **0.6.24**, a été récupéré et sauvegardé dans le dépôt privé `didoun31770-ui/atelier-des-curiosites`, sous `archives/atc-documents/2026-12-18/`. Un audit initial et un candidat de durcissement non déployé y figurent. Le Worker actuel est lié à Firebase `ispagnac-famille` et à l'origine Ispagnac : **ne pas connecter Papa directement à ses routes**. L'architecture cible figure dans `docs/ARCHITECTURE-SOUVENIRS-PAPA.md`. Aucun secret OAuth ni jeton dans le dépôt public.
 
 ## Autorisations à implémenter côté serveur
 - Authentification Firebase valide et vérification du jeton côté Worker.
