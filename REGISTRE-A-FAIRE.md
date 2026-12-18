@@ -209,3 +209,5 @@
 
 | PAPA-121 | Validé sur site réel | Le propriétaire confirme « Profil actif et rôle superadmin confirmé par Firestore. Les albums restent verrouillés. » après publication manuelle des règles phase 1. Connexion et lecture de son profil autorisées ; les refus multi-comptes réels et l'API souvenirs restent à tester. |
 | PAPA-122 | Haute — en attente | Auditer Worker ATC Documents et droits Google Drive avant d'activer albums/photos/commentaires. Confirmer UID du père et provisionner appartenance ; ne pas exposer les 13 photos du dépôt public comme privées. |
+
+| PAPA-123 | À vérifier | Recherche ciblée du Worker ATC Documents V0.6.4 : aucun code source confirmé dans les dépôts accessibles (`ispagnac-demo`, `atelier-des-curiosites`, `jalberterie-wiki`). Ne pas brancher le Portail Papa à un endpoint non audité. Identifier le dépôt/code source ou exporter le Worker depuis Cloudflare avant intégration des photos. |
