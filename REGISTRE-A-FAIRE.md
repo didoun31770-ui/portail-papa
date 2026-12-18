@@ -326,3 +326,12 @@
 - [ ] Exécuter diagnostic Drive sous session Firebase superadmin et interpréter réponse.
 - [ ] Vérifier présence et validité des secrets OAuth et droits `drive.file` sans jamais exposer les valeurs.
 - [ ] Maintenir `PAPA_UPLOAD_ENABLED=false` tant que tests de bout en bout non validés.
+
+
+### PAPA-174 — Interface de diagnostic Drive et CORS domaine personnalisé
+- **Priorité : haute ; statut : code GitHub réalisé, non déployé/non testé.**
+- [x] Bouton diagnostic dans Mon compte et JS Firebase avec message sans secrets.
+- [x] CORS pour domaine personnalisé et GitHub Pages.
+- [ ] Vérifier CI/publication GitHub Pages et apparition du bouton.
+- [ ] Mettre à jour Worker local depuis GitHub, lancer tests et déployer avec --keep-vars.
+- [ ] Tester le diagnostic réel sous compte superadmin, sans divulguer jetons.
