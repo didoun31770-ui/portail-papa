@@ -98,3 +98,7 @@ La suppression compensatoire et la réconciliation utilisent désormais un signa
 ## Vérification d'intégrité PNG
 
 Le module `src/png-integrity.js` vérifie maintenant la signature PNG, l'ordre IHDR/IDAT/IEND, la cohérence des longueurs, l'absence de données après IEND et le CRC32 de **chaque chunk** avant tout accès OAuth ou transfert Drive. Il plafonne le nombre de chunks à 4096. Il ne décompresse pas les données IDAT : cette étape ne remplace donc pas un décodage complet ni une analyse EXIF. Les JPEG/WebP ne disposent pas encore d'un contrôle d'intégrité équivalent.
+
+## Contrôle du conteneur WebP
+
+`src/webp-integrity.js` vérifie la taille RIFF annoncée, les limites et alignements des chunks, l'unicité de la charge VP8/VP8L et la présence d'une charge image. Le contrôle s'exécute avant OAuth/Drive. Ce contrôle n'effectue pas le décodage complet des pixels ; les animations WebP à chunks ANIM/ANMF sans image principale sont refusées. Tests de fichiers WebP réels et de compatibilité restent nécessaires.
