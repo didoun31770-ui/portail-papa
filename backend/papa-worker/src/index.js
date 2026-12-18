@@ -45,7 +45,11 @@ async function googleJson(url, init) {
 async function diagnoseAuthorization(request, env) {
   const auth = request.headers.get("authorization") || "";
   const match = /^Bearer ([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/.exec(auth);
-  if (!match || auth.length > 12000 || !env.FIREBASE_WEB_API_KEY) return "firebase_token_missing";
+  if (!env.FIREBASE_WEB_API_KEY) return "firebase_api_key_missing";
+  if (!auth) return "authorization_header_missing";
+  if (auth.length > 12000) return "authorization_header_too_long";
+  if (!auth.startsWith("Bearer ")) return "authorization_scheme_invalid";
+  if (!match) return "firebase_token_format_invalid";
   const jwt = match[1];
   const userData = await googleJson(
     "https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + encodeURIComponent(env.FIREBASE_WEB_API_KEY),
