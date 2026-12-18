@@ -94,3 +94,24 @@ test("failed reconciliation enqueue is reported, not masked",async()=>{
   assert.equal(r.queued,false);
   assert.equal(r.reconciliationRequired,true);
 });
+
+test("Drive deletion requests are bounded by an abort signal",async()=>{
+  let calls=0;
+  const fetcher=async(_url,init)=>{
+    assert.ok(init.signal instanceof AbortSignal);
+    calls++;
+    return calls===1
+      ? new Response(JSON.stringify({parents:[env.PAPA_DRIVE_ROOT_FOLDER_ID]}),{status:200})
+      : new Response(null,{status:204});
+  };
+  await deletePrivatePhoto({fetcher,rootFolderId:env.PAPA_DRIVE_ROOT_FOLDER_ID,
+    accessToken:"server-only-access-token",fileId:"PrivatePhotoFile123"});
+  assert.equal(calls,2);
+});
+test("invalid Drive timeout rejects before network",async()=>{
+  await assert.rejects(deletePrivatePhoto({
+    fetcher:async()=>{throw Error("unexpected network");},
+    rootFolderId:env.PAPA_DRIVE_ROOT_FOLDER_ID,
+    accessToken:"server-only-access-token",fileId:"PrivatePhotoFile123",timeoutMs:300000,
+  }),/invalid_drive_timeout/);
+});
