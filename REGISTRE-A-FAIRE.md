@@ -227,3 +227,5 @@
 | PAPA-130 | Haute | Code et tests ajoutés ; CI en attente | Ajout `backend/papa-worker/tests/auth.test.mjs` (9 cas Firebase simulés), `src/photos.js` (signatures JPEG/PNG/WebP, 20 Mio) et `tests/photos.test.mjs` (7 cas). Workflow CI étendu à tous les fichiers `*.test.mjs` ; exécution 50321655026 encore en file d'attente lors de la vérification. Pas d'upload Drive ni de déploiement. |
 
 | PAPA-131 | Haute | Module Drive créé, tests CI en attente | `backend/papa-worker/src/drive.js` : adaptateur upload multipart et lecture privée avec vérification d'appartenance au dossier Papa ; neuf tests simulés dans `tests/drive.test.mjs`. CI run 50321972234 lancée, résultat à vérifier. Fournisseur OAuth Papa, dossier réel, intégration routes, index atomique, miniatures et tests réels non réalisés. |
+
+| PAPA-132 | Haute | Tests simulés validés | CI GitHub Actions run 50321972234, job 155226892763 : **37/37 tests réussis**, syntaxe et contrôle Base64 réussis. Restent OAuth réel, Drive privé, upload et lecture intégrés, miniatures, commentaires par photo et tests réels. |
