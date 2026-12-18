@@ -171,3 +171,5 @@
 | PAPA-101 | Haute | Développé sur GitHub ; validation mobile en attente | Accueil Version B compact sur un écran : suppression footer textuel, réduction marges, photos souvenirs, bandeau escapade et cartes actualités ; logos miniatures Jalberterie et Savignac-Mona expressément conservés. Vérifier absence de scroll sur le smartphone cible et accessibilité petites hauteurs. |
 
 | PAPA-102 | Haute | Correctif CSS publié dans le dépôt ; validation smartphone en attente | Après capture Android, redonner de la hauteur aux photos souvenirs et aux cartes d'actualités, logos miniatures conservés ; garder le mode compact sur écrans bas. |
+
+| PAPA-103 | Haute | Développé, tests Android en attente | Message box au lancement Carburants : GPS avec rappel autorisation, domicile modifiable et mémorisé dans les réglages, adresse libre non mémorisée ; recherche lancée après choix explicite, bouton Départ… pour rouvrir. Vérifier GPS, saisie, stockage, liste/carte et non-régression. |
