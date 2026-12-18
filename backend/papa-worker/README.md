@@ -62,3 +62,9 @@ Le module **ne crée pas** la première autorisation OAuth : elle nécessite une
 ## Compensation après transfert Drive (non raccordée)
 
 `src/upload-transaction.js` orchestre un transfert Drive suivi de l'inscription à l'index. Si l'index échoue, `deletePrivatePhoto` vérifie l'appartenance du fichier au dossier Papa avant de le supprimer. Si la suppression échoue, le résultat exige une **réconciliation** ; la file durable d'incidents reste à construire. Ce mécanisme n'est pas atomique entre Google Drive et Durable Object et **ne garantit pas** l'absence de fichiers orphelins. L'album doit être vérifié avant le transfert, le Worker HTTP ne branche pas encore cette fonction et aucune photo réelle n'a été envoyée.
+
+## File durable des orphelins Drive (préparation)
+
+`src/reconciliation.js` conserve dans le Durable Object les transferts non indexés et non supprimés. Il gère l'idempotence, une limite de 1 000 incidents, les tentatives de réparation et un statut `manual_review` après 12 échecs. Les opérations `/reconciliation/enqueue`, `/reconciliation/list` et `/reconciliation/resolve` sont **internes au Durable Object**, jamais accessibles par les routes publiques. `src/upload-transaction.js` accepte un rappel `enqueueReconciliation` et signale `queued:false` si la mise en file échoue.
+
+**À terminer avant activation :** fournir ce rappel depuis le Worker, ajouter un mécanisme de réparation planifié avec vérification Drive, gestion d'alertes en cas de file pleine et réconciliation manuelle. Aucune suppression automatique différée n'est encore déclenchée.
