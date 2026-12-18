@@ -384,3 +384,6 @@ Dans `backend/papa-worker/src/drive.js`, `deletePrivatePhoto` applique `AbortSig
 
 ## 18/12/2026 — PAPA-147, CI timeouts validée
 Workflow https://github.com/didoun31770-ui/portail-papa/actions/runs/50325086014, job 155237760558 : **94/94 tests réussis**, syntaxe et contrôle Base64 réussis. Prochaine étape : tests de latence simulée réellement bloquante, sécurité des dimensions et décodage image, puis essais Drive avec environnement séparé. Aucun Worker Papa déployé.
+
+## 18/12/2026 — PAPA-148, prévalidation dimensions image
+Création `backend/papa-worker/src/image-dimensions.js` (PNG IHDR, JPEG SOF, WebP VP8X/VP8L/VP8), neuf tests `tests/image-dimensions.test.mjs`, intégration dans `src/upload.js` avant OAuth/Drive. Limites 12 000 pixels/côté et 40 millions de pixels. Fixtures JPEG de tests adaptées. CI 50326090133 : 102/103, échec WebP VP8X dû à lecture big-endian de longueur RIFF ; correction commit `4ef2a9c16d5686ecbe823f12144e060e3f1fcc25`, revalidation CI à faire. Aucun déploiement. Attention : lecture des dimensions sans décodage complet ni vérification CRC/EXIF. Prochaine étape : valider CI, contrôler images complètes et tests Drive réels.
