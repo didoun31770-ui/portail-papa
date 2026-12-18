@@ -225,3 +225,5 @@
 | PAPA-129 | Haute | Tests unitaires réussis ; non déployé | Commentaires d'albums : API lecture/création/suppression, auteur ou superadmin, quota et validations. GitHub Actions run 50321165658 : 12/12 tests Node, syntaxe et absence d'images Base64 réussis. Photos et commentaires par photo, Drive, tests Firebase réels et déploiement restent à faire. |
 
 | PAPA-130 | Haute | Code et tests ajoutés ; CI en attente | Ajout `backend/papa-worker/tests/auth.test.mjs` (9 cas Firebase simulés), `src/photos.js` (signatures JPEG/PNG/WebP, 20 Mio) et `tests/photos.test.mjs` (7 cas). Workflow CI étendu à tous les fichiers `*.test.mjs` ; exécution 50321655026 encore en file d'attente lors de la vérification. Pas d'upload Drive ni de déploiement. |
+
+| PAPA-131 | Haute | Module Drive créé, tests CI en attente | `backend/papa-worker/src/drive.js` : adaptateur upload multipart et lecture privée avec vérification d'appartenance au dossier Papa ; neuf tests simulés dans `tests/drive.test.mjs`. CI run 50321972234 lancée, résultat à vérifier. Fournisseur OAuth Papa, dossier réel, intégration routes, index atomique, miniatures et tests réels non réalisés. |
