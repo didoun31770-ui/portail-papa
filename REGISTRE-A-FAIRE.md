@@ -217,3 +217,5 @@
 | PAPA-125 | Haute | En cours | Worker ATC Documents 0.6.24 archivé dans dépôt privé `atelier-des-curiosites`; audit approfondi : contrôles d'identité internes présents sur miniatures (pas de fuite anonyme démontrée). Durcissement de façade préparé et 4 contrôles statiques réussis, non déployé. Préparer isolation Firebase `atc-portails` et Drive Papa, tests réels requis. |
 
 | PAPA-126 | Haute | Conception réalisée | Architecture de service Papa indépendant documentée dans `docs/ARCHITECTURE-SOUVENIRS-PAPA.md` ; contrat `version-b/CONTRAT-SOUVENIRS.md` actualisé. Reste à implémenter Worker indépendant, Drive privé, provisionner père et tester API avant activation. |
+
+| PAPA-127 | Haute | Code initial créé, tests à confirmer | Worker indépendant `backend/papa-worker/src/index.js` : Firebase `atc-portails`, contrôle superadmin/contributor, liste/création d'albums via Durable Object dédié. 9 tests Node ajoutés et workflow CI ; vérifier exécution GitHub Actions et tests d'intégration avant tout déploiement. Photos, commentaires, Drive et compte père restent à implémenter. |
