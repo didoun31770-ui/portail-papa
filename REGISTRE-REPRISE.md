@@ -283,3 +283,8 @@ Application de la classe CSS `domain-detail-page` à `version-b/venir.html` pour
 
 ## 18/12/2026 — PAPA-113, nettoyage des mentions expérimentales
 Audit des pages HTML principales de `version-b/` (Météo, Remarques, Accueil, Actualités, Carburants, Venir, Jalberterie, Savignac, Paramètres, Tourisme, Souvenirs et albums historiques). Suppression des deux pieds de page « Version B expérimentale » dans `meteo.html` et `remarques.html` ; retrait de « Version B » dans l'en-tête des pages `venir.html`, `jalberterie.html`, `savignac.html` et dans le titre navigateur de `index.html`. Conservation des mentions utiles concernant les prix carburants et les originaux des photos. Modifications commitées ; contrôle visuel et exploration exhaustive des sous-pages non réalisés.
+
+## 18/12/2026 — ATC Portails, initialisation administrateur
+L'utilisateur a confirmé la création du compte Authentication et du document Firestore `users/{uid}` avec `role=superadmin` et `active=true`. Règles Firestore toujours `allow read, write: if false` ; aucun droit effectif et aucune connexion du site au backend n'ont été testés. Décision validée : père et fils disposent de droits égaux sur les souvenirs Papa, administration générale réservée au superadmin. Contrat de conception : `docs/ATC-PORTAILS-AUTORISATIONS.md`. Aucun déploiement de règles ni création de compte père effectué.
+
+Prompt de reprise : « Lire les deux registres et `docs/ATC-PORTAILS-AUTORISATIONS.md` ; vérifier l'état réel du dépôt et de Firebase. Préparer les règles par portail et leurs tests sans ouvrir Firestore avant validation ; préserver la version B et Ispagnac. »
