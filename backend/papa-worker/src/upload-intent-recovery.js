@@ -10,40 +10,45 @@ export async function inspectUploadIntents({env,store,fetcher=fetch,
   if(!response.ok)throw new Error("intent_list_unavailable");
   const {entries}=await response.json();
   if(!Array.isArray(entries))throw new Error("intent_list_invalid");
-  const pending=entries.filter(e=>e.status==="reserved"&&
+  const pending=entries.filter(e=>
+    (e.status==="reserved"||e.status==="uploaded")&&
     typeof e.createdAt==="string"&&Number.isFinite(Date.parse(e.createdAt))&&
     now-Date.parse(e.createdAt)>=minAgeMs).slice(0,limit);
-  if(!pending.length)return {inspected:0,found:0,missing:0,failed:0};
-  const {accessToken}=await tokenProvider(env,{fetcher});
-  let found=0,missing=0,failed=0;
+  if(!pending.length)return {inspected:0,found:0,missing:0,failed:0,closed:0,unresolved:0};
+  let accessToken;
+  let found=0,missing=0,failed=0,closed=0,unresolved=0;
+  const post=async(path,payload)=>{
+    const response=await store.fetch("https://internal/"+path,{
+      method:"POST",headers:{"content-type":"application/json"},
+      body:JSON.stringify(payload),
+    });
+    if(!response.ok)throw new Error("intent_operation_unavailable");
+    return response.json();
+  };
   for(const entry of pending){
     try{
-      const file=await lookup({fetcher,rootFolderId:env.PAPA_DRIVE_ROOT_FOLDER_ID,
-        accessToken,name:entry.name});
-      if(!file){missing++;continue;}
-      const marked=await store.fetch("https://internal/upload-intents/mark",{
-        method:"POST",headers:{"content-type":"application/json"},
-        body:JSON.stringify({intentId:entry.intentId,fileId:file.id}),
-      });
-      if(!marked.ok)throw new Error("intent_mark_unavailable");
-      // A recovered file may already be indexed after a lost response.
-      // Close only after authoritative index confirmation; otherwise keep it open.
-      const checked=await store.fetch("https://internal/photos/is-indexed",{
-        method:"POST",headers:{"content-type":"application/json"},
-        body:JSON.stringify({fileId:file.id}),
-      });
-      if(!checked.ok)throw new Error("recovered_index_check_unavailable");
-      const index=await checked.json();
-      if(typeof index.indexed!=="boolean")throw new Error("recovered_index_check_invalid");
-      if(index.indexed){
-        const closed=await store.fetch("https://internal/upload-intents/close",{
-          method:"POST",headers:{"content-type":"application/json"},
-          body:JSON.stringify({fileId:file.id,status:"indexed"}),
-        });
-        if(!closed.ok)throw new Error("recovered_close_unavailable");
+      let fileId=entry.fileId;
+      if(entry.status==="reserved"){
+        if(!accessToken)({accessToken}=await tokenProvider(env,{fetcher}));
+        const file=await lookup({fetcher,rootFolderId:env.PAPA_DRIVE_ROOT_FOLDER_ID,
+          accessToken,name:entry.name});
+        if(!file){missing++;continue;}
+        fileId=file.id;
+        await post("upload-intents/mark",{intentId:entry.intentId,fileId});
+        found++;
       }
-      found++;
+      if(typeof fileId!=="string")throw new Error("intent_file_id_missing");
+      const index=await post("photos/is-indexed",{fileId});
+      if(typeof index.indexed!=="boolean")throw new Error("intent_index_check_invalid");
+      if(index.indexed){
+        await post("upload-intents/close",{fileId,status:"indexed"});
+        closed++;
+      }else{
+        // Never delete a possibly in-flight or incompletely indexed file.
+        // Leave it visible for explicit manual investigation.
+        unresolved++;
+      }
     }catch{failed++;}
   }
-  return {inspected:pending.length,found,missing,failed};
+  return {inspected:pending.length,found,missing,failed,closed,unresolved};
 }
