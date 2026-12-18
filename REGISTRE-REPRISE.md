@@ -408,3 +408,6 @@ Ajout `backend/papa-worker/src/image-privacy.js` et onze tests `tests/image-priv
 
 ## 18/12/2026 — PAPA-155, validation CI de la confidentialité
 Workflow https://github.com/didoun31770-ui/portail-papa/actions/runs/50327806074, job 155247212279 : **133/133 tests réussis**, syntaxe et contrôle Base64 réussis. La politique de refus des métadonnées sensibles est validée en simulation ; elle ne supprime pas les EXIF et peut refuser des photos de smartphone. Aucun déploiement. Reprise : préparer pipeline sécurisé de décodage/réencodage, puis tests de vrais fichiers et Drive.
+
+## 18/12/2026 — PAPA-156, regroupement des tests
+Pour éviter les validations au compte-gouttes, ajout d'une batterie d'intégration `backend/papa-worker/tests/image-pipeline.integration.test.mjs` couvrant dix scénarios JPEG, PNG et WebP, métadonnées EXIF/IPTC/texte, CRC corrompu, taille RIFF, MIME falsifié, et contrôle du refus avant OAuth/Drive. Ce sont des fixtures synthétiques, pas des photographies réellement décodées. Workflow https://github.com/didoun31770-ui/portail-papa/actions/runs/50328306454 lancé ; vérifier conclusion avant toute validation. Le chantier reste organisé en trois batteries : images, stockage/sécurité, parcours utilisateur. Aucun déploiement.
