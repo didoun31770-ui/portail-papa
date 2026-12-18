@@ -1,3 +1,4 @@
+import { validateJpegHeaders } from "./jpeg-integrity.js";
 import { validateWebpContainer } from "./webp-integrity.js";
 import { validatePngChunks } from "./png-integrity.js";
 import { inspectImageDimensions } from "./image-dimensions.js";
@@ -21,6 +22,10 @@ export async function preparePrivatePhotoUpload({
   if (!dimensions.ok) throw new Error(dimensions.error);
   if (validation.mime === "image/png") {
     const integrity = validatePngChunks(bytes);
+    if (!integrity.ok) throw new Error(integrity.error);
+  }
+  if (validation.mime === "image/jpeg") {
+    const integrity = validateJpegHeaders(bytes);
     if (!integrity.ok) throw new Error(integrity.error);
   }
   if (validation.mime === "image/webp") {
