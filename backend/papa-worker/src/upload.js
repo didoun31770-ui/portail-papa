@@ -1,3 +1,4 @@
+import { validatePngChunks } from "./png-integrity.js";
 import { inspectImageDimensions } from "./image-dimensions.js";
 // Service d'import Papa : orchestration privée, non exposée par une route HTTP.
 // Le fournisseur de jeton est exclusivement serveur. Aucun contenu Base64.
@@ -17,6 +18,10 @@ export async function preparePrivatePhotoUpload({
   if (!validation.ok) throw new Error(validation.error);
   const dimensions = inspectImageDimensions(bytes, validation.mime);
   if (!dimensions.ok) throw new Error(dimensions.error);
+  if (validation.mime === "image/png") {
+    const integrity = validatePngChunks(bytes);
+    if (!integrity.ok) throw new Error(integrity.error);
+  }
   if (!env || typeof env.PAPA_DRIVE_ROOT_FOLDER_ID !== "string")
     throw new Error("missing_papa_folder");
   const name = crypto.randomUUID() + "." + EXT[validation.mime];
