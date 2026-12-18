@@ -66,3 +66,22 @@ export async function pruneClosedUploads(storage,{now=Date.now(),retentionMs=30*
     return {status:200,removed:entries.length-retained.length,retained:retained.length};
   });
 }
+
+export async function summarizeUploadIntents(storage,{now=Date.now(),staleAfterMs=24*60*60*1000}={}){
+  if(!Number.isSafeInteger(now)||!Number.isSafeInteger(staleAfterMs)||staleAfterMs<600000)
+    return {status:400,error:"invalid_intent_summary"};
+  const entries=await storage.get("upload-intents")||[];
+  const counts={reserved:0,uploaded:0,indexed:0,deleted:0,staleReserved:0,staleUploaded:0,invalid:0};
+  for(const entry of entries){
+    if(!Object.hasOwn(counts,entry.status)||!["reserved","uploaded","indexed","deleted"].includes(entry.status)){
+      counts.invalid++;continue;
+    }
+    counts[entry.status]++;
+    if(entry.status==="reserved"||entry.status==="uploaded"){
+      const timestamp=Date.parse(entry.createdAt);
+      if(!Number.isFinite(timestamp)){counts.invalid++;continue;}
+      if(now-timestamp>=staleAfterMs)counts[entry.status==="reserved"?"staleReserved":"staleUploaded"]++;
+    }
+  }
+  return {status:200,counts,total:entries.length,capacity:MAX,capacityRemaining:Math.max(0,MAX-entries.length)};
+}
