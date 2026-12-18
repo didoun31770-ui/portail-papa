@@ -378,3 +378,6 @@ Modifié `src/reconciliation.js` : claim atomique des incidents, lease 5 minutes
 
 ## 18/12/2026 — PAPA-145, validation CI des baux de réconciliation
 GitHub Actions https://github.com/didoun31770-ui/portail-papa/actions/runs/50324810868, job 155236792732 : **92/92 tests réussis**, syntaxe et contrôle Base64 réussis. Réservation concurrente et suppression idempotente testées en simulation. Aucun cron déployé, aucun transfert Drive réel. Prochaines étapes : tests d'intégration et sécurité d'images, supervision, vérification OAuth et Drive réels avant activation.
+
+## 18/12/2026 — PAPA-146, requêtes Drive lentes
+Dans `backend/papa-worker/src/drive.js`, `deletePrivatePhoto` applique `AbortSignal.timeout(20000)` à la lecture des métadonnées et au DELETE, avec borne configurable 1–60 secondes. Deux tests ajoutés dans `tests/upload-transaction.test.mjs`. CI https://github.com/didoun31770-ui/portail-papa/actions/runs/50325086014 en cours à la rédaction. Aucun déploiement. Attention : l'abandon réseau n'annule pas nécessairement une suppression distante, mais le runner sait résoudre l'absence HTTP 404. Tester les latences réelles et le bail de cinq minutes avant activation.
