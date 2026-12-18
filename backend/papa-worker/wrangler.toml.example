@@ -15,5 +15,6 @@ new_sqlite_classes = ["PapaAlbums"]
 # Activation différée, après tests Drive réels et revue des incidents.
 # PAPA_UPLOAD_ENABLED = "false"
 # PAPA_RECONCILIATION_ENABLED = "false"
+# PAPA_INTENT_RECOVERY_ENABLED = "false"
 # [triggers]
 # crons = ["*/30 * * * *"]
