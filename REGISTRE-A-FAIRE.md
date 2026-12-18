@@ -76,3 +76,5 @@
 | PAPA-052 | Haute | Développé, tests réels en attente | Étiquettes carte : prix ou puissance + distance routière OSRM en km, indépendamment du tri. Distances de la liste déjà routières. Tester lisibilité et performance avec nombreux marqueurs. |
 
 | PAPA-053 | Normale | Développé, vérification mobile en attente | Supprimer le titre « Carburants et recharge » et son paragraphe d'introduction pour afficher les filtres immédiatement sous le bandeau fixe. Page Carburants V1.0.7. |
+
+| PAPA-054 | Haute | Développé, rendu smartphone à vérifier | Accueil V1.0.8 : encart « Bonjour Papa ! » compact bleu ardoise, deux icônes SVG téléphone (lien tel: autorisé explicitement pour site public) et itinéraire Waze. « Préparer une visite » reste accessible via « Notre prochaine sortie ». |
