@@ -41,6 +41,6 @@
 | PAPA-028 | Haute | Décision validée, développement à faire | Souvenirs collaboratifs : deux contributeurs authentifiés (père et fils), création/renommage d'albums, ajout de photos et commentaires par photo. |
 | PAPA-029 | Haute | À auditer | Vérifier API et autorisations ATC Documents/Drive avant réutilisation, isoler Portails/Papa et protéger les originaux. |
 | PAPA-030 | Haute | À développer | Pipeline d'import : original Drive, miniature WebP, affichage optimisé, orientation EXIF, contrôle taille/type, gestion erreurs et doublons. |
-| PAPA-031 | Haute | À développer | Galerie responsive et diaporama tactile (chevrons, swipe, compteur, fermeture, légendes, retour à la position). |
+| PAPA-031 | Haute | Galerie tactile développée en B, test navigateur en attente | Galerie responsive et diaporama tactile (chevrons, swipe, compteur, fermeture, légendes, retour à la position). |
 | PAPA-032 | Haute | À développer | Stockage persistant et modération des commentaires par photo, attribution auteur, règles d'accès serveur. |
 | PAPA-033 | Haute | À tester | Sécurité, permissions, partage Drive, accès anonyme, mobile, liens, absence Base64/Data URI, intégrité des 13 photos et non-régression B.2. |
