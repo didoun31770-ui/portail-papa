@@ -14,6 +14,7 @@ const EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 export async function preparePrivatePhotoUpload({
   env, bytes, declaredType, uploader = uploadPrivatePhoto,
   tokenProvider = refreshPapaDriveAccessToken, fetcher = fetch,
+  intentId = crypto.randomUUID(), reserveIntent, markIntent, albumId, uploaderUid,
 }) {
   if (!(bytes instanceof Uint8Array)) throw new Error("invalid_photo_buffer");
   if (bytes.byteLength > MAX_IMAGE_BYTES) throw new Error("image_size");
@@ -37,12 +38,20 @@ export async function preparePrivatePhotoUpload({
   if (!privacy.ok) throw new Error(privacy.error);
   if (!env || typeof env.PAPA_DRIVE_ROOT_FOLDER_ID !== "string")
     throw new Error("missing_papa_folder");
-  const name = crypto.randomUUID() + "." + EXT[validation.mime];
+  const name = intentId + "." + EXT[validation.mime];
+  if (reserveIntent) {
+    const reserved = await reserveIntent({intentId,albumId,uploaderUid,name});
+    if (reserved?.status !== 201) throw new Error("upload_intent_not_reserved");
+  }
   const { accessToken } = await tokenProvider(env, { fetcher });
   const result = await uploader({
     fetcher, rootFolderId: env.PAPA_DRIVE_ROOT_FOLDER_ID,
     accessToken, name, mimeType: validation.mime, bytes,
   });
+  if (markIntent) {
+    const marked = await markIntent({intentId,fileId:result.id});
+    if (marked?.status !== 200) throw new Error("upload_intent_not_marked");
+  }
   // Only metadata is returned; the access token never reaches the client.
   return { driveFileId: result.id, name, mimeType: validation.mime, size: bytes.byteLength };
 }
