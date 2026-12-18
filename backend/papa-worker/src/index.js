@@ -1,3 +1,4 @@
+import { preflightPhotoUpload } from "./photo-preflight.js";
 import { enqueueOrphan, listPendingOrphans, recordOrphanOutcome } from "./reconciliation.js";
 import { listPhotoMetadata, registerPhoto } from "./photo-index.js";
 // Portail Papa — backend indépendant, phase 1 (albums uniquement).
@@ -96,6 +97,10 @@ export class PapaAlbums {
     if (action === "/reconciliation/resolve" && request.method === "POST") {
       const result = await recordOrphanOutcome(this.state.storage, await request.json());
       return json(result.status, result.status === 200 ? { entry: result.entry } : { error: result.error }, false);
+    }
+    if (action === "/photos/preflight" && request.method === "POST") {
+      const result = await preflightPhotoUpload(this.state.storage, await request.json());
+      return json(result.status, result.allowed ? { allowed: true } : { error: result.error }, false);
     }
     if (action === "/photos/list" && request.method === "POST") {
       const { albumId } = await request.json();
