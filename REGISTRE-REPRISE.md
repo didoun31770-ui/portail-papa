@@ -369,3 +369,6 @@ Créé `backend/papa-worker/src/photo-preflight.js` et cinq tests. Dans `src/ind
 
 ## 18/12/2026 — PAPA-142, verrou d'import testé
 GitHub Actions https://github.com/didoun31770-ui/portail-papa/actions/runs/50324133821 : job 155234443162, **80/80 tests réussis**, syntaxe et contrôle Base64 réussis. Test supplémentaire vérifie qu'un membre Firebase authentifié obtient `503 photo_upload_not_enabled` sans activation explicite. Aucun déploiement ni transfert réel. Reprise : préparer essais OAuth/Drive réels et récupération automatique des incidents, puis décider du déploiement après revue de sécurité.
+
+## 18/12/2026 — PAPA-143, retraitement planifié des incidents
+Ajout `backend/papa-worker/src/reconciliation-runner.js`, `tests/reconciliation-runner.test.mjs` (7 tests), handler `scheduled()` désactivé par défaut et exemple cron commenté dans `wrangler.toml.example`. Runner lit 10 incidents, renouvelle OAuth, tente suppression Drive Papa, persiste les résultats. GitHub Actions https://github.com/didoun31770-ui/portail-papa/actions/runs/50324490679 : logs vérifiés, **87/87 tests réussis**, syntaxe et contrôle Base64 réussis. Aucun cron ni Worker déployé. Points critiques : réservation atomique des incidents, suppression idempotente après accusé perdu, surveillance/alertes, validation d'images, tests Drive réels.
