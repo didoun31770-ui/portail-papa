@@ -169,3 +169,5 @@
 | PAPA-100 | Haute | Module serveur et tests créés ; tests à exécuter ; connexion non active | Parseur iCal Lodgify strict sans données voyageurs, plages fusionnées, DTEND exclusif, événements annulés ignorés ; service privé, secret iCal, authentification, synchronisation et validation du flux réel restent à réaliser. |
 
 | PAPA-101 | Haute | Développé sur GitHub ; validation mobile en attente | Accueil Version B compact sur un écran : suppression footer textuel, réduction marges, photos souvenirs, bandeau escapade et cartes actualités ; logos miniatures Jalberterie et Savignac-Mona expressément conservés. Vérifier absence de scroll sur le smartphone cible et accessibilité petites hauteurs. |
+
+| PAPA-102 | Haute | Correctif CSS publié dans le dépôt ; validation smartphone en attente | Après capture Android, redonner de la hauteur aux photos souvenirs et aux cartes d'actualités, logos miniatures conservés ; garder le mode compact sur écrans bas. |
