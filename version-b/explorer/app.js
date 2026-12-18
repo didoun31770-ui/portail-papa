@@ -293,7 +293,7 @@ function render(){
  const options={query:$("query").value,category:$("category").value,radius:Number($("radius").value),favoritesOnly:explorerSource!=="family"&&$("favorites").checked,favorites:fav};
  if(!$("dates").hidden){options.from=$("from").value;options.to=$("to").value}
  const sourceRows=personal?sharedRecords():explorerMode&&!agendaMode?(explorerSource==="family"?sharedRecords().filter(r=>!r.location||r.location.distanceKm<=options.radius):tourRecords):records;
- let list=personal?familySelection(sourceRows):familySelection(filterRecords(sourceRows,options).filter(r=>!agendaMode||eventDate(r,agendaFrom,agendaTo)).sort((a,b)=>agendaMode?eventDate(a,agendaFrom,agendaTo).localeCompare(eventDate(b,agendaFrom,agendaTo)):0));if(explorerMode&&!agendaMode&&view!=="map"&&!personal&&!(explorerSource==="family"&&familyTop)){const counts=new Map();for(const e of sharedEntries){if(!counts.has(e.placeId))counts.set(e.placeId,new Set());counts.get(e.placeId).add(e.ownerUid)}list=sortExplorerRows(list,selectedSort(),fav,new Map([...counts].map(([id,uids])=>[id,uids.size])))}if(papaTopActive){list=list.filter(r=>fav.has(r.id)).sort((a,b)=>a.label.localeCompare(b.label,"fr"));}visibleRecords=list;drawMap();
+ let list=personal?familySelection(sourceRows):familySelection(filterRecords(sourceRows,options).filter(r=>!agendaMode||eventDate(r,agendaFrom,agendaTo)).sort((a,b)=>agendaMode?eventDate(a,agendaFrom,agendaTo).localeCompare(eventDate(b,agendaFrom,agendaTo)):0));if(explorerMode&&!agendaMode&&view!=="map"&&!personal&&!(explorerSource==="family"&&familyTop)){const counts=new Map();for(const e of sharedEntries){if(!counts.has(e.placeId))counts.set(e.placeId,new Set());counts.get(e.placeId).add(e.ownerUid)}list=sortExplorerRows(list,selectedSort(),fav,new Map([...counts].map(([id,uids])=>[id,uids.size])))}if(papaTopActive){const ranking=papaReadRanking();list=list.filter(r=>ranking.includes(r.id)).sort((a,b)=>ranking.indexOf(a.id)-ranking.indexOf(b.id));}visibleRecords=list;drawMap();
  $("count").textContent=(papaTopActive?"Mes envies de sorties · ":explorerSource==="family"&&familyTop?"Les incontournables de la famille · ":"")+list.length+(agendaMode?" événement(s)":" résultat(s)");
  if(personal){$("count").textContent="Top 10 de "+(sharedProfiles.find(p=>p.uid===personalTopUid)?.firstName||"moi")+" · "+list.length+" lieu(x)"+(!topReady?" · indisponible":view==="map"&&list.some(r=>!r.location)?" · "+list.filter(r=>!r.location).length+" sans coordonnées":"");const leave=el("button","Quitter le Top 10");leave.type="button";leave.className="exit-personal-top";leave.onclick=()=>{personalTopUid="";familyMemberFilter="";mapInitialized=false;updateFamilyControls();render()};$("count").append(leave)}
  photoObserver?.disconnect();$("results").replaceChildren();
@@ -417,10 +417,26 @@ function papaFavoriteButton(r){
 function papaDetailActions(body,r){
  if(!r||r.family)return;const wrap=el("div","");wrap.className="actions papa-detail-actions";wrap.append(papaFavoriteButton(r),papaShareButton(r));body.insertBefore(wrap,body.children[1]||null);
 }
-function papaTopSetup(){
- const b=$("papaTop");if(!b)return;
- b.onclick=()=>{papaTopActive=!papaTopActive;b.setAttribute("aria-pressed",String(papaTopActive));b.textContent=papaTopActive?"Quitter mon Top":"Mon Top";$("favorites").checked=papaTopActive;limit=40;render();};
+const papaRankingKey="portail-papa:tourisme:top10:v1";
+function papaReadRanking(){try{const a=JSON.parse(localStorage.getItem(papaRankingKey)||"[]");return Array.isArray(a)?a.filter(x=>typeof x==="string").slice(0,10):[]}catch{return []}}
+function papaOpenTopEditor(){
+ const existing=document.getElementById("papaTopDialog");if(existing){existing.showModal();return}
+ const dialog=el("dialog","");dialog.id="papaTopDialog";dialog.setAttribute("aria-label","Mon Top 10");const title=el("h3","Mon Top 10"),info=el("p","Classe tes favoris avec les flèches. Jusqu’à 10 activités."),ranked=el("div",""),others=el("div",""),actions=el("div","");
+ const button=(label,fn)=>{const b=el("button",label);b.type="button";b.onclick=fn;return b};
+ const fav=ownFavorites(),candidates=records.filter(r=>fav.has(r.id)),byId=new Map(candidates.map(r=>[r.id,r]));
+ let keys=papaReadRanking().filter(id=>byId.has(id));
+ dialog.append(title,info,ranked,others,actions);document.body.append(dialog);
+ const close=button("Fermer",()=>dialog.close()),save=button("Enregistrer mon Top 10",()=>{try{localStorage.setItem(papaRankingKey,JSON.stringify(keys));info.textContent="Ton Top 10 est enregistré sur cet appareil.";draw()}catch{info.textContent="Impossible d’enregistrer le classement."}}),visual=button("Voir mon Top",()=>{try{localStorage.setItem(papaRankingKey,JSON.stringify(keys))}catch{}dialog.close();papaTopActive=true;$("favorites").checked=true;$("papaTop").setAttribute("aria-pressed","true");render();setView("list")});
+ actions.append(save,visual,close);
+ function draw(){
+  ranked.replaceChildren(el("h4","Mon classement · "+keys.length+"/10"));others.replaceChildren(el("h4","Mes autres favoris"));
+  keys.forEach((id,i)=>{const r=byId.get(id),row=el("div","");row.className="papa-top-row";const name=button((i+1)+". "+r.label,()=>{dialog.close();detail(r)}),up=button("↑",()=>{[keys[i-1],keys[i]]=[keys[i],keys[i-1]];draw()}),down=button("↓",()=>{[keys[i+1],keys[i]]=[keys[i],keys[i+1]];draw()}),remove=button("×",()=>{keys.splice(i,1);draw()});up.disabled=i===0;down.disabled=i===keys.length-1;up.setAttribute("aria-label","Monter "+r.label);down.setAttribute("aria-label","Descendre "+r.label);remove.setAttribute("aria-label","Retirer "+r.label);row.append(name,up,down,remove);ranked.append(row)});
+  const remaining=candidates.filter(r=>!keys.includes(r.id));if(!candidates.length)others.append(el("p","Ajoute d’abord des activités aux favoris avec le cœur."));
+  for(const r of remaining){const row=el("div","");row.className="papa-top-row";const name=button(r.label,()=>{dialog.close();detail(r)}),add=button("+",()=>{keys.push(r.id);draw()});add.disabled=keys.length>=10;add.setAttribute("aria-label","Ajouter "+r.label+" au classement");row.append(name,add);others.append(row)}
+ }
+ dialog.addEventListener("close",()=>dialog.remove(),{once:true});draw();dialog.showModal();
 }
+function papaTopSetup(){const b=$("papaTop");if(!b)return;b.textContent="🏆 Top 10";b.title="Classer mes activités favorites";b.onclick=papaOpenTopEditor}
 function papaOpenLinkedFiche(){
  if(papaSharedOpened)return;const id=new URLSearchParams(location.search).get("fiche");if(!id)return;
  const r=records.find(x=>x.id===id);if(!r)return;papaSharedOpened=true;detail(r);
