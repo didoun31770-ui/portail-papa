@@ -1,3 +1,4 @@
+import { uploadAndIndexPhoto } from "./upload-transaction.js";
 import { preflightPhotoUpload } from "./photo-preflight.js";
 import { enqueueOrphan, listPendingOrphans, recordOrphanOutcome } from "./reconciliation.js";
 import { listPhotoMetadata, registerPhoto } from "./photo-index.js";
@@ -187,7 +188,7 @@ export default {
       commentParts[5] === "comments" &&
       (commentParts.length === 6 || validId(commentParts[6]));
     if (!albumRoute && !commentRoute && !photoListRoute) return json(404, { error: "not_found" }, cors);
-    if (photoListRoute && request.method !== "GET") return json(405, { error: "method_denied" }, cors);
+    if (photoListRoute && !["GET", "POST"].includes(request.method)) return json(405, { error: "method_denied" }, cors);
     if (albumRoute && !["GET", "POST"].includes(request.method)) return json(405, { error: "method_denied" }, cors);
     if (commentRoute && !["GET", "POST", "DELETE"].includes(request.method)) return json(405, { error: "method_denied" }, cors);
     if (!env.PAPA_ALBUMS) return json(503, { error: "storage_unconfigured" }, cors);
@@ -196,6 +197,54 @@ export default {
     catch { return json(503, { error: "auth_unavailable" }, cors); }
     if (!identity) return json(403, { error: "access_denied" }, cors);
     const store = env.PAPA_ALBUMS.get(env.PAPA_ALBUMS.idFromName("papa-albums-v1"));
+    if (photoListRoute && request.method === "POST") {
+      // Explicitly disabled until OAuth, Drive, incident handling and end-to-end checks are approved.
+      if (env.PAPA_UPLOAD_ENABLED !== "true")
+        return json(503, { error: "photo_upload_not_enabled" }, cors);
+      const albumId = photoParts[4];
+      const preflight = await store.fetch("https://internal/photos/preflight", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ albumId, uploaderUid: identity.uid }),
+      });
+      if (!preflight.ok) return json(preflight.status, await preflight.json(), cors);
+      const mime = request.headers.get("content-type");
+      if (!["image/jpeg", "image/png", "image/webp"].includes(mime))
+        return json(415, { error: "invalid_photo_type" }, cors);
+      const sizeHeader = request.headers.get("content-length");
+      const length = sizeHeader === null ? NaN : Number(sizeHeader);
+      if (!Number.isSafeInteger(length) || length < 12 || length > 20 * 1024 * 1024)
+        return json(413, { error: "invalid_photo_size" }, cors);
+      let bytes;
+      try {
+        bytes = new Uint8Array(await request.arrayBuffer());
+        if (bytes.length !== length) return json(400, { error: "photo_size_mismatch" }, cors);
+      } catch { return json(400, { error: "invalid_photo_body" }, cors); }
+      try {
+        const indexer = async metadata => {
+          const res = await store.fetch("https://internal/photos/register", {
+            method: "POST", headers: { "content-type": "application/json" },
+            body: JSON.stringify(metadata),
+          });
+          return { status: res.status, ...await res.json() };
+        };
+        const enqueueReconciliation = async entry => {
+          const res = await store.fetch("https://internal/reconciliation/enqueue", {
+            method: "POST", headers: { "content-type": "application/json" },
+            body: JSON.stringify(entry),
+          });
+          return { status: res.status, ...await res.json() };
+        };
+        const result = await uploadAndIndexPhoto({
+          env, albumId, uploaderUid: identity.uid, bytes, declaredType: mime,
+          indexer, enqueueReconciliation,
+        });
+        // Never leak the Drive file ID or OAuth token.
+        return json(result.status, result.status === 201
+          ? { photo: result.photo }
+          : { error: result.error, reconciliationRequired: result.reconciliationRequired || false,
+              queued: result.queued || false }, cors);
+      } catch { return json(503, { error: "photo_upload_unavailable" }, cors); }
+    }
     if (photoListRoute) {
       const res = await store.fetch("https://internal/photos/list", {
         method: "POST", headers: { "content-type": "application/json" },
