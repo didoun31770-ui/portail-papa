@@ -1,0 +1,39 @@
+// Durable upload intentions, written BEFORE contacting Drive.
+// File names are deterministic to support future recovery after lost Drive responses.
+const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const DRIVE=/^[A-Za-z0-9_-]{10,128}$/;
+const MAX=1000;
+export async function reserveUpload(storage,{intentId,albumId,uploaderUid,name}){
+  if(!UUID.test(intentId)||!UUID.test(albumId)||typeof uploaderUid!=="string"||
+    !/^[A-Za-z0-9_-]{1,128}$/.test(uploaderUid)||
+    name!==intentId+".jpg"&&name!==intentId+".png"&&name!==intentId+".webp")
+    return {status:400,error:"invalid_upload_intent"};
+  return storage.transaction(async tx=>{
+    const entries=await tx.get("upload-intents")||[];
+    if(entries.some(x=>x.intentId===intentId))return {status:409,error:"duplicate_intent"};
+    if(entries.length>=MAX)return {status:507,error:"upload_intent_capacity"};
+    const intent={intentId,albumId,uploaderUid,name,status:"reserved",createdAt:new Date().toISOString()};
+    await tx.put("upload-intents",[...entries,intent]);
+    return {status:201,intent};
+  });
+}
+export async function markUpload(storage,{intentId,fileId}){
+  if(!UUID.test(intentId)||!DRIVE.test(fileId))
+    return {status:400,error:"invalid_upload_intent"};
+  return storage.transaction(async tx=>{
+    const entries=await tx.get("upload-intents")||[];
+    const index=entries.findIndex(x=>x.intentId===intentId);
+    if(index<0)return {status:404,error:"upload_intent_missing"};
+    const previous=entries[index];
+    if(previous.status!=="reserved"&&previous.fileId!==fileId)
+      return {status:409,error:"upload_intent_conflict"};
+    const intent={...previous,status:"uploaded",fileId,updatedAt:new Date().toISOString()};
+    entries[index]=intent;
+    await tx.put("upload-intents",entries);
+    return {status:200,intent};
+  });
+}
+export async function listUploadIntents(storage){
+  const entries=await storage.get("upload-intents")||[];
+  return {status:200,entries:entries.filter(x=>x.status==="reserved"||x.status==="uploaded")};
+}
