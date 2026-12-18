@@ -24,3 +24,9 @@
 
 | PAPA-016 | Haute | Développé, validation utilisateur en attente | Maquette refonte dans `maquette/` : 6 pages, CSS/JS séparés, liens vers 13 photos et originaux Drive. Vérifier rendu réel GitHub Pages et ergonomie mobile. |
 | PAPA-017 | Moyenne | À faire | Après validation de la maquette : réintégrer sans régression les outils fonctionnels (météo, carburants, visites, recommandations, réglages). |
+
+| PAPA-018 | Haute | Développé, validation navigateur et utilisateur en attente | Version B indépendante dans `version-b/` : accueil contemporain, souvenirs, visite, actualités par domaine, sites, livrets à relier, formulaire de remarques à copier. Production inchangée. |
+| PAPA-019 | Haute | À faire | Renseigner les URL vérifiées des dernières versions des deux livrets d'accueil dans `version-b/data/actualites.json`. |
+| PAPA-020 | Haute | À faire | Publier de vrais articles avec textes/photos, puis mutualiser le JSON entre les portails sans données confidentielles. |
+| PAPA-021 | Normale | À décider | Choisir le mode de transmission et de consultation des remarques (copie manuelle actuellement, pas de stockage). |
+| PAPA-022 | Haute | À vérifier | Tester Pages `/version-b/` sur mobile/ordinateur, liens, images, JS, absence de Base64 et non-régression. |
