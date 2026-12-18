@@ -8,3 +8,8 @@
 | PAPA-004 | Haute | En attente | Tester les fonctionnalités sur mobile et ordinateur, les appels aux services externes et tous les liens. |
 | PAPA-005 | Normale | À décider | Conserver noindex,nofollow ou autoriser l'indexation publique. |
 | PAPA-006 | Normale | En attente | Contrôler les coordonnées et destinations configurées avant partage au destinataire. |
+
+| PAPA-007 | Haute | Développé, tests utilisateur en attente | Nouvelle rubrique « Nos moments ensemble » et trois pages accessibles depuis l’accueil. |
+| PAPA-008 | Normale | En attente photos | Sélectionner les photos dans Drive Portails/Papa, optimiser en WebP, intégrer galerie et légendes. |
+| PAPA-009 | Haute | À vérifier | Tester pages souvenirs sur mobile, navigation, chargement, absence de Base64 et non-régression des fonctions existantes. |
+| PAPA-010 | Normale | À décider | Valider textes des deux récits et proposition de troisième sortie avec l’utilisateur. |
