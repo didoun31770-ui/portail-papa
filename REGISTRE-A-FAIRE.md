@@ -376,3 +376,13 @@
 - [x] Boutons « Renvoyer un e-mail de vérification » et « Actualiser mon statut » ajoutés à Mon compte.
 - [ ] Confirmer réception et ouverture du nouveau lien, puis statut e-mail vérifié.
 - [ ] Relancer diagnostic Google Drive ; uploads toujours désactivés.
+
+
+### PAPA-180 — Accès Drive HTTP 404 malgré OAuth opérationnel
+- **Priorité : haute ; statut : bloqué sur autorisation du dossier.**
+- [x] Vérification Firebase et rôle superadmin, nouveau Refresh Token enregistré dans Cloudflare après passage OAuth en production.
+- [x] Diagnostic réel : OAuth OK, Drive 404.
+- [ ] Vérifier que le dossier cible est accessible avec le compte OAuth et la portée drive.file ; ne pas supposer que la propriété Google du dossier suffit.
+- [ ] Choisir solution à droits minimaux : sélection Google Picker ou dossier créé par l'application, avec préservation/migration explicite des sous-dossiers existants.
+- [ ] Tester GET dossier puis les transferts contrôlés ; ne pas activer PAPA_UPLOAD_ENABLED avant validation.
+- [ ] Supprimer les deux registres .md de /www public du site ATC en conservant les copies privées.
