@@ -15,5 +15,5 @@ const origin=root.querySelector('[data-m="origin"]'),free=root.querySelector('[d
 document.addEventListener("mobility:origin-request",open);
 const ready=()=>{const bar=root.querySelector(".mob-compact");if(!bar)return false;if(!root.querySelector("#mob-origin-reopen")){const b=document.createElement("button");b.type="button";b.id="mob-origin-reopen";b.textContent="Départ…";b.setAttribute("aria-label","Changer le lieu de départ");b.addEventListener("click",open);bar.append(b)}return true};
 if(!ready()){const obs=new MutationObserver(()=>{if(ready())obs.disconnect()});obs.observe(root,{childList:true,subtree:true})}
-window.addEventListener("load",()=>setTimeout(open,0),{once:true});
+// L’ouverture initiale est demandée uniquement si aucune adresse domicile n’est mémorisée.
 })();
