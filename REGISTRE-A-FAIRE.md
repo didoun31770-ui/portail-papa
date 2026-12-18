@@ -257,3 +257,5 @@
 | PAPA-145 | Haute | Tests unitaires lease validés | GitHub Actions 50324810868, job 155236792732 : 92/92 tests réussis, syntaxe et contrôle Base64 réussis. Aucun déploiement, tests Drive réels encore nécessaires. |
 
 | PAPA-146 | Haute | Timeouts Drive codés, CI à confirmer | `deletePrivatePhoto` borne les deux requêtes Drive à 20 s chacune par AbortSignal, configurable 1–60 s. Deux tests ajoutés. CI 50325086014 à vérifier. Restent simulations de vraies latences et d'expiration des baux, tests OAuth/Drive réels, supervision. |
+
+| PAPA-147 | Haute | Tests timeouts réussis | CI 50325086014, job 155237760558 : 94/94 tests réussis, syntaxe et contrôle Base64 réussis. Aucune validation Google Drive réelle ni déploiement. |
