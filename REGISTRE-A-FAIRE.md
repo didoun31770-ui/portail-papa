@@ -19,3 +19,5 @@
 
 | PAPA-013 | Haute | Réalisé, vérification publique à faire | Liens vers dossiers Drive en partage lecteur ajoutés aux deux pages d'albums (18/12/2026). |
 | PAPA-014 | Haute | Bloqué par transfert binaire | Déposer 13 fichiers WebP depuis le ZIP dans assets/images/souvenirs/ sur GitHub ; les outils GitHub connectés ne prennent pas en entrée le ZIP local. Ne pas activer les galeries avant dépôt. |
+
+| PAPA-015 | Haute | Développé, contrôle navigateur en attente | 13 images WebP vérifiées dans `assets/images/assets/images/souvenirs/` et activées dans `assets/js/souvenirs.js`; liens individuels vers originaux Drive. Réorganiser plus tard vers `assets/images/souvenirs/` sans casser les galeries. |
