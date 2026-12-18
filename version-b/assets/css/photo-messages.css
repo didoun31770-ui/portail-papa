@@ -1,0 +1,20 @@
+/* Message boxes : mécanisme inspiré de Ispagnac, illustrations SVG séparées. */
+.papa-message{width:min(94vw,480px);max-height:90dvh;padding:0;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 20px 70px #0005;overflow:hidden}
+.papa-message::backdrop{background:#10182088}
+.papa-message[open]{display:flex;flex-direction:column}
+.papa-message h2{flex:none;margin:0;padding:16px 20px;background:var(--dark);color:white;font-size:1.15rem}
+.papa-message-body{padding:18px;overflow:auto;display:grid;gap:12px}
+.papa-message p{margin:0;line-height:1.5}
+.papa-message [data-state=working]{position:relative;min-height:60px;padding:13px 10px 13px 66px;background:var(--accent);border-radius:10px;--msg-base:url('../animations/album.svg');--msg-moving:url('../animations/photo.svg');--msg-motion:papa-insert}
+.papa-message [data-state=working]::before,.papa-message [data-state=working]::after{content:"";position:absolute;display:block;width:44px;height:44px;left:8px;top:50%;background:var(--dark);mask:var(--msg-base) center/contain no-repeat;-webkit-mask:var(--msg-base) center/contain no-repeat;transform:translateY(-50%);pointer-events:none}
+.papa-message [data-state=working]::after{mask-image:var(--msg-moving);-webkit-mask-image:var(--msg-moving);animation:var(--msg-motion) 1.65s ease-in-out infinite}
+.papa-message[data-operation=delete] [data-state=working]{--msg-base:url('../animations/trash.svg');--msg-moving:url('../animations/paper.svg')}
+.papa-message[data-operation=verify] [data-state=working]{--msg-base:url('../animations/beacon.svg');--msg-moving:url('../animations/beaconrays.svg');--msg-motion:papa-beacon}
+@keyframes papa-insert{0%{transform:translateY(-68%);opacity:.2}35%{opacity:1}78%,100%{transform:translateY(-34%);opacity:0}}
+@keyframes papa-beacon{0%,100%{clip-path:inset(0 48% 0 0);opacity:.85}50%{clip-path:inset(0 0 0 48%);opacity:1}}
+.papa-message progress{width:100%;accent-color:var(--dark)}
+.papa-message-actions{display:flex;gap:10px;justify-content:flex-end;padding:14px 18px;border-top:1px solid var(--line)}
+.papa-message-actions button{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:10px 16px}
+.papa-message-actions .primary{background:var(--dark);color:white}
+.papa-message [data-state=error]{color:#a73530}.papa-message [data-state=success]{color:var(--ink);font-weight:600}
+@media(prefers-reduced-motion:reduce){.papa-message [data-state=working]::after{animation:none}}
