@@ -336,3 +336,6 @@ Créés `backend/papa-worker/tests/auth.test.mjs` (9 tests simulés : contribute
 
 ## 18/12/2026 — PAPA-131, adaptateur Drive Papa préparé
 Le précédent workflow GitHub Actions 50321655026 est **réussi : 28/28 tests**, syntaxe et contrôle images Base64 réussis. Créés `backend/papa-worker/src/drive.js` (upload multipart Google Drive privé, lecture avec vérification du dossier racine Papa, refus IDs/nom MIME invalides) et `tests/drive.test.mjs` (9 tests simulés). Documentation `backend/papa-worker/README.md` actualisée. Nouveau run https://github.com/didoun31770-ui/portail-papa/actions/runs/50321972234 lancé ; résultat à contrôler. **Module non raccordé aux routes, OAuth non configuré, pas d'upload réel ni déploiement.** Reprise : vérifier CI ; créer fournisseur OAuth indépendant et stockage index, relier routes après tests sécurité, puis tester Drive réel sans toucher à Ispagnac.
+
+## 18/12/2026 — PAPA-132, CI adaptateur Drive validée
+Workflow https://github.com/didoun31770-ui/portail-papa/actions/runs/50321972234 terminé avec succès (job 155226892763). Journaux vérifiés : 37 tests Node réussis sur 37 ; syntaxe et contrôle d'absence d'images Base64 réussis. **Tests simulés seulement**, aucun accès Drive réel et aucun déploiement. Reprendre par OAuth Papa isolé, index privé, intégration et tests réels.
