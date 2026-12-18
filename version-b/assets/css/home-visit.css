@@ -17,3 +17,8 @@
 .visit-panel.wide{grid-column:1/-1}.visit-panel .note{font-size:12px}
 @media(max-width:600px){.visit-grid{grid-template-columns:1fr}.home-domain{gap:7px;padding:10px}.home-domain img{width:42px;height:42px}.home-domain small{font-size:10px}}
 @media(max-width:380px){.hero-shortcuts{gap:5px}.hero-shortcuts a{width:39px;height:39px}.hero-shortcuts svg{width:20px;height:20px}.hero-compact .hero-greeting p{display:none}.home-domains{grid-template-columns:1fr}}
+
+.visit-forecast-list{display:grid;gap:6px;margin:9px 0 12px}
+.visit-forecast-day{display:grid;grid-template-columns:85px minmax(0,1fr) auto;align-items:center;gap:7px;border-bottom:1px solid var(--line);padding:7px 0;font-size:12px}
+.visit-forecast-day strong{font-size:12px}.visit-forecast-day span{color:var(--muted);min-width:0}.visit-forecast-day b{font-size:12px;white-space:nowrap}
+@media(max-width:420px){.visit-forecast-day{grid-template-columns:70px minmax(0,1fr);gap:3px 7px}.visit-forecast-day b{grid-column:2;grid-row:2}}
