@@ -53,7 +53,6 @@ export function inspectImageDimensions(bytes,mime){
     }else if(chunk==="VP8 "){
       if(bytes.length<30||bytes[23]!==0x9d||bytes[24]!==0x01||bytes[25]!==0x2a)
         return {ok:false,error:"image_structure"};
-      width=u16(bytes,26)&0x3fff;height=u16(bytes,28)&0x3fff;
       // VP8 stores little-endian dimensions.
       width=(bytes[26]|bytes[27]<<8)&0x3fff;
       height=(bytes[28]|bytes[29]<<8)&0x3fff;
