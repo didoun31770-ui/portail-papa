@@ -190,3 +190,5 @@
 | PAPA-111 | Haute | Correctif commité ; recette Android en attente | Pages détaillées Jalberterie/Savignac : dégager le bas des contenus de la barre fixe, pouvoir scroller jusqu'au bouton « Donner mon avis » ; vérifier les deux pages sur smartphone. |
 
 | PAPA-112 | Haute | Correctif commité ; recette Android en attente | Venir me voir : même dégagement bas de page que les deux domaines pour voir complètement météo et itinéraires au-dessus de la barre fixe. |
+
+| PAPA-113 | Normale | Nettoyage commité ; vérification visuelle en attente | Supprimer les pieds de page « Version B expérimentale » dans Météo et Remarques ; retirer les mentions « Version B » des en-têtes Venir/Jalberterie/Savignac et du titre HTML accueil. Conserver les pieds de page informatifs. Audit des pages HTML principales réalisé, autres chemins secondaires à vérifier si nécessaire. |
