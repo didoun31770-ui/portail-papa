@@ -357,3 +357,6 @@ Créé `backend/papa-worker/src/upload-transaction.js`, ajouté `deletePrivatePh
 
 ## 18/12/2026 — PAPA-138, CI compensation validée
 Workflow https://github.com/didoun31770-ui/portail-papa/actions/runs/50323266599 terminé avec succès (job 155231415865). Logs vérifiés : **64/64 tests Node réussis**, syntaxe et contrôle Base64 réussis. Les scénarios Drive utilisent des simulations, pas des identifiants réels. Prochaines étapes : file de réconciliation persistante, contrôle préalable de l'album et du quota, route d'upload, miniatures, tests réels.
+
+## 18/12/2026 — PAPA-139, file de réconciliation durable
+Créé `backend/papa-worker/src/reconciliation.js` : file d'orphelins Drive en stockage Durable Object, idempotence, limite 1 000, tentatives et revue manuelle après 12 échecs. Huit tests `tests/reconciliation.test.mjs`, deux tests ajoutés à `tests/upload-transaction.test.mjs`. Actions internes DO `/reconciliation/enqueue`, `/reconciliation/list`, `/reconciliation/resolve`. Orchestrateur supporte callback de mise en file, **non encore fourni par une route HTTP**. CI https://github.com/didoun31770-ui/portail-papa/actions/runs/50323608622 en attente à la rédaction. Reste réparation planifiée, alertes, intégration upload, Drive réel, tests bout-en-bout et déploiement.
