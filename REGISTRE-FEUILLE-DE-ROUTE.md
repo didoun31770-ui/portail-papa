@@ -25,3 +25,6 @@ Auditer les sources et droits du Worker ATC Documents ; définir un espace Papa 
 
 ## Prompt de reprise
 « Reprends le Portail Papa dans `didoun31770-ui/portail-papa`. Lis `REGISTRE-IDEES.md`, `REGISTRE-FEUILLE-DE-ROUTE.md`, `REGISTRE-REPRISE.md` et `REGISTRE-A-FAIRE.md`, puis vérifie l'état réel du dépôt. Poursuis R2 : audit sécurisé du Worker ATC Documents, séparation du stockage Papa/Ispagnac et droits pour Papa et Sylvain. Ne prétends pas que les brouillons locaux sont partagés ; préserve les albums historiques et respecte l'interdiction des images Base64. »
+
+### Point d'étape R2 — PAPA-085 (18/12/2026)
+Contrat de sécurité et audit du client Ispagnac documentés dans [docs/PAPA-085-STOCKAGE-PARTAGE.md](docs/PAPA-085-STOCKAGE-PARTAGE.md). **R2 non terminé** : code serveur et droits de déploiement du Worker ATC Documents non identifiés. Ne pas activer les transferts Papa avant contrôle serveur et tests d'accès.
