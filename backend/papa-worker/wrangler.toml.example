@@ -1,0 +1,13 @@
+name = "atc-papa-documents"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Configuration d'exemple uniquement ; ne pas déployer sans validation.
+# FIREBASE_WEB_API_KEY est à fournir comme variable Cloudflare.
+[[durable_objects.bindings]]
+name = "PAPA_ALBUMS"
+class_name = "PapaAlbums"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["PapaAlbums"]
