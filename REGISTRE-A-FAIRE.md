@@ -57,3 +57,6 @@
 | PAPA-040 | Haute | Déployé dans main, validation publique en attente | Version B désignée référence utilisateur ; racine `index.html` redirige vers `version-b/`, ancienne page archivée dans `archive-version-originale/index.html`. |
 | PAPA-041 | Haute | À vérifier | Vérifier le domaine personnalisé, les liens, l'archive, les outils hérités, les fichiers et le parcours smartphone après bascule ; remplacer progressivement les renvois vers l'ancien portail. |
 | PAPA-042 | Normale | Réalisé, contrôle visuel en attente | Titre de la rubrique actualités remplacé par « Des nouvelles de chez nous » sur l'accueil et la page actualités. |
+
+| PAPA-043 | Haute | Développé, validation visuelle en attente | Restaurer la charte historique écrue/ivoire/vert et afficher les logos Jalberterie et Savignac-Mona dans les cartes d'actualités de la version de référence. |
+| PAPA-044 | Haute | À tester | Contrôler l'affichage effectif des deux fichiers WebP historiques, les chemins relatifs depuis /version-b/, le responsive mobile et les contrastes après changement de palette. |
