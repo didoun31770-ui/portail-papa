@@ -206,3 +206,6 @@
 | PAPA-119 | En attente de validation réelle | Connexion Firebase e-mail/mot de passe confirmée par utilisateur sur le site ; diagnostic lecture seule du profil Firestore ajouté à `version-b/compte.html` (bouton « Vérifier mes droits Firestore »). Tant que production deny-all, refus attendu. Déploiement des règles testé en émulateur mais non exécuté en production ; ne pas ouvrir les albums. |
 
 | PAPA-120 | Haute — prêt à publier, action console requise | Procédure de déploiement des règles Firestore phase 1 et retour arrière documentée dans `firebase/DEPLOIEMENT-PHASE-1.md`. Aucun accès technique de déploiement Firebase disponible depuis l'assistant ; publication en production non effectuée. Vérifier diagnostic sur site réel après publication. |
+
+| PAPA-121 | Validé sur site réel | Le propriétaire confirme « Profil actif et rôle superadmin confirmé par Firestore. Les albums restent verrouillés. » après publication manuelle des règles phase 1. Connexion et lecture de son profil autorisées ; les refus multi-comptes réels et l'API souvenirs restent à tester. |
+| PAPA-122 | Haute — en attente | Auditer Worker ATC Documents et droits Google Drive avant d'activer albums/photos/commentaires. Confirmer UID du père et provisionner appartenance ; ne pas exposer les 13 photos du dépôt public comme privées. |
