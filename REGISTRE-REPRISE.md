@@ -339,3 +339,6 @@ Le précédent workflow GitHub Actions 50321655026 est **réussi : 28/28 tests**
 
 ## 18/12/2026 — PAPA-132, CI adaptateur Drive validée
 Workflow https://github.com/didoun31770-ui/portail-papa/actions/runs/50321972234 terminé avec succès (job 155226892763). Journaux vérifiés : 37 tests Node réussis sur 37 ; syntaxe et contrôle d'absence d'images Base64 réussis. **Tests simulés seulement**, aucun accès Drive réel et aucun déploiement. Reprendre par OAuth Papa isolé, index privé, intégration et tests réels.
+
+## 18/12/2026 — PAPA-133, OAuth Papa préparé
+Ajout `backend/papa-worker/src/oauth.js` : validation configuration `PAPA_GOOGLE_CLIENT_ID`, `PAPA_GOOGLE_CLIENT_SECRET`, `PAPA_GOOGLE_REFRESH_TOKEN`, `PAPA_DRIVE_ROOT_FOLDER_ID`, renouvellement via Google OAuth. Sept tests simulés ajoutés. GitHub Actions https://github.com/didoun31770-ui/portail-papa/actions/runs/50322218221 : job 155227753207, **44/44 tests réussis**, syntaxe et contrôle Base64 OK. Aucun secret enregistré dans GitHub, aucun consentement OAuth réel, aucun appel Drive réel, aucun Worker déployé. Reprise : préparer consentement Google et dossier Drive Papa sans réutiliser les secrets Ispagnac, puis raccorder OAuth/Drive aux routes authentifiées et tester en conditions réelles.
