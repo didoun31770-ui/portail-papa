@@ -1,3 +1,5 @@
+import { refreshPapaDriveAccessToken } from "./oauth.js";
+import { readPrivatePhoto } from "./drive.js";
 import { inspectUploadIntents } from "./upload-intent-recovery.js";
 import { reserveUpload, markUpload, listUploadIntents, closeUpload, pruneClosedUploads } from "./upload-intents.js";
 import { publicPhoto, readBoundedPhotoBody } from "./upload-boundary.js";
@@ -5,7 +7,7 @@ import { reconcileOrphans } from "./reconciliation-runner.js";
 import { uploadAndIndexPhoto } from "./upload-transaction.js";
 import { preflightPhotoUpload } from "./photo-preflight.js";
 import { enqueueOrphan, listPendingOrphans, claimPendingOrphans, recordOrphanOutcome } from "./reconciliation.js";
-import { listPhotoMetadata, registerPhoto, isDriveFileIndexed } from "./photo-index.js";
+import { listPhotoMetadata, registerPhoto, isDriveFileIndexed, findPhotoForAuthorizedRead } from "./photo-index.js";
 // Portail Papa — backend indépendant, phase 1 (albums uniquement).
 // Aucun accès Drive ni traitement photo dans cette phase.
 const PROJECT = "atc-portails";
@@ -127,6 +129,12 @@ export class PapaAlbums {
       const result = await listUploadIntents(this.state.storage);
       return json(result.status, {entries:result.entries}, false);
     }
+    if (action === "/photos/read-reference" && request.method === "POST") {
+      const {albumId,photoId}=await request.json();
+      const photo=await findPhotoForAuthorizedRead(this.state.storage,albumId,photoId);
+      return photo ? json(200,{fileId:photo.driveFileId,mimeType:photo.mimeType},false)
+        : json(404,{error:"photo_not_found"},false);
+    }
     if (action === "/photos/is-indexed" && request.method === "POST") {
       const { fileId } = await request.json();
       const result = await isDriveFileIndexed(this.state.storage, fileId);
@@ -220,7 +228,7 @@ export default {
     if (request.method === "OPTIONS") {
       return cors ? new Response(null, { status: 204, headers: {
         "access-control-allow-origin": ORIGIN,
-        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
         "access-control-allow-headers": "Authorization, Content-Type",
         "vary": "Origin",
       } }) : json(403, { error: "origin_denied" }, false);
@@ -232,13 +240,18 @@ export default {
     const photoListRoute = photoParts.length === 6 && photoParts[1] === "v1" &&
       photoParts[2] === "papa" && photoParts[3] === "albums" &&
       validId(photoParts[4]) && photoParts[5] === "photos";
+    const privatePhotoRoute = photoParts.length === 7 &&
+      photoParts[1] === "v1" && photoParts[2] === "papa" &&
+      photoParts[3] === "albums" && validId(photoParts[4]) &&
+      photoParts[5] === "photos" && validId(photoParts[6]);
     const commentParts = url.pathname.split("/");
     const commentRoute = commentParts.length >= 6 && commentParts.length <= 7 &&
       commentParts[1] === "v1" && commentParts[2] === "papa" &&
       commentParts[3] === "albums" && validId(commentParts[4]) &&
       commentParts[5] === "comments" &&
       (commentParts.length === 6 || validId(commentParts[6]));
-    if (!albumRoute && !commentRoute && !photoListRoute) return json(404, { error: "not_found" }, cors);
+    if (!albumRoute && !commentRoute && !photoListRoute && !privatePhotoRoute) return json(404, { error: "not_found" }, cors);
+    if (privatePhotoRoute && request.method !== "GET") return json(405,{error:"method_denied"},cors);
     if (photoListRoute && !["GET", "POST"].includes(request.method)) return json(405, { error: "method_denied" }, cors);
     if (albumRoute && !["GET", "POST"].includes(request.method)) return json(405, { error: "method_denied" }, cors);
     if (commentRoute && !["GET", "POST", "DELETE"].includes(request.method)) return json(405, { error: "method_denied" }, cors);
@@ -248,6 +261,26 @@ export default {
     catch { return json(503, { error: "auth_unavailable" }, cors); }
     if (!identity) return json(403, { error: "access_denied" }, cors);
     const store = env.PAPA_ALBUMS.get(env.PAPA_ALBUMS.idFromName("papa-albums-v1"));
+    if (privatePhotoRoute) {
+      try {
+        const ref=await store.fetch("https://internal/photos/read-reference",{
+          method:"POST",headers:{"content-type":"application/json"},
+          body:JSON.stringify({albumId:photoParts[4],photoId:photoParts[6]}),
+        });
+        if(!ref.ok)return json(ref.status,{error:"photo_not_found"},cors);
+        const {fileId,mimeType}=await ref.json();
+        const {accessToken}=await refreshPapaDriveAccessToken(env);
+        const file=await readPrivatePhoto({
+          rootFolderId:env.PAPA_DRIVE_ROOT_FOLDER_ID,accessToken,fileId,
+        });
+        if(file.mimeType!==mimeType)throw Error("photo_mime_mismatch");
+        return new Response(file.bytes,{status:200,headers:{
+          "content-type":mimeType,"cache-control":"private, no-store",
+          "x-content-type-options":"nosniff","content-disposition":"inline",
+          "vary":"Origin",...(cors?{"access-control-allow-origin":ORIGIN}:{}),
+        }});
+      } catch {return json(503,{error:"photo_read_unavailable"},cors);}
+    }
     if (photoListRoute && request.method === "POST") {
       // Explicitly disabled until OAuth, Drive, incident handling and end-to-end checks are approved.
       if (env.PAPA_UPLOAD_ENABLED !== "true")
