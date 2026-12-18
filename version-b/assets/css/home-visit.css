@@ -100,3 +100,33 @@
  .home-screen .nexticon{width:28px;height:28px}
  .home-screen .home-domain img{width:28px;height:28px}
 }
+
+/* PAPA-102 — rééquilibrage après capture smartphone : utiliser l'espace libre. */
+@media(max-width:680px) and (min-height:740px){
+ .home-screen .hero.hero-compact{margin:12px 0 20px;padding:15px 16px}
+ .home-screen .section{margin-bottom:19px}
+ .home-screen .sectionhead{margin-bottom:11px}
+ .home-screen .sectionhead h2,.home-screen .home-news h2{font-size:clamp(21px,3.8vw,26px)}
+ .home-screen .sectionhead p{font-size:12px}
+ .home-screen .twocol{gap:12px}
+ .home-screen .memory img{height:clamp(130px,19vh,195px)}
+ .home-screen .memory div{padding:10px 12px}
+ .home-screen .memory strong{font-size:14px}
+ .home-screen .memory small{font-size:11px;margin-top:3px}
+ .home-screen .next{padding:14px 15px;margin-bottom:20px;gap:12px}
+ .home-screen .nexticon{width:42px;height:42px;font-size:26px}
+ .home-screen .next h2{font-size:clamp(18px,3vw,23px)}
+ .home-screen .next a{font-size:12px;max-width:145px}
+ .home-screen .home-news h2{margin-bottom:11px}
+ .home-screen .home-domains{gap:12px}
+ .home-screen .home-domain{padding:13px 12px;gap:11px;min-height:83px}
+ .home-screen .home-domain img{width:52px;height:52px;padding:4px}
+ .home-screen .home-domain strong{font-size:14px}
+ .home-screen .home-domain small{font-size:11px;line-height:1.35;margin-top:4px}
+}
+@media(max-width:380px) and (min-height:740px){
+ .home-screen .home-domain{padding:9px 7px;gap:7px}
+ .home-screen .home-domain img{width:43px;height:43px}
+ .home-screen .home-domain strong{font-size:12px}
+ .home-screen .home-domain small{font-size:10px}
+}
