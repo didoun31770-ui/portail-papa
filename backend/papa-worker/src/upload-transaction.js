@@ -1,10 +1,15 @@
 // Compensation d'un import Drive si l'index privé échoue.
 // Cette orchestration ne doit être appelée qu'après authentification du membre Papa.
 import { preparePrivatePhotoUpload } from "./upload.js";
+import { refreshPapaDriveAccessToken } from "./oauth.js";
+import { deletePrivatePhoto } from "./drive.js";
 
 export async function uploadAndIndexPhoto({
   env, albumId, uploaderUid, bytes, declaredType,
-  indexer, remover, uploader, tokenProvider, fetcher,
+  indexer, remover = async ({ env, fileId, fetcher }) => {
+    const { accessToken } = await refreshPapaDriveAccessToken(env, { fetcher });
+    return deletePrivatePhoto({ fetcher, rootFolderId: env.PAPA_DRIVE_ROOT_FOLDER_ID, accessToken, fileId });
+  }, uploader, tokenProvider, fetcher,
 }) {
   if (typeof indexer !== "function" || typeof remover !== "function")
     throw new Error("photo_index_services_missing");
