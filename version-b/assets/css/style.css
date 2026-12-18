@@ -22,3 +22,7 @@ body{background:var(--bg)}
 .sectionhead h2,.pageintro h1,.next h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.025em}
 .bottom{background:#fffcf5}
 @media(max-width:420px){.domain-logo{width:62px;height:62px}.domain-identity{gap:11px}}
+
+/* Logos des domaines plus discrets */
+.domain-logo{width:58px;height:58px;padding:5px}
+@media(max-width:420px){.domain-logo{width:52px;height:52px}}
