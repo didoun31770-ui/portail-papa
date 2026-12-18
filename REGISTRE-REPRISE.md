@@ -277,3 +277,6 @@ Dans `version-b/assets/js/mobility-origin-dialog.js`, suppression de l'injection
 
 ## 18/12/2026 — PAPA-111, fin de défilement pages domaines
 Capture Android : le dernier bloc « Partager une remarque » est masqué par la barre fixe. Ajout d'une classe de page `domain-detail-page` à `version-b/jalberterie.html` et `version-b/savignac.html` ; règle CSS ciblée dans `version-b/assets/css/home-visit.css` : `padding-bottom:calc(120px + env(safe-area-inset-bottom, 0px))` sur `main.wrap`. Cache CSS passé à v8. Aucun autre contenu ni lien modifié. Vérification réelle Android en attente.
+
+## 18/12/2026 — PAPA-112, défilement complet Venir me voir
+Application de la classe CSS `domain-detail-page` à `version-b/venir.html` pour réutiliser le dégagement de 120px + safe-area déjà présent dans `home-visit.css` (PAPA-111). Cache CSS actualisé à v8. Calendrier, météo, itinéraires et JS inchangés. Validation Android en attente.
