@@ -1,0 +1,28 @@
+name: Tests de sécurité Firebase (émulateur)
+on:
+  push:
+    paths:
+      - '.github/workflows/firebase-security.yml'
+      - 'firebase/**'
+      - 'firebase.json'
+      - 'package.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  firestore-rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Installer les dépendances
+        run: npm install --no-audit --no-fund
+      - name: Exécuter les tests Firestore en émulateur local
+        run: npm run test:rules
