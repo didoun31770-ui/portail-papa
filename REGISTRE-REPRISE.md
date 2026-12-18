@@ -207,3 +207,6 @@ Demande utilisateur : pas d'encart de préparation ni de brouillons sur la page 
 
 ## 18/12/2026 — PAPA-087 vues des albums
 Modification `version-b/souvenirs/index.html`, `version-b/assets/css/albums.css`, `version-b/assets/js/photo-actions.js` et création de `version-b/assets/js/album-views.js`. Barre compacte titre + bouton « + Nouvel album ». Vues `list` (une vignette + titre), `grid` (couverture par carte), `expanded` (toutes les miniatures historiques) ; choix enregistré en localStorage `portail-papa:album-view:v1`. Les albums et photos ne sont pas modifiés ; tests visuels Android/PC à effectuer. Le bouton ouvre toujours l'information de PAPA-086, sans import réel avant R2.
+
+## 18/12/2026 — PAPA-088 barre unique Souvenirs
+Titre « Nos souvenirs » masqué visuellement mais maintenu en h1 accessible. Barre horizontale : icônes Liste/Mosaïque/Étendue à gauche (aria-label et title), bouton « + Album » à droite. Modification `version-b/souvenirs/index.html`, `version-b/assets/css/albums.css` (cache v1.0.5), `version-b/assets/js/photo-actions.js` (suppression écrasement du libellé). Aucun changement aux 13 photos, aux albums, aux modes ou à l'upload. Tests navigateur mobile non effectués.
