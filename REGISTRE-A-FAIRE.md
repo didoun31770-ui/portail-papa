@@ -269,3 +269,5 @@
 | PAPA-151 | Haute | Vérification WebP RIFF codée, CI à confirmer | `src/webp-integrity.js` valide taille RIFF, chunks, charge VP8/VP8L et refus des WebP sans charge ; sept tests, branchement avant OAuth/Drive. CI 50327123153 en cours. À faire : validation JPEG et décodage complet de fichiers réels, EXIF et tests Drive. |
 
 | PAPA-152 | Haute | Tests WebP validés | CI 50327123153, job 155244891112 : 116/116 tests réussis, contrôles syntaxe et Base64 réussis. Aucun transfert Drive réel, route désactivée. |
+
+| PAPA-153 | Haute | Contrôles JPEG/EXIF codés et tests validés | `src/jpeg-integrity.js` valide segments avant SOF et plafonne EXIF APP1 à 256 Kio ; intégré à `src/upload.js` avant OAuth/Drive. Six tests ajoutés. CI 50327467406 : 122/122 tests réussis. Reste décodage complet et politique de retrait GPS/EXIF, essais images réelles et Drive. |
