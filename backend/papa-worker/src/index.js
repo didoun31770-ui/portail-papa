@@ -1,3 +1,4 @@
+import { listPhotoMetadata, registerPhoto } from "./photo-index.js";
 // Portail Papa — backend indépendant, phase 1 (albums uniquement).
 // Aucun accès Drive ni traitement photo dans cette phase.
 const PROJECT = "atc-portails";
@@ -83,6 +84,21 @@ export class PapaAlbums {
       });
       return album ? json(201, { album }, false) : json(409, { error: "quota" }, false);
     }
+    if (action === "/photos/list" && request.method === "POST") {
+      const { albumId } = await request.json();
+      const result = await listPhotoMetadata(this.state.storage, albumId);
+      return json(result.status, result.status === 200 ? { photos: result.photos } : { error: result.error }, false);
+    }
+    // Private storage action: only invoked by Worker after a successful Drive upload.
+    if (action === "/photos/register" && request.method === "POST") {
+      const metadata = await request.json();
+      const result = await registerPhoto(this.state.storage, metadata);
+      return json(result.status, result.status === 201 ? { photo: {
+        id: result.photo.id, albumId: result.photo.albumId,
+        uploaderUid: result.photo.uploaderUid, mimeType: result.photo.mimeType,
+        size: result.photo.size, createdAt: result.photo.createdAt,
+      } } : { error: result.error }, false);
+    }
     if (action === "/comments/list" && request.method === "POST") {
       const { albumId } = await request.json();
       if (!validId(albumId)) return json(400, { error: "invalid_id" }, false);
@@ -142,13 +158,18 @@ export default {
     if (url.pathname === "/health" && request.method === "GET")
       return json(200, { service: "atc-papa-documents", phase: "albums", deployed: true }, cors);
     const albumRoute = url.pathname === "/v1/papa/albums";
+    const photoParts = url.pathname.split("/");
+    const photoListRoute = photoParts.length === 6 && photoParts[1] === "v1" &&
+      photoParts[2] === "papa" && photoParts[3] === "albums" &&
+      validId(photoParts[4]) && photoParts[5] === "photos";
     const commentParts = url.pathname.split("/");
     const commentRoute = commentParts.length >= 6 && commentParts.length <= 7 &&
       commentParts[1] === "v1" && commentParts[2] === "papa" &&
       commentParts[3] === "albums" && validId(commentParts[4]) &&
       commentParts[5] === "comments" &&
       (commentParts.length === 6 || validId(commentParts[6]));
-    if (!albumRoute && !commentRoute) return json(404, { error: "not_found" }, cors);
+    if (!albumRoute && !commentRoute && !photoListRoute) return json(404, { error: "not_found" }, cors);
+    if (photoListRoute && request.method !== "GET") return json(405, { error: "method_denied" }, cors);
     if (albumRoute && !["GET", "POST"].includes(request.method)) return json(405, { error: "method_denied" }, cors);
     if (commentRoute && !["GET", "POST", "DELETE"].includes(request.method)) return json(405, { error: "method_denied" }, cors);
     if (!env.PAPA_ALBUMS) return json(503, { error: "storage_unconfigured" }, cors);
@@ -157,6 +178,13 @@ export default {
     catch { return json(503, { error: "auth_unavailable" }, cors); }
     if (!identity) return json(403, { error: "access_denied" }, cors);
     const store = env.PAPA_ALBUMS.get(env.PAPA_ALBUMS.idFromName("papa-albums-v1"));
+    if (photoListRoute) {
+      const res = await store.fetch("https://internal/photos/list", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ albumId: photoParts[4] }),
+      });
+      return json(res.status, await res.json(), cors);
+    }
     if (commentRoute) {
       const pieces = url.pathname.split("/");
       const albumId = pieces[4], commentId = pieces[6];
