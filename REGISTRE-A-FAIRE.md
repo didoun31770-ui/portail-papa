@@ -237,3 +237,5 @@
 | PAPA-135 | Haute | Index photos créé ; CI en cours | `backend/papa-worker/src/photo-index.js` : index transactionnel, quotas 500 photos/album et 250/contributeur/album, vérification album, refus doublons Drive, lecture sans identifiants Drive ; 8 tests unitaires. `GET /v1/papa/albums/:id/photos` raccordé au Worker. CI run 50322996090 à vérifier. Pas d'upload HTTP ni Drive réel, pas de déploiement. |
 
 | PAPA-136 | Haute | Tests unitaires réussis | CI run 50322996090, job 155230460182 : 57/57 tests réussis, syntaxe et contrôle Base64 réussis. L'intégration Drive réelle et le déploiement restent non réalisés. |
+
+| PAPA-137 | Haute | Compensation codée, CI à confirmer | `src/upload-transaction.js` orchestre upload Drive puis index ; en cas d'échec, suppression contrôlée par vérification du dossier Papa via `deletePrivatePhoto`. Sept tests ajoutés. Run 50323266599 en cours. **À faire** : file durable de réconciliation pour suppressions échouées, précontrôle album/quota, intégration HTTP, miniatures, Drive réel. |
