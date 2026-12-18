@@ -67,3 +67,5 @@
 
 | PAPA-047 | Haute | Développé, tests mobile en attente | Les deux cartes souvenirs de l'accueil pointent vers des pages d'album dédiées en version B, mosaïque à deux colonnes, angles arrondis, diaporama au clic, navigation flèches et balayage. |
 | PAPA-048 | Normale | Développé, validation visuelle en attente | Logos des domaines réduits (58 px et 52 px sur petits écrans) ; version visible 1.0.3. |
+
+| PAPA-049 | Normale | Développé, test smartphone en attente | Bandeau supérieur sticky compact écru sur dix pages de référence, avec logo cliquable, version 1.0.4 et accès rapide ; vérifier cohabitation avec barre basse et diaporama. |
