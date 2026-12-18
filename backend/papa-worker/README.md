@@ -74,3 +74,9 @@ Le module **ne crée pas** la première autorisation OAuth : elle nécessite une
 `POST /v1/papa/albums/:albumId/photos` accepte un corps binaire brut (`Content-Type: image/jpeg`, `image/png` ou `image/webp`, `Content-Length` obligatoire, maximum 20 Mio). Le Worker vérifie d'abord le jeton Firebase, l'appartenance Papa, l'existence de l'album et les quotas ; il valide ensuite la signature binaire, utilise OAuth serveur et Drive, puis inscrit les métadonnées dans le Durable Object. Une suppression compensatoire et une mise en file d'incident sont prévues si l'indexation échoue.
 
 **Verrou d'activation :** cette route répond `503 photo_upload_not_enabled` tant que `PAPA_UPLOAD_ENABLED` n'est pas exactement `true`. Ne pas activer ce drapeau avant configuration réelle OAuth/Drive, tests de charge et d'intégration, vérification des dimensions et de la sécurité des images, récupération des incidents et procédure de retour arrière. L'interface du Portail Papa n'appelle pas encore cette route ; aucun déploiement n'a eu lieu.
+
+## Traitement différé des incidents (préparation)
+
+`src/reconciliation-runner.js` lit au maximum 10 incidents en attente par passage, renouvelle le jeton OAuth serveur, retente une suppression uniquement dans le dossier Drive Papa et enregistre chaque résultat dans le Durable Object. `scheduled()` du Worker est **désactivé par défaut** : il nécessite `PAPA_RECONCILIATION_ENABLED=true` et un déclencheur cron Cloudflare explicitement configuré (exemple commenté dans `wrangler.toml.example`). Aucun cron réel n'est déployé.
+
+**Points bloquants avant activation :** éviter les traitements concurrents par réservation/lease des incidents ; rendre la suppression idempotente après succès Drive si l'enregistrement du résultat échoue ; vérifier le statut de la file et prévoir une alerte si elle se remplit. Le runner et le cron n'ont été vérifiés qu'avec des simulations.
