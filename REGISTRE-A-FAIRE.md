@@ -219,3 +219,5 @@
 | PAPA-126 | Haute | Conception réalisée | Architecture de service Papa indépendant documentée dans `docs/ARCHITECTURE-SOUVENIRS-PAPA.md` ; contrat `version-b/CONTRAT-SOUVENIRS.md` actualisé. Reste à implémenter Worker indépendant, Drive privé, provisionner père et tester API avant activation. |
 
 | PAPA-127 | Haute | Code initial créé, tests à confirmer | Worker indépendant `backend/papa-worker/src/index.js` : Firebase `atc-portails`, contrôle superadmin/contributor, liste/création d'albums via Durable Object dédié. 9 tests Node ajoutés et workflow CI ; vérifier exécution GitHub Actions et tests d'intégration avant tout déploiement. Photos, commentaires, Drive et compte père restent à implémenter. |
+
+| PAPA-128 | Haute | Tests unitaires réussis ; intégration en attente | GitHub Actions `Papa Worker checks`, run 50320866899, job 155223074189 : 9/9 tests réussis, syntaxe et contrôle absence d'images Base64 réussis. Aucun test Firebase/Cloudflare/Drive réel, aucun déploiement. |
