@@ -277,3 +277,5 @@
 | PAPA-155 | Haute | Tests confidentialité validés | CI 50327806074, job 155247212279 : 133/133 tests réussis, syntaxe et contrôle Base64 réussis. À faire : réencodage sans EXIF et décodage complet pour accepter photos smartphone. |
 
 | PAPA-156 | Haute | Batterie intégrée multi-format | `tests/image-pipeline.integration.test.mjs` : dix scénarios JPEG/PNG/WebP (fichiers avec/sans métadonnées, CRC, RIFF, MIME), vérification qu'aucun OAuth ni Drive n'est sollicité si rejet. CI 50328306454 à confirmer. Prochain lot : décodage réel, import borné, droits, Drive et essais bout-en-bout. |
+
+| PAPA-157 | Haute | Batterie intégration validée | CI 50328534415, job 155249750180 : **143/143 tests réussis**, dix nouveaux scénarios intégrés ; fixtures WebP corrigées (signature et padding RIFF). À faire : décodage/réencodage réels, import borné, autorisations, essais Google Drive dédiés et UI bout-en-bout. |
