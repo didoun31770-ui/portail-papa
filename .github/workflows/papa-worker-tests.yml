@@ -16,7 +16,7 @@ jobs:
       - name: Syntax
         run: node --check backend/papa-worker/src/index.js
       - name: Tests
-        run: node --test backend/papa-worker/tests/worker.test.mjs
+        run: node --test backend/papa-worker/tests/*.test.mjs
       - name: No image Data URI or embedded image Base64
         run: |
           if grep -RniE 'data:image/|base64,[A-Za-z0-9+/]' backend/papa-worker/src backend/papa-worker/tests; then
