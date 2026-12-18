@@ -42,6 +42,36 @@ async function googleJson(url, init) {
   if (!res.ok) return null;
   return res.json();
 }
+async function diagnoseAuthorization(request, env) {
+  const auth = request.headers.get("authorization") || "";
+  const match = /^Bearer ([A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+)$/.exec(auth);
+  if (!match || auth.length > 12000 || !env.FIREBASE_WEB_API_KEY) return "firebase_token_missing";
+  const jwt = match[1];
+  const userData = await googleJson(
+    "https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + encodeURIComponent(env.FIREBASE_WEB_API_KEY),
+    { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ idToken: jwt }) }
+  );
+  const user = userData?.users?.[0];
+  if (!user || user.disabled || !user.localId) return "firebase_identity_rejected";
+  if (!user.emailVerified) return "firebase_email_unverified";
+  let claims;
+  try { claims = decodeClaims(jwt); } catch { return "firebase_claims_invalid"; }
+  const now = Math.floor(Date.now() / 1000);
+  if (claims.aud !== PROJECT || claims.iss !== "https://securetoken.google.com/" + PROJECT ||
+      claims.sub !== user.localId || !Number.isSafeInteger(claims.exp) || claims.exp <= now ||
+      !Number.isSafeInteger(claims.iat) || claims.iat > now ||
+      !Number.isSafeInteger(claims.auth_time) || claims.auth_time > now ||
+      typeof user.validSince !== "string" || !/^\\d+$/.test(user.validSince) ||
+      claims.auth_time < Number(user.validSince)) return "firebase_claims_rejected";
+  const prefix = "https://firestore.googleapis.com/v1/projects/" + PROJECT + "/databases/(default)/documents/";
+  const profile = await googleJson(prefix + "users/" + encodeURIComponent(user.localId), {
+    headers: { authorization: "Bearer " + jwt }
+  });
+  if (!profile) return "firestore_profile_unavailable";
+  if (profile.fields?.active?.booleanValue !== true) return "firestore_profile_inactive";
+  if (profile.fields?.role?.stringValue !== "superadmin") return "firestore_role_not_superadmin";
+  return "authorization_inconsistent";
+}
 async function authorize(request, env) {
   const auth = request.headers.get("authorization") || "";
   const match = /^Bearer ([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/.exec(auth);
@@ -247,7 +277,11 @@ export default {
       let admin;
       try { admin = await authorize(request, env); }
       catch { return json(503, { error: "auth_unavailable" }, cors ? origin : null); }
-      if (!admin || admin.role !== "superadmin") return json(403, { error: "access_denied" }, cors ? origin : null);
+      if (!admin || admin.role !== "superadmin") {
+        let reason = "authorization_check_unavailable";
+        try { reason = await diagnoseAuthorization(request, env); } catch {}
+        return json(403, { error: "access_denied", reason }, cors ? origin : null);
+      }
       try {
         const { accessToken } = await refreshPapaDriveAccessToken(env);
         const folderId = env.PAPA_DRIVE_ROOT_FOLDER_ID;
