@@ -177,3 +177,6 @@
 | PAPA-104 | Haute | Développé sur GitHub ; test smartphone en attente | Message box Carburants seulement si aucune adresse domicile enregistrée ; dès qu'elle existe dans Réglages, origine domicile imposée par défaut à chaque ouverture et recherche automatique avec carburant mémorisé. Choix manuel d'origine toujours accessible. |
 
 | PAPA-105 | Haute | Développé ; validation mobile en attente | Actualités : suppression titre introductif, paragraphe, Articles et footer expérimental ; deux cartes centrales Jalberterie/Savignac-Mona avec logos, liens identiques à ceux de l'accueil ; contrôle d'absence de défilement à réaliser. |
+
+| PAPA-106 | Haute | Développé V1.0.7 ; recette smartphone en attente | Actualités : deux cartes verticales, logos originaux agrandis, liens directs vers sites officiels, emplacements livrets désactivés tant que leurs URL ne sont pas vérifiées, accès aux pages détaillées. Tester rendu, liens et non-régression. |
+| PAPA-107 | Normale | À faire | Retrouver et vérifier les URL publiées des deux livrets d'accueil, puis activer les boutons correspondants sans lien fictif. |
