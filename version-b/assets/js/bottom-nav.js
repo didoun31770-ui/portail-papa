@@ -4,7 +4,7 @@ const KEY="portail-papa:bottom-nav:v1",DEFAULT=["accueil","carburants","venir","
 const ITEMS=[
 {id:"accueil",name:"Accueil",icon:"⌂",path:"index.html"},
 {id:"carburants",name:"Carburants",icon:"⛽",path:"carburants.html"},
-{id:"venir",name:"Venir",icon:"↗",url:"https://www.google.com/maps/dir/?api=1&destination=44.137844%2C1.897587"},
+{id:"venir",name:"Venir",icon:"↗",path:"venir.html"},
 {id:"actualites",name:"Actualités",icon:"☷",path:"actualites.html"},
 {id:"souvenirs",name:"Souvenirs",icon:"▧",path:"souvenirs/index.html"},
 {id:"tourisme",name:"Découvertes",icon:"◇",path:"tourisme.html"},
@@ -31,7 +31,6 @@ document.querySelectorAll('a.settings').forEach(a=>{a.setAttribute("aria-label",
 const load=()=>{try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(Array.isArray(x)&&x.length&&x.length<=5&&x.every(y=>y&&byId(y.id)&&icons.includes(y.icon))&&new Set(x.map(y=>y.id)).size===x.length)return x}catch{}return DEFAULT.map(id=>({id,icon:byId(id).icon}))};
 const save=items=>{localStorage.setItem(KEY,JSON.stringify(items));render()};
 const lastPageKey="portail-papa:last-page:v1";
-const settingsUrl=new URL("parametres.html",base),homeUrl=new URL("index.html",base);
 function isInternalPage(url){return url.origin===location.origin&&url.pathname.startsWith(base.pathname)&&url.pathname!==settingsUrl.pathname}
 function rememberPage(){if(isInternalPage(new URL(location.href))){try{sessionStorage.setItem(lastPageKey,location.href)}catch{}}}
 function closeSettings(event){if(location.pathname!==settingsUrl.pathname)return;event.preventDefault();let target=null;try{const saved=sessionStorage.getItem(lastPageKey);if(saved){const url=new URL(saved,location.href);if(isInternalPage(url))target=url.href}}catch{}location.assign(target||homeUrl.href)}
