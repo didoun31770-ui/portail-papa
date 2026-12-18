@@ -480,3 +480,10 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - `backend/papa-worker/src/index.js` : CORS autorise maintenant l'origine GitHub Pages et le domaine personnalisé `https://portail.papa.latelierdescuriosites.fr` ; correction de la réponse OPTIONS.
 - **Attention : changements committés dans GitHub mais non encore déployés sur Cloudflare et GitHub Pages ; tests non relancés.** Le Worker actuellement déployé reste version `3a0f3fa0-1b22-4846-97b4-2861024e1bba`.
 - Prochaines étapes : récupérer `src/index.js` à jour, lancer tests Node, redéployer Wrangler avec `--keep-vars`, vérifier publication GitHub Pages et cache, cliquer bouton diagnostic ; maintenir uploads désactivés.
+
+
+### 2026-12-18 — Déploiement CORS + diagnostic confirmé
+- Version Worker Papa `d19f2118-0615-46d8-b58a-e864181a59c7` déployée en production (journal Wrangler utilisateur).
+- Tests locaux : 193 réussis, 0 échec. Bindings : PAPA_ALBUMS, FIREBASE_WEB_API_KEY, PAPA_UPLOAD_ENABLED=false, PAPA_DRIVE_ROOT_FOLDER_ID corrigé.
+- Interface diagnostic Mon compte commitée dans GitHub ; **publication GitHub Pages et test utilisateur encore à vérifier**.
+- Étape suivante : ouvrir Mon compte en forçant actualisation, cliquer « Tester la connexion Google Drive » avec compte superadmin ; consigner réponse OAuth/Drive ; ne pas activer les uploads.
