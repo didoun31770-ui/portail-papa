@@ -50,3 +50,15 @@ export async function findPhotoForAuthorizedRead(storage, albumId, photoId) {
   const photos = await storage.get("photos:" + albumId) || [];
   return photos.find(p => p.id === photoId) || null;
 }
+
+export async function isDriveFileIndexed(storage, fileId) {
+  if(typeof fileId!=="string"||!DRIVE_ID.test(fileId))
+    return {status:400,error:"invalid_drive_file_id"};
+  const albums=await storage.get("albums")||[];
+  for(const album of albums){
+    const photos=await storage.get("photos:"+album.id)||[];
+    if(photos.some(photo=>photo.driveFileId===fileId))
+      return {status:200,indexed:true};
+  }
+  return {status:200,indexed:false};
+}
