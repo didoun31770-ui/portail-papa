@@ -3,7 +3,7 @@ import { reconcileOrphans } from "./reconciliation-runner.js";
 import { uploadAndIndexPhoto } from "./upload-transaction.js";
 import { preflightPhotoUpload } from "./photo-preflight.js";
 import { enqueueOrphan, listPendingOrphans, claimPendingOrphans, recordOrphanOutcome } from "./reconciliation.js";
-import { listPhotoMetadata, registerPhoto } from "./photo-index.js";
+import { listPhotoMetadata, registerPhoto, isDriveFileIndexed } from "./photo-index.js";
 // Portail Papa — backend indépendant, phase 1 (albums uniquement).
 // Aucun accès Drive ni traitement photo dans cette phase.
 const PROJECT = "atc-portails";
@@ -104,6 +104,11 @@ export class PapaAlbums {
     if (action === "/reconciliation/resolve" && request.method === "POST") {
       const result = await recordOrphanOutcome(this.state.storage, await request.json());
       return json(result.status, result.status === 200 ? { entry: result.entry } : { error: result.error }, false);
+    }
+    if (action === "/photos/is-indexed" && request.method === "POST") {
+      const { fileId } = await request.json();
+      const result = await isDriveFileIndexed(this.state.storage, fileId);
+      return json(result.status, result.status === 200 ? { indexed: result.indexed } : { error: result.error }, false);
     }
     if (action === "/photos/preflight" && request.method === "POST") {
       const result = await preflightPhotoUpload(this.state.storage, await request.json());
