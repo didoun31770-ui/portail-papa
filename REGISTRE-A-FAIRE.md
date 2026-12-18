@@ -263,3 +263,5 @@
 | PAPA-148 | Haute | Validation dimensions PNG/JPEG/WebP intégrée, CI en cours | Nouveau module `src/image-dimensions.js`, neuf tests, contrôle avant OAuth/Drive ; maximum 12 000 px/côté et 40 Mpx. Premier run 50326090133 : 102/103, échec WebP VP8X (endianness), correctif commit 4ef2a9c à revalider. Reste décodage complet, EXIF, vérification intégrité CRC et tests fichiers réels. |
 
 | PAPA-149 | Haute | Tests dimensions validés | CI 50326189602, job 155241589065 : 103/103 tests réussis, contrôle syntaxe et Base64 validés. Décodage complet et contrôles EXIF/CRC restent en attente. Aucun déploiement. |
+
+| PAPA-150 | Haute | Contrôle CRC PNG opérationnel en tests | Module `src/png-integrity.js` vérifie chunks PNG, CRC32, limites, IHDR/IDAT/IEND ; intégré à `src/upload.js` avant OAuth/Drive. Six tests ajoutés. CI 50326770758 : 109/109 tests réussis. À faire : décodage complet IDAT, intégrité JPEG/WebP, EXIF et tests de vrais fichiers. Aucun déploiement. |
