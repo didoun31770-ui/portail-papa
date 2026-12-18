@@ -354,3 +354,6 @@ CI GitHub Actions https://github.com/didoun31770-ui/portail-papa/actions/runs/50
 
 ## 18/12/2026 — PAPA-137, compensation après upload Drive
 Créé `backend/papa-worker/src/upload-transaction.js`, ajouté `deletePrivatePhoto` dans `src/drive.js` avec contrôle du dossier Papa avant DELETE, créé `tests/upload-transaction.test.mjs` (7 tests). Si l'index échoue après upload, tentative de suppression du fichier ; si elle échoue, retour `reconciliationRequired` mais **pas encore de file durable de réparation**. CI https://github.com/didoun31770-ui/portail-papa/actions/runs/50323266599 en cours à vérifier. Aucun raccordement à la route HTTP ni déploiement. Reprise : vérifier CI, construire file d'incidents durable, puis préparer API et tests intégration.
+
+## 18/12/2026 — PAPA-138, CI compensation validée
+Workflow https://github.com/didoun31770-ui/portail-papa/actions/runs/50323266599 terminé avec succès (job 155231415865). Logs vérifiés : **64/64 tests Node réussis**, syntaxe et contrôle Base64 réussis. Les scénarios Drive utilisent des simulations, pas des identifiants réels. Prochaines étapes : file de réconciliation persistante, contrôle préalable de l'album et du quota, route d'upload, miniatures, tests réels.
