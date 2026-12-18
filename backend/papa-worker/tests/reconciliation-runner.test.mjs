@@ -7,7 +7,7 @@ const entry={fileId:"PrivateDrivePhoto123",albumId:"11111111-1111-4111-8111-1111
 function mockStore(entries){
   const outcomes=[];
   return {outcomes,store:{async fetch(url,init){
-    if(url.endsWith("/list"))return Response.json({entries});
+    if(url.endsWith("/claim"))return Response.json({entries});
     if(url.endsWith("/resolve")){
       const item=JSON.parse(init.body);outcomes.push(item);
       return Response.json({entry:item});
@@ -54,7 +54,7 @@ test("unavailable index stops before Google",async()=>{
     tokenProvider:async()=>{throw Error("should not reach");}}),/list_unavailable/);
 });
 test("failed outcome persistence stops processing",async()=>{
-  const store={async fetch(url){return url.endsWith("/list")?Response.json({entries:[entry]}):new Response(null,{status:503});}};
+  const store={async fetch(url){return url.endsWith("/claim")?Response.json({entries:[entry]}):new Response(null,{status:503});}};
   await assert.rejects(reconcileOrphans({env,store,tokenProvider:async()=>({accessToken:"server-token"}),
     remover:async()=>true}),/outcome_not_saved/);
 });
