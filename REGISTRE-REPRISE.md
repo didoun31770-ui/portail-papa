@@ -227,3 +227,6 @@ Création `version-b/assets/js/visit-proposal.js` ; formulaire intégré à `ver
 
 ## 18/12/2026 — PAPA-094 audit réel Ispagnac
 Audit direct GitHub de `js/sejours-famille.js`, `js/firebase-family-stays.js`, `js/calendar-dates.js`, `js/family-whatsapp.js`, `js/firebase-auth.js` et `firestore.rules` d'Ispagnac. Les composants de calendrier et de préparation WhatsApp sont réutilisables, **mais les fonctions Firestore sont couplées à Ispagnac**. Le `firestore.rules` de la branche consultée refuse par défaut les autres collections ; il ne prouve pas l'état des règles déployées. Décision : ne pas brancher Papa sur `stays` et `stayProjects` d'Ispagnac. Plan de sécurité, modèle de données, tests et prompt de reprise : `docs/PAPA-094-AGENDA-COLLABORATIF.md`. Aucune connexion backend ni authentification Papa mise en service. Étape suivante : obtenir/valider un espace Firebase Papa isolé et les deux comptes autorisés avant toute synchronisation.
+
+## PAPA-095 — décision validée
+L'utilisateur exclut la gestion des chevauchements. Ne pas reproduire les conflits, avertissements ou règles de priorité du calendrier Ispagnac. Seuls dates valides, propositions, confirmations, WhatsApp et sécurité d'accès restent dans le périmètre. Voir docs/PAPA-094-AGENDA-COLLABORATIF.md.
