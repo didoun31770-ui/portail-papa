@@ -210,3 +210,11 @@ Modification `version-b/souvenirs/index.html`, `version-b/assets/css/albums.css`
 
 ## 18/12/2026 — PAPA-088 barre unique Souvenirs
 Titre « Nos souvenirs » masqué visuellement mais maintenu en h1 accessible. Barre horizontale : icônes Liste/Mosaïque/Étendue à gauche (aria-label et title), bouton « + Album » à droite. Modification `version-b/souvenirs/index.html`, `version-b/assets/css/albums.css` (cache v1.0.5), `version-b/assets/js/photo-actions.js` (suppression écrasement du libellé). Aucun changement aux 13 photos, aux albums, aux modes ou à l'upload. Tests navigateur mobile non effectués.
+
+## 18/12/2026 — PAPA-089 à PAPA-091 : accueil et Venir
+- Accueil `version-b/index.html` allégé : hero, souvenirs, escapade, cartes Jalberterie/Savignac-Mona ; suppression des gros blocs actualités et services. Nouvelle CSS `version-b/assets/css/home-visit.css`. Le moteur DATAtourisme reste accessible via `tourisme.html`.
+- Trois raccourcis dans le hero : appel existant, WhatsApp via `api.whatsapp.com/send?text=...` **sans destinataire imposé** (numéro WhatsApp à confirmer avant lien direct), et nouvelle page `venir.html`.
+- `version-b/venir.html` : météo existante `meteo.html`, Waze/Google Maps vers les coordonnées Jalberterie validées, WhatsApp de proposition de date. **Pas encore de calendrier réel** : aucune disponibilité inventée ou persistée.
+- `version-b/jalberterie.html` et `version-b/savignac.html` : pages dédiées avec liens officiels et actualités ; médias/PDF et livrets non vérifiés donc pas de faux liens.
+- `version-b/assets/js/bottom-nav.js` : `venir` pointe désormais sur `venir.html` au lieu du GPS externe ; correction d'une double déclaration const (bug de syntaxe potentiel). Versions du script passées à `?v=4` sur les pages principales.
+- Tests : commits GitHub réalisés, **aucun test réel Android/PC, aucune validation utilisateur**. À vérifier : navigation et menu personnalisable, carte responsive, météo, liens externes, photos souvenirs, pages domaine, WhatsApp. Prochain développement : réemploi Firebase Ispagnac pour agenda privé à deux, après audit des règles de sécurité.
