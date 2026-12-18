@@ -4,6 +4,9 @@ const PROJECT = "atc-portails";
 const ORIGIN = "https://didoun31770-ui.github.io";
 const MAX_BODY = 4096;
 const MAX_ALBUMS = 100;
+const MAX_COMMENTS_PER_ALBUM = 200;
+const validComment = (v) => typeof v === "string" && v === v.trim() && v.length >= 1 && v.length <= 1000 && !/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(v);
+const validId = (v) => typeof v === "string" && /^[0-9a-f-]{36}$/i.test(v);
 const json = (status, data, origin) => new Response(JSON.stringify(data), {
   status, headers: {
     "content-type": "application/json; charset=utf-8",
@@ -12,7 +15,7 @@ const json = (status, data, origin) => new Response(JSON.stringify(data), {
     "vary": "Origin",
     ...(origin ? {
       "access-control-allow-origin": ORIGIN,
-      "access-control-allow-methods": "GET, POST, OPTIONS",
+      "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
       "access-control-allow-headers": "Authorization, Content-Type",
     } : {}),
   },
@@ -80,6 +83,45 @@ export class PapaAlbums {
       });
       return album ? json(201, { album }, false) : json(409, { error: "quota" }, false);
     }
+    if (action === "/comments/list" && request.method === "POST") {
+      const { albumId } = await request.json();
+      if (!validId(albumId)) return json(400, { error: "invalid_id" }, false);
+      const albums = await this.state.storage.get("albums") || [];
+      if (!albums.some(a => a.id === albumId)) return json(404, { error: "album_not_found" }, false);
+      return json(200, { comments: await this.state.storage.get("comments:" + albumId) || [] }, false);
+    }
+    if (action === "/comments/create" && request.method === "POST") {
+      const { albumId, body, uid } = await request.json();
+      if (!validId(albumId) || !validComment(body) || typeof uid !== "string" || !uid)
+        return json(400, { error: "invalid_comment" }, false);
+      const result = await this.state.storage.transaction(async tx => {
+        const albums = await tx.get("albums") || [];
+        if (!albums.some(a => a.id === albumId)) return { status: 404, error: "album_not_found" };
+        const key = "comments:" + albumId;
+        const comments = await tx.get(key) || [];
+        if (comments.length >= MAX_COMMENTS_PER_ALBUM) return { status: 409, error: "quota" };
+        const comment = { id: crypto.randomUUID(), albumId, body, authorUid: uid, createdAt: new Date().toISOString() };
+        await tx.put(key, [...comments, comment]);
+        return { status: 201, comment };
+      });
+      return json(result.status, result.comment ? { comment: result.comment } : { error: result.error }, false);
+    }
+    if (action === "/comments/delete" && request.method === "POST") {
+      const { albumId, commentId, uid, role } = await request.json();
+      if (!validId(albumId) || !validId(commentId) || typeof uid !== "string" || !uid)
+        return json(400, { error: "invalid_id" }, false);
+      const result = await this.state.storage.transaction(async tx => {
+        const key = "comments:" + albumId;
+        const comments = await tx.get(key) || [];
+        const target = comments.find(c => c.id === commentId);
+        if (!target) return { status: 404, error: "comment_not_found" };
+        if (target.authorUid !== uid && role !== "superadmin")
+          return { status: 403, error: "not_authorized" };
+        await tx.put(key, comments.filter(c => c.id !== commentId));
+        return { status: 200, deleted: true };
+      });
+      return json(result.status, result.deleted ? { deleted: true } : { error: result.error }, false);
+    }
     return json(404, { error: "not_found" }, false);
   }
 }
@@ -99,15 +141,37 @@ export default {
     }
     if (url.pathname === "/health" && request.method === "GET")
       return json(200, { service: "atc-papa-documents", phase: "albums", deployed: true }, cors);
-    if (url.pathname !== "/v1/papa/albums" ||
-        !["GET", "POST"].includes(request.method)) return json(404, { error: "not_found" }, cors);
+    const albumRoute = url.pathname === "/v1/papa/albums";
+    const commentRoute = /^\\/v1\\/papa\\/albums\\/[0-9a-f-]{36}\\/comments(?:\\/[0-9a-f-]{36})?$/i.test(url.pathname);
+    if (!albumRoute && !commentRoute) return json(404, { error: "not_found" }, cors);
+    if (albumRoute && !["GET", "POST"].includes(request.method)) return json(405, { error: "method_denied" }, cors);
+    if (commentRoute && !["GET", "POST", "DELETE"].includes(request.method)) return json(405, { error: "method_denied" }, cors);
     if (!env.PAPA_ALBUMS) return json(503, { error: "storage_unconfigured" }, cors);
     let identity;
     try { identity = await authorize(request, env); }
     catch { return json(503, { error: "auth_unavailable" }, cors); }
     if (!identity) return json(403, { error: "access_denied" }, cors);
     const store = env.PAPA_ALBUMS.get(env.PAPA_ALBUMS.idFromName("papa-albums-v1"));
-    if (request.method === "GET") {
+    if (commentRoute) {
+      const pieces = url.pathname.split("/");
+      const albumId = pieces[4], commentId = pieces[6];
+      if (request.method === "GET" && !commentId) {
+        const res = await store.fetch("https://internal/comments/list", {
+          method: "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ albumId }),
+        });
+        return json(res.status, await res.json(), cors);
+      }
+      if (request.method === "DELETE" && commentId) {
+        const res = await store.fetch("https://internal/comments/delete", {
+          method: "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ albumId, commentId, uid: identity.uid, role: identity.role }),
+        });
+        return json(res.status, await res.json(), cors);
+      }
+      if (request.method !== "POST" || commentId) return json(405, { error: "method_denied" }, cors);
+    }
+    if (albumRoute && request.method === "GET") {
       const res = await store.fetch("https://internal/list");
       return json(res.status, await res.json(), cors);
     }
@@ -121,6 +185,15 @@ export default {
       if (text.length > MAX_BODY) return json(413, { error: "too_large" }, cors);
       body = JSON.parse(text);
     } catch { return json(400, { error: "invalid_json" }, cors); }
+    if (commentRoute) {
+      if (!body || Object.keys(body).length !== 1 || !validComment(body.body))
+        return json(400, { error: "invalid_comment" }, cors);
+      const res = await store.fetch("https://internal/comments/create", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ albumId: url.pathname.split("/")[4], body: body.body, uid: identity.uid }),
+      });
+      return json(res.status, await res.json(), cors);
+    }
     if (!body || Object.keys(body).length !== 1 || !validTitle(body.title))
       return json(400, { error: "invalid_album" }, cors);
     const res = await store.fetch("https://internal/create", {
