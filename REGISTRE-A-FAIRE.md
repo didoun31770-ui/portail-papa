@@ -213,3 +213,5 @@
 | PAPA-123 | À vérifier | Recherche ciblée du Worker ATC Documents V0.6.4 : aucun code source confirmé dans les dépôts accessibles (`ispagnac-demo`, `atelier-des-curiosites`, `jalberterie-wiki`). Ne pas brancher le Portail Papa à un endpoint non audité. Identifier le dépôt/code source ou exporter le Worker depuis Cloudflare avant intégration des photos. |
 
 | PAPA-124 | Audit initial réalisé ; sécurisation haute priorité | Code Cloudflare reçu, version annoncée 0.6.24 (2206 lignes). Archive ZIP locale créée, non publiée sur GitHub. Vérifier et corriger exemption d'authentification des routes `...photo-thumb-batch` avant mutualisation ; archiver le code dans dépôt privé et préparer backend Papa séparé. |
+
+| PAPA-125 | Haute | En cours | Worker ATC Documents 0.6.24 archivé dans dépôt privé `atelier-des-curiosites`; audit approfondi : contrôles d'identité internes présents sur miniatures (pas de fuite anonyme démontrée). Durcissement de façade préparé et 4 contrôles statiques réussis, non déployé. Préparer isolation Firebase `atc-portails` et Drive Papa, tests réels requis. |
