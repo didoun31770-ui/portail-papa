@@ -247,3 +247,5 @@
 | PAPA-140 | Haute | Tests unitaires validés | CI 50323608622, job 155232598400 : 74/74 tests réussis, syntaxe et contrôle Base64 réussis. File d'incidents non raccordée à une route d'upload, aucun retraitement automatique ni déploiement. |
 
 | PAPA-141 | Haute | Route import protégée, intégration réelle non validée | `src/photo-preflight.js` (contrôle album/quota avant Drive), route `POST /v1/papa/albums/:id/photos` avec contrôle Firebase, MIME, longueur, indexation et compensation, **désactivée par défaut** sauf `PAPA_UPLOAD_ENABLED=true`. Cinq tests précontrôle validés dans CI 50324058659 : 79/79. Test supplémentaire de verrouillage ajouté, CI à vérifier. Restent intégration réelle, réparation automatique, validation dimensions/miniatures et activation manuelle. |
+
+| PAPA-142 | Haute | Tests du verrou validés | CI 50324133821, job 155234443162 : 80/80 tests réussis, syntaxe et contrôle Base64 réussis. Route photo encore désactivée, non déployée et sans tests Drive réels. |
