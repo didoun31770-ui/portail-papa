@@ -390,3 +390,6 @@ Création `backend/papa-worker/src/image-dimensions.js` (PNG IHDR, JPEG SOF, Web
 
 ## 18/12/2026 — PAPA-149, validation CI dimensions
 Workflow https://github.com/didoun31770-ui/portail-papa/actions/runs/50326189602, job 155241589065 : **103/103 tests réussis**, syntaxe et contrôle Base64 réussis après correction de l'endianness WebP. Le contrôle ne décode pas les fichiers intégralement. Aucun déploiement, route upload désactivée. Reprise : contrôle intégrité des images, supervision incidents, essais Google Drive dédiés.
+
+## 18/12/2026 — PAPA-150, contrôle CRC et structure PNG
+Créé `backend/papa-worker/src/png-integrity.js`, six tests dans `tests/png-integrity.test.mjs`, branché à `src/upload.js` avant OAuth/Drive pour les PNG. Contrôles signature, chunks, IHDR/IDAT/IEND, CRC32, données terminales et plafond 4096 chunks. CI https://github.com/didoun31770-ui/portail-papa/actions/runs/50326770758, job 155243639920 : **109/109 tests réussis**, syntaxe et contrôle Base64 réussis. Pas de décodage IDAT ni validation EXIF/JPEG/WebP complète. Aucun déploiement, route upload désactivée. Reprise : contrôle de fichiers réels et intégrité des autres formats, puis tests OAuth/Drive dédiés.
