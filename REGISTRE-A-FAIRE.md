@@ -69,3 +69,5 @@
 | PAPA-048 | Normale | Développé, validation visuelle en attente | Logos des domaines réduits (58 px et 52 px sur petits écrans) ; version visible 1.0.3. |
 
 | PAPA-049 | Normale | Développé, test smartphone en attente | Bandeau supérieur sticky compact écru sur dix pages de référence, avec logo cliquable, version 1.0.4 et accès rapide ; vérifier cohabitation avec barre basse et diaporama. |
+
+| PAPA-050 | Normale | Couleur validée par utilisateur, intégration commitée, vérification publique en attente | Encadré « Bonjour Papa » bleu ardoise #526B7A, boutons #3D5666, textes contrastés, version 1.0.5. |
