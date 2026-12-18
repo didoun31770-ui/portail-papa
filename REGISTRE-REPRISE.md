@@ -239,3 +239,6 @@ Le calendrier père/fils devra intégrer ultérieurement le flux iCal de réserv
 
 ## PAPA-098 — décision métier confirmée
 Bloquer **toute la période d'occupation** du pigeonnier issue du futur iCal Lodgify, car la visite du père à la maison inclut la découverte des travaux. Pas seulement les arrivées/départs. Respecter les dates de fin exclusives iCal ; les nouvelles propositions sont empêchées pendant l'occupation ; un rendez-vous existant devenu incompatible est signalé, non supprimé. La connexion Lodgify reste à développer.
+
+## 18/12/2026 — PAPA-099 calendrier visuel local
+Création `version-b/assets/js/visit-calendar.js` : calendrier mensuel accessible avec sélection de deux dates, navigation par mois, dates passées désactivées, synchronisation des champs de `visit-proposal.js`. `version-b/venir.html` et `version-b/assets/css/home-visit.css` mis à jour. Date du jour calculée dans le fuseau Europe/Paris. **Pas de flux Lodgify ni de stockage Firebase actif** ; aucun jour affiché ne constitue une disponibilité garantie. Règle PAPA-098 (bloquer toute durée des réservations du pigeonnier) à implémenter lors du raccordement. Rendu Android, JS et non-régression à vérifier.
