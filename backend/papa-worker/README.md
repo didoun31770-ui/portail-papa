@@ -110,3 +110,24 @@ Le module `src/png-integrity.js` vérifie maintenant la signature PNG, l'ordre I
 ## Politique provisoire de confidentialité des images
 
 Le module `src/image-privacy.js` applique une politique **de refus** avant OAuth et Drive : JPEG APP1/APP2/APP13, PNG chunks non explicitement autorisés (dont eXIf/tEXt/iTXt), WebP EXIF/XMP/ICCP et autres chunks non autorisés. Aucune métadonnée n'est prétendument effacée : les images concernées sont rejetées. Cela protège contre l'import involontaire de données GPS/identifiantes, mais risque de refuser de nombreuses photos de smartphone ; une normalisation/réencodage contrôlée sera nécessaire pour l'usage réel. Ce contrôle n'équivaut pas à un décodage intégral, et les uploads restent désactivés.
+
+## État de livraison — 18 décembre 2026 (PAPA-166)
+
+**Préparation logicielle uniquement, non mise en production.** Le texte historique de ce README décrit plusieurs étapes antérieures ; les mentions « non raccordé » ci-dessus ne reflètent pas toutes le code actuel.
+
+- Import authentifié `POST /v1/papa/albums/:id/photos` implémenté, mais **bloqué** par `PAPA_UPLOAD_ENABLED` (désactivé par défaut).
+- Journal préalable Durable Object, enregistrement Drive, compensation contrôlée et vérification de l'index privé implémentés.
+- Récupération des intentions `reserved` (recherche par nom dans le dossier Papa) et `uploaded` (vérification de l'index) ; clôture automatique uniquement quand l'index confirme le fichier. Les fichiers non indexés sont **conservés pour examen**, jamais effacés par ce traitement.
+- Purge des **seules** intentions clôturées, après 30 jours, optionnelle ; traitements planifiés désactivés tant qu'aucun cron et aucun drapeau explicite ne sont configurés.
+- Les tests automatisés utilisent des simulateurs de Drive, OAuth, Firebase et Durable Object ; ils ne prouvent pas le fonctionnement sur les services réels.
+
+### Bloquants avant ouverture aux membres
+
+1. Créer le Worker Cloudflare Papa **distinct** et son Durable Object ; définir les secrets OAuth propres à Papa et un dossier Google Drive dédié accessible au scope `drive.file`. Ne pas recopier les secrets Ispagnac.
+2. Effectuer un test d'intégration **réel** : connexion superadmin et contributeur, import JPEG/PNG/WebP sans métadonnées privées, contrôle des permissions, liste, lecture, incident réseau et restauration. Vérifier les coûts/quotas et les accès concurrents.
+3. Développer et vérifier la **lecture HTTP authentifiée des octets** des photos privées, ainsi que l'interface d'import et d'affichage : l'index et le transfert ne suffisent pas à rendre un album photo utilisable.
+4. Mettre en place une procédure de normalisation des photos de téléphone (EXIF/GPS, rotation et miniatures). Aujourd'hui les images comportant des métadonnées sensibles sont refusées ; aucune transformation complète n'est fournie.
+5. Contrôler la croissance du journal (plafond 1 000), traiter les entrées `uploaded` non indexées et les intentions `reserved` dont le fichier reste introuvable. Ces cas nécessitent un examen explicite ; ne pas activer de suppression automatique aveugle.
+6. Valider le domaine, les CORS, les comptes Firebase et la configuration Cloudflare avant toute activation de `PAPA_UPLOAD_ENABLED`. Préserver le Worker Ispagnac et ses données.
+
+**Aucune activation, aucun test Drive réel et aucune validation utilisateur finale ne sont revendiqués.**
