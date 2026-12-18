@@ -500,3 +500,9 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Correction des échappements d'expressions régulières dans `diagnoseAuthorization` uniquement ; fonction `authorize` inchangée.
 - Tests locaux : 193/193 réussis, `PAPA_UPLOAD_ENABLED=false` confirmé.
 - Prochaine action : test manuel du diagnostic « Mon compte », relever le code exact ; OAuth/Drive pas encore validés.
+
+
+### 2026-12-18 — Diagnostic d'en-tête déployé
+- Worker `atc-papa-documents` version `bc538da8-04d5-4736-8dc5-88f28b87b3a8` : déploiement confirmé par la sortie Wrangler.
+- `diagnoseAuthorization` distingue maintenant en-tête absent, schéma/format incorrect, longueur excessive et clé Firebase manquante. Aucun jeton affiché.
+- `PAPA_UPLOAD_ENABLED=false` confirmé ; test manuel de connexion Drive attendu.
