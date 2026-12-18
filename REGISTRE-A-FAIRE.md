@@ -82,3 +82,14 @@
 | PAPA-055 | Normale | Proposition intégrée, validation visuelle en attente | Carte « Notre prochaine escapade » fond ivoire, accent bleu ardoise, texte personnel, lien « Trouver une idée » vers Visites ; accueil V1.0.9. |
 
 | PAPA-056 | Haute | Développé, recette navigateur en attente | V1.0.10 : « Trouver une idée » ouvre `version-b/tourisme.html` intégré au portail. Catalogue mutualisé Jalberterie en lecture seule, filtres rayon/recherche/catégorie, mosaïque/liste/carte, itinéraires. Vérifier format réel des champs, CORS, performance de chargement, détails/photos/crédits à compléter. |
+
+## Feuille de route validée — dynamisation du Portail Papa (18/12/2026)
+
+| ID | Priorité | Statut | Objet |
+|---|---|---|---|
+| PAPA-057 | Critique | À faire — jalon 0 | Auditer V1.0.10 sur le site public : URL/format/CORS du catalogue Jalberterie, cartes et filtres, liens, affichage mobile, performance et absence Base64/Data URI. Conserver point de retour V1.0.10. |
+| PAPA-058 | Haute | À faire — jalon 1 | Finaliser DATAtourisme intégré en réutilisant le moteur Ispagnac et la base mutualisée : schéma exact, fiches détaillées, photos distantes/crédits, catégories pertinentes, filtres, recherche, carte/mosaïque/liste, erreurs et accessibilité ; ne pas réimplémenter ce qui existe. |
+| PAPA-059 | Haute | À faire — jalon 2 | Découverte renouvelée sur l'accueil depuis les fiches Jalberterie valides : rotation stable (ex. quotidienne), photo si disponible, titre, commune, distance et lien fiche ; repli si données indisponibles, sans charger tout le catalogue une seconde fois. |
+| PAPA-060 | Haute | À faire — jalon 3 | Actualités familiales plus vivantes : réutiliser data/actualites.json et news.js, cartes de dernière nouvelle, dates lisibles, liens sites/livrets validés, photos autorisées et historique ; définir un circuit de publication simple sans inventer d'articles. |
+| PAPA-061 | Normale | À faire — jalon 4 | Météo compacte Jalberterie sur l'accueil, en réutilisant assets/js/weather.js et Open-Meteo ; lien vers météo détaillée, état indisponible discret, pas de requêtes inutiles. |
+| PAPA-062 | Haute | À faire — transversal | À chaque jalon : contrôles automatiques liens locaux, ressources, Base64/Data URI, syntaxe JS, non-régression des autres pages, recette mobile puis validation utilisateur distincte. Actualiser les deux registres et préserver rollback. |
