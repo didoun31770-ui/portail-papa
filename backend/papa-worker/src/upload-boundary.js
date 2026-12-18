@@ -8,7 +8,7 @@ export async function readBoundedPhotoBody(request,{maxBytes=20*1024*1024,minByt
   if(!request?.body||!Number.isSafeInteger(maxBytes)||maxBytes<minBytes)
     throw new Error("invalid_photo_body");
   const header=request.headers.get("content-length");
-  if(header!==null&&(!/^\\d+$/.test(header)||Number(header)>maxBytes||Number(header)<minBytes))
+  if(header!==null&&(!/^[0-9]+$/.test(header)||Number(header)>maxBytes||Number(header)<minBytes))
     throw new Error("invalid_photo_size");
   const reader=request.body.getReader();
   const chunks=[];let total=0;
