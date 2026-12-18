@@ -1,6 +1,6 @@
-# Firebase ATC Portails — étape 1 : règles à tester, NON déployées
+# Firebase ATC Portails — étape 1 : règles testées et vérifiées sur site réel
 
-Fichier source : `firebase/firestore.rules`. **Ne pas publier sans test dans l'émulateur et validation du schéma.** Le projet Firebase en production conserve actuellement son verrouillage intégral.
+Fichier source : `firebase/firestore.rules`. Les règles candidates ont été testées en émulateur (7/7, GitHub Actions 50316578644). Le propriétaire a ensuite confirmé sur le site réel le diagnostic « Profil actif et rôle superadmin confirmé par Firestore. Les albums restent verrouillés. » Cela atteste une lecture du profil autorisée en production, sans confirmer tous les scénarios de refus sur comptes réels.
 
 ## Périmètre
 - Un utilisateur connecté peut lire uniquement son document `users/{uid}`.
@@ -38,4 +38,4 @@ Fichier source : `firebase/firestore.rules`. **Ne pas publier sans test dans l'�
 4. Confirmer l'absence de droits supplémentaires, notamment sur les sous-collections et les autres portails.
 5. Conserver les rapports d'exécution dans le registre avant toute publication.
 
-**État : fichiers créés dans GitHub ; tests d'émulateur non exécutés ; production non modifiée.**
+**État au 18/12/2026 :** 7/7 tests réussis en émulateur ; lecture du profil superadmin validée par l'utilisateur sur le site réel après publication manuelle des règles. Albums et écritures client restent refusés par les règles de phase 1. Audit backend et tests multi-comptes réels à faire.
