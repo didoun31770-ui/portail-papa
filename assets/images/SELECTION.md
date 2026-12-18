@@ -1,0 +1,15 @@
+# Sélection à valider
+
+- cascade-ars: 20210629_103740.jpg → cascade-ars-01.webp (261 Ko)
+- cascade-ars: 20210629_103721.jpg → cascade-ars-02.webp (696 Ko)
+- cascade-ars: 20210625_123505.jpg → cascade-ars-03.webp (530 Ko)
+- cascade-ars: 20210629_104944(0).jpg → cascade-ars-04.webp (436 Ko)
+- cascade-ars: 20210629_110529.jpg → cascade-ars-05.webp (589 Ko)
+- cascade-ars: 20210629_120730.jpg → cascade-ars-06.webp (582 Ko)
+- cascade-ars: 20210629_135655.jpg → cascade-ars-07.webp (849 Ko)
+- via-ferrata: 20220629_114529.jpg → via-ferrata-01.webp (186 Ko)
+- via-ferrata: 20220629_114515.jpg → via-ferrata-02.webp (484 Ko)
+- via-ferrata: 20220629_145439.jpg → via-ferrata-03.webp (865 Ko)
+- via-ferrata: 20220629_152237.jpg → via-ferrata-04.webp (831 Ko)
+- via-ferrata: 20220629_152255.jpg → via-ferrata-05.webp (830 Ko)
+- via-ferrata: 20220629_152919.jpg → via-ferrata-06.webp (304 Ko)
