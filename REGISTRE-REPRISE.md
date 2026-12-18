@@ -108,3 +108,27 @@ L'utilisateur a validé le bandeau compact bleu ardoise « Bonjour Papa ! » ave
 
 ## 18/12/2026 — Portail Papa V1.0.10, tourisme intégré
 Utilisateur valide l'intégration interne DATAtourisme Jalberterie depuis « Trouver une idée », sans renvoi externe. Création `version-b/tourisme.html`, `version-b/assets/js/tourisme.js`, `version-b/assets/css/tourisme.css`, mise à jour `version-b/index.html`. La page lit en lecture seule les bandes du manifeste public `https://didoun31770-ui.github.io/tourisme-mutualise/jalberterie/manifest.json`, avec filtre de rayon 10–60 km, recherche, catégorie, modes mosaïque/liste/carte Leaflet, lien d'itinéraire pour points géolocalisés. Aucune duplication de base, aucun secret ni ressource encodée. État : fichiers committés, validation navigateur/réseau réelle NON effectuée. Cette première intégration ne reprend pas encore les fiches détaillées, les médias et favoris du moteur complet Ispagnac ; à développer après vérification du schéma réel et des ressources existantes. Vérifier également l'URL de manifeste, la disponibilité CORS, la qualité des catégories et le chargement mobile. Prompt de reprise : « Lire les registres du Portail Papa et de tourisme-mutualise, vérifier V1.0.10 et son manifeste public en navigateur, adapter le schéma, réutiliser les fiches détaillées/médias/crédits et tester les 3 vues et filtres sans régression. »
+
+## 18/12/2026 — Décision utilisateur : feuille de route « portail vivant »
+
+**Choix validés, sans validation technique des développements futurs :**
+1. Découverte renouvelée sur l'accueil, issue du catalogue Jalberterie.
+2. Actualités familiales plus vivantes.
+3. Météo discrète sur l'accueil pour préparer les visites.
+4. Finalisation complète du moteur DATAtourisme intégré.
+
+**Ordre technique retenu :** jalon 0 audit et sécurisation V1.0.10 ; jalon 1 terminer DATAtourisme ; jalon 2 découverte dynamique alimentée par ce moteur ; jalon 3 actualités ; jalon 4 météo compacte. Le choix de l'utilisateur ne vaut pas validation visuelle des nouvelles interfaces. Aucun changement de fonctionnalité livré lors de cette étape de planification.
+
+**État réel inspecté dans main :**
+- `version-b/index.html` V1.0.10 : lien « Trouver une idée » vers `tourisme.html`, sections souvenirs/actualités/services et accueil compact.
+- `version-b/tourisme.html`, `assets/js/tourisme.js`, `assets/css/tourisme.css` : première intégration, catalogue externe mutualisé ; tests réels non confirmés, détails/photos/favoris non intégrés.
+- `version-b/data/actualites.json` : deux domaines, `posts: []`, deux livrets non renseignés ; `assets/js/news.js` affiche cartes de domaines et derniers posts éventuels.
+- `version-b/meteo.html` : page détaillée existante avec script `assets/js/weather.js` et Open-Meteo. Réutiliser ce script, ne pas créer un second moteur.
+- Source tourisme : `didoun31770-ui/tourisme-mutualise`, exports territoriaux Jalberterie ; source historique UI `didoun31770-ui/ispagnac-demo`. Registres du moteur mutualisé décrivent la publication, mais URL et format de consommation doivent être validés en conditions réelles.
+
+**Architecture proposée :** garder code JS/CSS séparé dans `version-b/assets/`, données éditoriales dans `version-b/data/`, photos et icônes dans les dossiers assets, chemins relatifs pour les ressources propres. Aucun Base64/Data URI. Une source de vérité pour le catalogue DATAtourisme, chargement progressif et gestion de panne, sans dupliquer les données ni toucher à la production Ispagnac. Ne publier aucune nouvelle familiale non confirmée. Conserver la version actuelle et rollback Git.
+
+**Vérifications obligatoires par jalon :** tests syntaxe JS, vérification liens internes/ressources, scan anti-encodage, compatibilité schéma catalogue, CORS et disponibilité, filtres, cartes, navigation mobile, performance, non-régression des autres services ; distinguer CI réussie, navigateur testé et validation utilisateur.
+
+**Prompt de reprise immédiate :**
+« Reprendre didoun31770-ui/portail-papa sur main. Lire intégralement REGISTRE-A-FAIRE.md et REGISTRE-REPRISE.md, inspecter l'état GitHub réel et les registres de didoun31770-ui/tourisme-mutualise et ispagnac-demo. Décision validée : découverte renouvelée accueil, actualités plus vivantes, météo compacte et DATAtourisme complet. Commencer par PAPA-057 (audit public de V1.0.10), puis PAPA-058 (réutiliser le moteur complet sans régression), PAPA-059, PAPA-060, PAPA-061. Ne pas inventer données/articles, ne pas intégrer de Base64/Data URI, préserver rollback, tests et registres à chaque jalon. »
