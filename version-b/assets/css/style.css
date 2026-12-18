@@ -33,3 +33,12 @@ body{background:var(--bg)}
 .top .brand{gap:9px}
 .top .settings{padding:9px 3px;white-space:nowrap}
 @media(max-width:680px){.top.wrap{min-height:58px;padding:7px 0}.top .mark{width:36px;height:36px;font-size:22px}}
+
+/* 1.0.5 — couleur bleu ardoise validée pour le bloc Bonjour Papa */
+.hero{background:#526B7A;box-shadow:0 12px 30px #344d5b20}
+.hero .eyebrow{color:#dce8ed}
+.hero>p{color:#f1f5f7}
+.heroaction{color:#344d5b;background:#fffcf5}
+.heroaction span{color:#637582}
+.quick a{background:#3d5666;color:#fff}
+.quick small{color:#e0eaf0}
