@@ -145,3 +145,7 @@
 | PAPA-087 | Moyenne | Développé sur GitHub ; tests mobile/PC à valider | Souvenirs : titre compact, bouton « + Nouvel album » aligné à droite ; trois vues Liste / Mosaïque / Étendue ; mémorisation locale du mode ; 13 photos et diaporama préservés. Vérifier rendu responsive et non-régression. |
 
 | PAPA-088 | Moyenne | Développé sur GitHub ; contrôle smartphone à faire | Fusionner titre/actions/vues de Souvenirs en une seule barre : titre masqué visuellement mais accessible, trois boutons icônes avec libellés accessibles, bouton « + Album » ; CSS responsive, vérifier sur petit écran. |
+
+| PAPA-089 | Haute | Développé sur GitHub ; tests smartphone/PC à valider | Accueil épuré : bonjour, souvenirs, escapade, deux cartes domaines ; suppression blocs actualités/services pratiques ; pictogramme WhatsApp (partage sans destinataire présélectionné, numéro à confirmer). |
+| PAPA-090 | Haute | Page créée ; calendrier collaboratif en attente | Nouvelle page Venir : météo existante, Waze/Maps, proposition WhatsApp ; prochain chantier réutilisation sécurisée du calendrier Ispagnac (authentification deux personnes, propositions, confirmations, disponibilités). |
+| PAPA-091 | Moyenne | Pages de base créées ; contenus à compléter | Pages Jalberterie et Savignac-Mona : sites officiels, accès actualités/remarques, emplacement médias et livrets ; rechercher/vérifier PDF de presse et liens avant publication. |
