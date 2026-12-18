@@ -125,7 +125,7 @@ Le module `src/image-privacy.js` applique une politique **de refus** avant OAuth
 
 1. Créer le Worker Cloudflare Papa **distinct** et son Durable Object ; définir les secrets OAuth propres à Papa et un dossier Google Drive dédié accessible au scope `drive.file`. Ne pas recopier les secrets Ispagnac.
 2. Effectuer un test d'intégration **réel** : connexion superadmin et contributeur, import JPEG/PNG/WebP sans métadonnées privées, contrôle des permissions, liste, lecture, incident réseau et restauration. Vérifier les coûts/quotas et les accès concurrents.
-3. Développer et vérifier la **lecture HTTP authentifiée des octets** des photos privées, ainsi que l'interface d'import et d'affichage : l'index et le transfert ne suffisent pas à rendre un album photo utilisable.
+3. Vérifier en conditions réelles la **lecture HTTP authentifiée des octets** des photos privées (route préparée `GET /v1/papa/albums/:albumId/photos/:photoId`), et développer l'interface d'import et d'affichage : l'index et le transfert ne suffisent pas à rendre un album photo utilisable.
 4. Mettre en place une procédure de normalisation des photos de téléphone (EXIF/GPS, rotation et miniatures). Aujourd'hui les images comportant des métadonnées sensibles sont refusées ; aucune transformation complète n'est fournie.
 5. Contrôler la croissance du journal (plafond 1 000), traiter les entrées `uploaded` non indexées et les intentions `reserved` dont le fichier reste introuvable. Ces cas nécessitent un examen explicite ; ne pas activer de suppression automatique aveugle.
 6. Valider le domaine, les CORS, les comptes Firebase et la configuration Cloudflare avant toute activation de `PAPA_UPLOAD_ENABLED`. Préserver le Worker Ispagnac et ses données.
