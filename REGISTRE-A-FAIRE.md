@@ -196,3 +196,5 @@
 | PAPA-114 | Haute | Conception documentée ; implémentation et tests en attente | ATC Portails : compte administrateur créé dans Authentication et users/{uid} (superadmin, active), règles Firestore toujours deny-all. Contrat de droits par portail dans docs/ATC-PORTAILS-AUTORISATIONS.md. Préparer règles, émulateur, Worker, liaison Google et non-régression avant activation. |
 
 | PAPA-115 | Haute | Règles sources créées, non déployées ; tests d'émulateur à exécuter | Étape 1 ATC Portails : `firebase/firestore.rules` permet la lecture de son profil, et au superadmin actif la lecture des profils/appartenances ; aucune écriture client ni accès albums. Scénarios de recette dans `firebase/TESTS-SECURITE.md`. Ne pas déployer sans tests. |
+
+| PAPA-116 | Haute | Suite de tests écrite, non exécutée | `firebase/tests/firestore.test.mjs`, `firebase.json` et `package.json` ajoutés. Exécuter `npm install && npm run test:rules` dans un environnement Node/Java avec dépendances Firebase et émulateur ; analyser les résultats avant déploiement. |
