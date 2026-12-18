@@ -360,3 +360,6 @@ Workflow https://github.com/didoun31770-ui/portail-papa/actions/runs/50323266599
 
 ## 18/12/2026 — PAPA-139, file de réconciliation durable
 Créé `backend/papa-worker/src/reconciliation.js` : file d'orphelins Drive en stockage Durable Object, idempotence, limite 1 000, tentatives et revue manuelle après 12 échecs. Huit tests `tests/reconciliation.test.mjs`, deux tests ajoutés à `tests/upload-transaction.test.mjs`. Actions internes DO `/reconciliation/enqueue`, `/reconciliation/list`, `/reconciliation/resolve`. Orchestrateur supporte callback de mise en file, **non encore fourni par une route HTTP**. CI https://github.com/didoun31770-ui/portail-papa/actions/runs/50323608622 en attente à la rédaction. Reste réparation planifiée, alertes, intégration upload, Drive réel, tests bout-en-bout et déploiement.
+
+## 18/12/2026 — PAPA-140, tests file de réconciliation validés
+CI https://github.com/didoun31770-ui/portail-papa/actions/runs/50323608622 terminée avec succès, job 155232598400, logs vérifiés : **74/74 tests réussis**, syntaxe et contrôle Base64 réussis. Toujours aucun transfert réel ni déploiement. Reprendre par raccordement sécurisé des composants, mécanisme de réparation et miniatures, puis intégration OAuth/Drive réelle.
