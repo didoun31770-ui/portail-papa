@@ -241,3 +241,5 @@
 | PAPA-137 | Haute | Compensation codée, CI à confirmer | `src/upload-transaction.js` orchestre upload Drive puis index ; en cas d'échec, suppression contrôlée par vérification du dossier Papa via `deletePrivatePhoto`. Sept tests ajoutés. Run 50323266599 en cours. **À faire** : file durable de réconciliation pour suppressions échouées, précontrôle album/quota, intégration HTTP, miniatures, Drive réel. |
 
 | PAPA-138 | Haute | Tests simulés validés | CI run 50323266599, job 155231415865 : 64/64 tests réussis, syntaxe et contrôle Base64 réussis. Compensation Drive encore non raccordée, pas de test réel ni de déploiement. |
+
+| PAPA-139 | Haute | File durable préparée ; CI en attente | `src/reconciliation.js` et 8 tests, actions internes Durable Object, `upload-transaction.js` enrichi pour callback de mise en file, 2 tests de compensation. CI run 50323608622 à vérifier. Pas encore de worker de reprise automatique ni de raccordement de l'upload HTTP. |
