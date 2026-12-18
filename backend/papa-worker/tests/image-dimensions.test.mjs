@@ -1,0 +1,15 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { inspectImageDimensions as inspect } from "../src/image-dimensions.js";
+const png=(w,h)=>Uint8Array.from([137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82,(w>>>24)&255,(w>>>16)&255,(w>>>8)&255,w&255,(h>>>24)&255,(h>>>16)&255,(h>>>8)&255,h&255,8,2,0,0,0,0,0,0,0]);
+const jpeg=Uint8Array.from([255,216,255,192,0,17,8,0,100,0,200,3,1,17,0,2,17,0,3,17,0,255,217]);
+const webp=Uint8Array.from([82,73,70,70,22,0,0,0,87,69,66,80,86,80,56,88,10,0,0,0,0,0,0,0,99,0,0,49,0,0]);
+test("PNG dimensions read",()=>assert.deepEqual(inspect(png(200,100),"image/png"),{ok:true,width:200,height:100}));
+test("PNG dimensions zero denied",()=>assert.equal(inspect(png(0,100),"image/png").error,"image_dimensions"));
+test("PNG decompression bomb dimensions denied",()=>assert.equal(inspect(png(12000,12000),"image/png").error,"image_dimensions"));
+test("PNG malformed IHDR denied",()=>{const b=png(200,100);b[12]=0;assert.equal(inspect(b,"image/png").error,"image_structure");});
+test("JPEG SOF dimensions read",()=>assert.deepEqual(inspect(jpeg,"image/jpeg"),{ok:true,width:200,height:100}));
+test("JPEG truncated SOF denied",()=>assert.equal(inspect(jpeg.subarray(0,10),"image/jpeg").error,"image_structure"));
+test("WebP VP8X dimensions read",()=>assert.deepEqual(inspect(webp,"image/webp"),{ok:true,width:100,height:50}));
+test("WebP invalid chunk denied",()=>{const b=webp.slice();b[12]=0;assert.equal(inspect(b,"image/webp").error,"image_structure");});
+test("unsupported MIME denied",()=>assert.equal(inspect(png(100,100),"image/svg+xml").error,"image_type"));
