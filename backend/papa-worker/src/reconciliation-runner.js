@@ -9,7 +9,10 @@ export async function reconcileOrphans({
 }) {
   if (!store || !Number.isSafeInteger(batchSize) || batchSize < 1 || batchSize > 50)
     throw new Error("invalid_reconciliation_setup");
-  const pendingResponse = await store.fetch("https://internal/reconciliation/list", { method: "GET" });
+  const pendingResponse = await store.fetch("https://internal/reconciliation/claim", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ limit: batchSize }),
+  });
   if (!pendingResponse.ok) throw new Error("reconciliation_list_unavailable");
   const { entries } = await pendingResponse.json();
   if (!Array.isArray(entries)) throw new Error("reconciliation_list_invalid");
@@ -30,7 +33,7 @@ export async function reconcileOrphans({
     }
     const recorded = await store.fetch("https://internal/reconciliation/resolve", {
       method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ fileId: entry.fileId, removed: ok, error }),
+      body: JSON.stringify({ fileId: entry.fileId, leaseToken: entry.leaseToken, removed: ok, error }),
     });
     if (!recorded.ok) throw new Error("reconciliation_outcome_not_saved");
     if (ok) removed++; else failed++;
