@@ -44,7 +44,7 @@ async function googleJson(url, init) {
 }
 async function diagnoseAuthorization(request, env) {
   const auth = request.headers.get("authorization") || "";
-  const match = /^Bearer ([A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+)$/.exec(auth);
+  const match = /^Bearer ([A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)$/.exec(auth);
   if (!match || auth.length > 12000 || !env.FIREBASE_WEB_API_KEY) return "firebase_token_missing";
   const jwt = match[1];
   const userData = await googleJson(
@@ -61,7 +61,7 @@ async function diagnoseAuthorization(request, env) {
       claims.sub !== user.localId || !Number.isSafeInteger(claims.exp) || claims.exp <= now ||
       !Number.isSafeInteger(claims.iat) || claims.iat > now ||
       !Number.isSafeInteger(claims.auth_time) || claims.auth_time > now ||
-      typeof user.validSince !== "string" || !/^\\d+$/.test(user.validSince) ||
+      typeof user.validSince !== "string" || !/^\d+$/.test(user.validSince) ||
       claims.auth_time < Number(user.validSince)) return "firebase_claims_rejected";
   const prefix = "https://firestore.googleapis.com/v1/projects/" + PROJECT + "/databases/(default)/documents/";
   const profile = await googleJson(prefix + "users/" + encodeURIComponent(user.localId), {
