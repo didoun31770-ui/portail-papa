@@ -472,3 +472,11 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Test local `node --test tests/*.test.mjs` : **193/193 réussis**, aucun échec. Syntaxe JS vérifiée.
 - Bindings annoncés : PAPA_ALBUMS, FIREBASE_WEB_API_KEY, PAPA_UPLOAD_ENABLED=false, PAPA_DRIVE_ROOT_FOLDER_ID corrigé. Les secrets OAuth ne sont pas affichés par Wrangler et leur présence effective reste à vérifier par diagnostic.
 - **En attente :** test /health puis diagnostic Drive authentifié superadmin ; OAuth et accès au dossier non encore validés en production. Ne pas activer les uploads.
+
+
+### 2026-12-18 — Interface de diagnostic Drive ajoutée (GitHub uniquement)
+- `version-b/compte.html` : bouton « Tester la connexion Google Drive » visible après connexion.
+- `version-b/assets/js/account.js` : appel GET avec Firebase ID token obtenu localement ; aucun jeton affiché ; résultat OAuth/Drive en texte.
+- `backend/papa-worker/src/index.js` : CORS autorise maintenant l'origine GitHub Pages et le domaine personnalisé `https://portail.papa.latelierdescuriosites.fr` ; correction de la réponse OPTIONS.
+- **Attention : changements committés dans GitHub mais non encore déployés sur Cloudflare et GitHub Pages ; tests non relancés.** Le Worker actuellement déployé reste version `3a0f3fa0-1b22-4846-97b4-2861024e1bba`.
+- Prochaines étapes : récupérer `src/index.js` à jour, lancer tests Node, redéployer Wrangler avec `--keep-vars`, vérifier publication GitHub Pages et cache, cliquer bouton diagnostic ; maintenir uploads désactivés.
