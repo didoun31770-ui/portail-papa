@@ -348,3 +348,6 @@ Créé `backend/papa-worker/src/upload.js` : signature JPEG/PNG/WebP, limite 20 
 
 ## 18/12/2026 — PAPA-135, index photos et route de lecture
 Créés `backend/papa-worker/src/photo-index.js` et `tests/photo-index.test.mjs` (8 tests) ; index transactionnel de métadonnées photos avec quotas et non-exposition des IDs Drive. `backend/papa-worker/src/index.js` raccordé pour la route authentifiée `GET /v1/papa/albums/:id/photos`. Action interne `photos/register` créée mais aucune route HTTP d'upload publique. GitHub Actions https://github.com/didoun31770-ui/portail-papa/actions/runs/50322996090 en cours à la rédaction ; vérifier résultat avant validation. Aucun déploiement ni transfert Drive réel. Prochaines étapes : contrôle d'intégrité photo et index, compensation après upload Drive, miniatures, tests réels.
+
+## 18/12/2026 — PAPA-136, index photos validé en tests unitaires
+CI GitHub Actions https://github.com/didoun31770-ui/portail-papa/actions/runs/50322996090, job 155230460182 : **57/57 tests Node réussis**, syntaxe et contrôle Base64 réussis. Pas de test Firebase/Drive réel ni de déploiement. Reprendre par compensation Drive après échec d'index, miniatures, commentaires par photo et tests d'intégration.
