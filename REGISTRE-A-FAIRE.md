@@ -198,3 +198,5 @@
 | PAPA-115 | Haute | Règles sources créées, non déployées ; tests d'émulateur à exécuter | Étape 1 ATC Portails : `firebase/firestore.rules` permet la lecture de son profil, et au superadmin actif la lecture des profils/appartenances ; aucune écriture client ni accès albums. Scénarios de recette dans `firebase/TESTS-SECURITE.md`. Ne pas déployer sans tests. |
 
 | PAPA-116 | Haute | Suite de tests écrite, non exécutée | `firebase/tests/firestore.test.mjs`, `firebase.json` et `package.json` ajoutés. Exécuter `npm install && npm run test:rules` dans un environnement Node/Java avec dépendances Firebase et émulateur ; analyser les résultats avant déploiement. |
+
+| PAPA-117 | Validé en émulateur ; production inchangée | 7 tests réussis, 0 échec | GitHub Actions exécution 50316578644 (18/12/2026) : suite de règles Firestore locale réussie (7/7). L'audit complet, le Worker photos et les essais sur comptes réels restent à faire ; ne pas confondre avec validation de production. |
