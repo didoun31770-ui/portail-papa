@@ -1,3 +1,4 @@
+import { reconcileOrphans } from "./reconciliation-runner.js";
 import { uploadAndIndexPhoto } from "./upload-transaction.js";
 import { preflightPhotoUpload } from "./photo-preflight.js";
 import { enqueueOrphan, listPendingOrphans, recordOrphanOutcome } from "./reconciliation.js";
@@ -161,6 +162,12 @@ export class PapaAlbums {
   }
 }
 export default {
+  async scheduled(_event, env, ctx) {
+    // Opt-in only. Never run on the Ispagnac Worker.
+    if (env.PAPA_RECONCILIATION_ENABLED !== "true" || !env.PAPA_ALBUMS) return;
+    const store = env.PAPA_ALBUMS.get(env.PAPA_ALBUMS.idFromName("papa-albums-v1"));
+    ctx.waitUntil(reconcileOrphans({ env, store }));
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
     const origin = request.headers.get("origin");
