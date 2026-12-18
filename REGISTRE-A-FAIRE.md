@@ -271,3 +271,5 @@
 | PAPA-152 | Haute | Tests WebP validés | CI 50327123153, job 155244891112 : 116/116 tests réussis, contrôles syntaxe et Base64 réussis. Aucun transfert Drive réel, route désactivée. |
 
 | PAPA-153 | Haute | Contrôles JPEG/EXIF codés et tests validés | `src/jpeg-integrity.js` valide segments avant SOF et plafonne EXIF APP1 à 256 Kio ; intégré à `src/upload.js` avant OAuth/Drive. Six tests ajoutés. CI 50327467406 : 122/122 tests réussis. Reste décodage complet et politique de retrait GPS/EXIF, essais images réelles et Drive. |
+
+| PAPA-154 | Haute | Politique de refus des métadonnées sensibles intégrée, CI à confirmer | `src/image-privacy.js` refuse JPEG APP1/2/13, PNG chunks textuels/EXIF et WebP EXIF/XMP/ICCP avant OAuth/Drive ; 11 tests. Important : photos smartphone avec EXIF rejetées, normalisation à développer. CI 50327806074. Aucun déploiement. |
