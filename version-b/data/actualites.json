@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "updated": "2026-12-18",
+  "domains": [
+    {
+      "id": "jalberterie",
+      "name": "La Jalberterie",
+      "description": "Travaux, projets et vie du domaine",
+      "website": "https://domainedelajalberterie.fr",
+      "livret": null
+    },
+    {
+      "id": "savignac",
+      "name": "Château de Savignac-Mona",
+      "description": "Vie du château, nouveautés et projets",
+      "website": "https://chateaudesavignacmona.fr",
+      "livret": null
+    }
+  ],
+  "posts": []
+}
