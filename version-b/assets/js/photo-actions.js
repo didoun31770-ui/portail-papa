@@ -1,7 +1,7 @@
 /* Interface compacte : aucune écriture distante avant validation du Worker. */
 (()=>{"use strict";
 const button=document.querySelector(".album-actions button");if(!button)return;
-button.disabled=false;button.removeAttribute("title");button.textContent="+ Nouvel album";
+button.disabled=false;button.removeAttribute("title");
 button.addEventListener("click",()=>{
  const dialog=document.createElement("dialog");dialog.className="papa-message";dialog.setAttribute("aria-label","Créer un album ou importer des photos");
  const heading=document.createElement("h2");heading.textContent="Albums et importation";
