@@ -29,7 +29,10 @@ export async function reconcileOrphans({
       });
       ok = true;
     } catch (e) {
-      error = e instanceof Error ? e.message.slice(0, 200) : "drive_delete_failed";
+      // A file already absent from Drive needs no second deletion. This is safe
+      // only for a queued file previously created by the Papa upload service.
+      if (e instanceof Error && e.message === "drive_delete_metadata_failed_404") ok = true;
+      else error = e instanceof Error ? e.message.slice(0, 200) : "drive_delete_failed";
     }
     const recorded = await store.fetch("https://internal/reconciliation/resolve", {
       method: "POST", headers: { "content-type": "application/json" },
