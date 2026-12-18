@@ -199,11 +199,18 @@ export default {
     if (!env.PAPA_ALBUMS) return;
     const reconcile = env.PAPA_RECONCILIATION_ENABLED === "true";
     const inspect = env.PAPA_INTENT_RECOVERY_ENABLED === "true";
-    if (!reconcile && !inspect) return;
+    const prune = env.PAPA_INTENT_PRUNE_ENABLED === "true";
+    if (!reconcile && !inspect && !prune) return;
     const store = env.PAPA_ALBUMS.get(env.PAPA_ALBUMS.idFromName("papa-albums-v1"));
     // Independent opt-in switches: neither recovery mode is enabled by default.
     if (inspect) ctx.waitUntil(inspectUploadIntents({ env, store }));
     if (reconcile) ctx.waitUntil(reconcileOrphans({ env, store }));
+    if (prune) ctx.waitUntil((async () => {
+      const response = await store.fetch("https://internal/upload-intents/prune", {
+        method:"POST",headers:{"content-type":"application/json"},body:"{}",
+      });
+      if(!response.ok)throw new Error("upload_intent_prune_failed");
+    })());
   },
   async fetch(request, env) {
     const url = new URL(request.url);
