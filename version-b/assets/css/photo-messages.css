@@ -24,3 +24,7 @@
 .photo-prepare input{max-width:100%;display:block;margin:10px 0}
 .photo-prepare button{border:0;border-radius:10px;background:var(--dark);color:white;padding:11px 16px}
 .photo-prepare button:disabled{opacity:.5}.photo-prepare li{overflow-wrap:anywhere;font-size:13px;margin:5px 0}
+
+.photo-drop{border:2px dashed var(--line);border-radius:14px;padding:22px 14px;text-align:center;background:var(--accent);color:var(--ink);cursor:pointer}
+.photo-drop.dragging,.photo-drop:focus-visible{outline:2px solid var(--dark);outline-offset:2px;border-color:var(--dark)}
+@media(hover:none){.photo-drop{padding:12px;font-size:13px;border-style:solid}}
