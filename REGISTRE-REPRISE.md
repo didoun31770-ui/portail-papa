@@ -274,3 +274,6 @@ Capture Android : la dernière rangée de photos est masquée par la barre de na
 
 ## 18/12/2026 — PAPA-110, retrait du bouton Départ…
 Dans `version-b/assets/js/mobility-origin-dialog.js`, suppression de l'injection du bouton « Départ… » dans `.mob-compact`. La boîte de choix d'origine et son écouteur `mobility:origin-request` sont conservés ; le sélecteur natif d'origine reste en place. Cache JS incrémenté v4 dans `version-b/carburants.html`. Vérifier sur Android première visite sans domicile, sélection domicile mémorisé et changement d'origine ; non-régression non exécutée.
+
+## 18/12/2026 — PAPA-111, fin de défilement pages domaines
+Capture Android : le dernier bloc « Partager une remarque » est masqué par la barre fixe. Ajout d'une classe de page `domain-detail-page` à `version-b/jalberterie.html` et `version-b/savignac.html` ; règle CSS ciblée dans `version-b/assets/css/home-visit.css` : `padding-bottom:calc(120px + env(safe-area-inset-bottom, 0px))` sur `main.wrap`. Cache CSS passé à v8. Aucun autre contenu ni lien modifié. Vérification réelle Android en attente.
