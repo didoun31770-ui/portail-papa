@@ -6,7 +6,7 @@ import { deletePrivatePhoto } from "./drive.js";
 
 export async function uploadAndIndexPhoto({
   env, albumId, uploaderUid, bytes, declaredType,
-  indexer, remover = async ({ env, fileId, fetcher }) => {
+  indexer, enqueueReconciliation, remover = async ({ env, fileId, fetcher }) => {
     const { accessToken } = await refreshPapaDriveAccessToken(env, { fetcher });
     return deletePrivatePhoto({ fetcher, rootFolderId: env.PAPA_DRIVE_ROOT_FOLDER_ID, accessToken, fileId });
   }, uploader, tokenProvider, fetcher,
@@ -33,8 +33,18 @@ export async function uploadAndIndexPhoto({
     await remover({ env, fileId: uploaded.driveFileId, fetcher });
     return { status: result?.status || 503, error: result?.error || "index_failed", cleaned: true };
   } catch {
-    // Requires an operations alert and a manual/automatic reconciliation queue.
+    // Never hide an orphan: durable queue registration is mandatory for recovery.
+    let queued = false;
+    if (typeof enqueueReconciliation === "function") {
+      try {
+        const entry = await enqueueReconciliation({
+          fileId: uploaded.driveFileId, albumId,
+          reason: result?.error || "index_failed",
+        });
+        queued = entry?.status === 201 || entry?.status === 200;
+      } catch { /* fail closed; caller must alert operations */ }
+    }
     return { status: 503, error: "orphan_photo_cleanup_failed", cleaned: false,
-      reconciliationRequired: true };
+      reconciliationRequired: true, queued };
   }
 }
