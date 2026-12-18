@@ -234,7 +234,7 @@ export default {
     if (origin && !cors) return json(403, { error: "origin_denied" }, false);
     if (request.method === "OPTIONS") {
       return cors ? new Response(null, { status: 204, headers: {
-        "access-control-allow-origin": ORIGIN,
+        "access-control-allow-origin": origin,
         "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
         "access-control-allow-headers": "Authorization, Content-Type",
         "vary": "Origin",
