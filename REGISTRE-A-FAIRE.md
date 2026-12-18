@@ -259,3 +259,5 @@
 | PAPA-146 | Haute | Timeouts Drive codés, CI à confirmer | `deletePrivatePhoto` borne les deux requêtes Drive à 20 s chacune par AbortSignal, configurable 1–60 s. Deux tests ajoutés. CI 50325086014 à vérifier. Restent simulations de vraies latences et d'expiration des baux, tests OAuth/Drive réels, supervision. |
 
 | PAPA-147 | Haute | Tests timeouts réussis | CI 50325086014, job 155237760558 : 94/94 tests réussis, syntaxe et contrôle Base64 réussis. Aucune validation Google Drive réelle ni déploiement. |
+
+| PAPA-148 | Haute | Validation dimensions PNG/JPEG/WebP intégrée, CI en cours | Nouveau module `src/image-dimensions.js`, neuf tests, contrôle avant OAuth/Drive ; maximum 12 000 px/côté et 40 Mpx. Premier run 50326090133 : 102/103, échec WebP VP8X (endianness), correctif commit 4ef2a9c à revalider. Reste décodage complet, EXIF, vérification intégrité CRC et tests fichiers réels. |
