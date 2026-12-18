@@ -163,3 +163,5 @@
 | PAPA-097 | Haute | Conception validée ; intégration ultérieure | Prévoir import privé iCal Lodgify du pigeonnier, périodes indisponibles dans l'agenda Papa, sans données clients ; règle exacte de blocage à préciser, flux secret côté serveur, synchro et alertes de conflit avec rendez-vous. |
 
 | PAPA-098 | Validé (règle métier) | À implémenter avec PAPA-097 | Bloquer l'intégralité des périodes réservées au pigeonnier pour les visites à la maison ; respecter la fin exclusive iCal ; avertir en cas de réservation ultérieure sans supprimer les rendez-vous familiaux. |
+
+| PAPA-099 | Moyenne | Calendrier local développé ; tests Android en attente | Calendrier mensuel interactif sur Venir, sélection arrivée/départ, mois précédent/suivant, dates passées désactivées ; aucune fausse disponibilité, synchronisation Lodgify et Firebase à réaliser. |
