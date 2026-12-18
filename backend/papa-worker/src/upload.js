@@ -1,0 +1,27 @@
+// Service d'import Papa : orchestration privée, non exposée par une route HTTP.
+// Le fournisseur de jeton est exclusivement serveur. Aucun contenu Base64.
+import { validateImageHeader, MAX_IMAGE_BYTES } from "./photos.js";
+import { refreshPapaDriveAccessToken } from "./oauth.js";
+import { uploadPrivatePhoto } from "./drive.js";
+
+const EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+
+export async function preparePrivatePhotoUpload({
+  env, bytes, declaredType, uploader = uploadPrivatePhoto,
+  tokenProvider = refreshPapaDriveAccessToken, fetcher = fetch,
+}) {
+  if (!(bytes instanceof Uint8Array)) throw new Error("invalid_photo_buffer");
+  if (bytes.byteLength > MAX_IMAGE_BYTES) throw new Error("image_size");
+  const validation = validateImageHeader(bytes.subarray(0, 16), declaredType, bytes.byteLength);
+  if (!validation.ok) throw new Error(validation.error);
+  if (!env || typeof env.PAPA_DRIVE_ROOT_FOLDER_ID !== "string")
+    throw new Error("missing_papa_folder");
+  const name = crypto.randomUUID() + "." + EXT[validation.mime];
+  const { accessToken } = await tokenProvider(env, { fetcher });
+  const result = await uploader({
+    fetcher, rootFolderId: env.PAPA_DRIVE_ROOT_FOLDER_ID,
+    accessToken, name, mimeType: validation.mime, bytes,
+  });
+  // Only metadata is returned; the access token never reaches the client.
+  return { driveFileId: result.id, name, mimeType: validation.mime, size: bytes.byteLength };
+}
