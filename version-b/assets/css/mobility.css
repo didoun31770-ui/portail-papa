@@ -34,3 +34,20 @@
  .mob-loading[data-phase="active"] .mob-loading-battery i:nth-child(-n+2){background:#528d75;opacity:1}
  .mob-loading[data-phase="done"] .mob-gauge-needle{transition:none}
 }
+
+/* PAPA-103 : fenêtre de choix du point de départ */
+.mob-origin-dialog{width:min(440px,calc(100% - 24px));max-height:calc(100dvh - 40px);overflow:auto;border:1px solid var(--line);border-radius:20px;padding:0;background:var(--card);color:var(--ink);box-shadow:0 20px 70px #0005}
+.mob-origin-dialog::backdrop{background:#152c32a8}
+.mob-origin-form{padding:22px;display:grid;gap:12px}
+.mob-origin-form h2{margin:0;font-size:23px}
+.mob-origin-form>p{margin:0;color:var(--muted);font-size:13px}
+.mob-origin-choice{display:flex;align-items:flex-start;gap:11px;padding:12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:white}
+.mob-origin-choice input{width:19px;height:19px;flex:none;accent-color:#526b7a}
+.mob-origin-choice span{display:grid;gap:3px}.mob-origin-choice strong{font-size:15px}.mob-origin-choice small{font-size:12px;color:var(--muted);line-height:1.35}
+.mob-origin-input{display:grid;gap:5px;font-size:13px;font-weight:650}
+.mob-origin-input[hidden]{display:none}
+.mob-origin-input input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;background:white;color:var(--ink)}
+.mob-origin-error{color:#a12727!important;font-size:12px}
+.mob-origin-actions{display:flex;justify-content:flex-end;gap:9px}
+.mob-origin-actions button,#mob-origin-reopen{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#f0ede6;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.mob-origin-actions #mob-origin-go{background:#526b7a;color:white;border-color:#526b7a}
