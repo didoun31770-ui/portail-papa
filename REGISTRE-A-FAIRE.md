@@ -153,3 +153,5 @@
 | PAPA-092 | Moyenne | Développé sur GitHub ; test réseau réel à effectuer | Afficher sur Venir les prévisions Open-Meteo réelles des cinq prochains jours, températures min/max, conditions et risque de pluie ; lien météo détaillée conservé, message d'erreur prévu. |
 
 | PAPA-093 | Haute | Proposition WhatsApp développée ; calendrier partagé en attente | Formulaire dates arrivée/départ non passées, contrôle départ > arrivée, message facultatif, aperçu et WhatsApp. Aucune réservation simulée, aucune donnée persistée. À tester sur Android. |
+
+| PAPA-094 | Haute | Audit effectué ; backend non déployé | Agenda privé à deux : audit Ispagnac réalisé, conception sécurisée dans docs/PAPA-094-AGENDA-COLLABORATIF.md ; confirmer identités et accès Firebase, créer espace isolé, règles, tests et UI partagée. |
