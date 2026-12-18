@@ -94,3 +94,7 @@ La suppression compensatoire et la réconciliation utilisent désormais un signa
 ## Contrôle préliminaire des dimensions des photographies
 
 `src/image-dimensions.js` lit les dimensions déclarées dans les structures PNG (IHDR), JPEG (SOF) et WebP (VP8X/VP8L/VP8) avant tout appel OAuth/Drive. Les fichiers sont refusés si leurs dimensions sont nulles, supérieures à 12 000 pixels par côté ou dépassent 40 millions de pixels. Cette lecture ne décode **pas** intégralement les images, ne garantit pas l'intégrité de tous les blocs ni la validité des CRC PNG ; un décodage complet et les contrôles EXIF/miniatures restent nécessaires avant mise en production. La route d'import reste désactivée.
+
+## Vérification d'intégrité PNG
+
+Le module `src/png-integrity.js` vérifie maintenant la signature PNG, l'ordre IHDR/IDAT/IEND, la cohérence des longueurs, l'absence de données après IEND et le CRC32 de **chaque chunk** avant tout accès OAuth ou transfert Drive. Il plafonne le nombre de chunks à 4096. Il ne décompresse pas les données IDAT : cette étape ne remplace donc pas un décodage complet ni une analyse EXIF. Les JPEG/WebP ne disposent pas encore d'un contrôle d'intégrité équivalent.
