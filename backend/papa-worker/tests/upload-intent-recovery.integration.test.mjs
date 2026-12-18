@@ -49,7 +49,7 @@ test("missing upload is not marked or deleted",async()=>{
   assert.equal(result.missing,1);assert.equal(calls,1);
 });
 test("lookup outage leaves intention for later recovery",async()=>{
-  const store={fetch:async()=>Response.json({entries:[{intentId,name,status:"reserved"}]})};
+  const store={fetch:async()=>Response.json({entries:[{intentId,name,status:"reserved",createdAt:"2026-01-01T00:00:00.000Z"}]})};
   const result=await inspectUploadIntents({env:{PAPA_DRIVE_ROOT_FOLDER_ID:rootFolderId},store,now:Date.parse("2026-12-18T16:05:00.000Z"),
     tokenProvider:async()=>({accessToken}),lookup:async()=>{throw Error("Drive down");}});
   assert.equal(result.failed,1);
