@@ -33,13 +33,14 @@ test("recovery marks a found file without deleting it",async()=>{
     calls.push(url);
     if(url.endsWith("/list"))return Response.json({entries:[{intentId,name,status:"reserved",createdAt:"2026-01-01T00:00:00.000Z"}]});
     assert.equal(JSON.parse(init.body).fileId,file.id);
+    if(url.endsWith("/photos/is-indexed"))return Response.json({indexed:false});
     return Response.json({marked:true});
   }};
   const result=await inspectUploadIntents({env:{PAPA_DRIVE_ROOT_FOLDER_ID:rootFolderId},store,now:Date.parse("2026-12-18T16:05:00.000Z"),
     tokenProvider:async()=>({accessToken}),
     lookup:async()=>file});
   assert.deepEqual(result,{inspected:1,found:1,missing:0,failed:0});
-  assert.equal(calls.length,2);
+  assert.equal(calls.length,3);
 });
 test("missing upload is not marked or deleted",async()=>{
   let calls=0;
@@ -67,9 +68,38 @@ test("fresh upload intent is never recovered while upload may be in flight",asyn
 test("stale upload intent can be recovered after minimum age",async()=>{
   const store={fetch:async(url)=>url.endsWith("/list")
     ?Response.json({entries:[{intentId,name,status:"reserved",createdAt:"2026-12-18T15:00:00.000Z"}]})
-    :Response.json({marked:true})};
+    :url.endsWith("/photos/is-indexed")?Response.json({indexed:false}):Response.json({marked:true})};
   const result=await inspectUploadIntents({env:{PAPA_DRIVE_ROOT_FOLDER_ID:rootFolderId},
     store,now:Date.parse("2026-12-18T16:05:00.000Z"),
     tokenProvider:async()=>({accessToken}),lookup:async()=>file});
   assert.equal(result.found,1);
+});
+
+test("recovered indexed file closes journal without deletion",async()=>{
+  const actions=[];
+  const store={fetch:async(url,init)=>{
+    actions.push(url);
+    if(url.endsWith("/list"))return Response.json({entries:[{intentId,name,status:"reserved",createdAt:"2026-01-01T00:00:00.000Z"}]});
+    if(url.endsWith("/photos/is-indexed"))return Response.json({indexed:true});
+    if(url.endsWith("/close")){assert.equal(JSON.parse(init.body).status,"indexed");return Response.json({closed:true});}
+    return Response.json({marked:true});
+  }};
+  const result=await inspectUploadIntents({env:{PAPA_DRIVE_ROOT_FOLDER_ID:rootFolderId},store,
+    now:Date.parse("2026-12-18T16:05:00Z"),
+    tokenProvider:async()=>({accessToken}),lookup:async()=>file});
+  assert.equal(result.found,1);
+  assert.equal(actions.filter(url=>url.endsWith("/close")).length,1);
+});
+test("index outage never closes recovered journal",async()=>{
+  let closed=0;
+  const store={fetch:async(url)=>{
+    if(url.endsWith("/list"))return Response.json({entries:[{intentId,name,status:"reserved",createdAt:"2026-01-01T00:00:00.000Z"}]});
+    if(url.endsWith("/photos/is-indexed"))return new Response(null,{status:503});
+    if(url.endsWith("/close"))closed++;
+    return Response.json({marked:true});
+  }};
+  const result=await inspectUploadIntents({env:{PAPA_DRIVE_ROOT_FOLDER_ID:rootFolderId},store,
+    now:Date.parse("2026-12-18T16:05:00Z"),
+    tokenProvider:async()=>({accessToken}),lookup:async()=>file});
+  assert.equal(result.failed,1);assert.equal(closed,0);
 });
