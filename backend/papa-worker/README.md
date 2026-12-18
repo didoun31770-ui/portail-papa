@@ -102,3 +102,7 @@ Le module `src/png-integrity.js` vérifie maintenant la signature PNG, l'ordre I
 ## Contrôle du conteneur WebP
 
 `src/webp-integrity.js` vérifie la taille RIFF annoncée, les limites et alignements des chunks, l'unicité de la charge VP8/VP8L et la présence d'une charge image. Le contrôle s'exécute avant OAuth/Drive. Ce contrôle n'effectue pas le décodage complet des pixels ; les animations WebP à chunks ANIM/ANMF sans image principale sont refusées. Tests de fichiers WebP réels et de compatibilité restent nécessaires.
+
+## Contrôle JPEG et EXIF
+
+`src/jpeg-integrity.js` vérifie les limites des segments JPEG avant le premier SOF, refuse les segments tronqués et les en-têtes SOF en double, et limite les segments APP1 portant la signature EXIF à 256 Kio cumulés. Ce contrôle est appliqué avant OAuth/Drive. **Il ne décode pas les pixels, ne garantit pas la présence d'un scan complet et ne supprime pas les données EXIF/GPS**. Les métadonnées peuvent contenir des informations de localisation : définir une politique de confidentialité et une suppression/normalisation des EXIF avant activation des imports.
