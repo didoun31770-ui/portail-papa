@@ -275,3 +275,5 @@
 | PAPA-154 | Haute | Politique de refus des métadonnées sensibles intégrée, CI à confirmer | `src/image-privacy.js` refuse JPEG APP1/2/13, PNG chunks textuels/EXIF et WebP EXIF/XMP/ICCP avant OAuth/Drive ; 11 tests. Important : photos smartphone avec EXIF rejetées, normalisation à développer. CI 50327806074. Aucun déploiement. |
 
 | PAPA-155 | Haute | Tests confidentialité validés | CI 50327806074, job 155247212279 : 133/133 tests réussis, syntaxe et contrôle Base64 réussis. À faire : réencodage sans EXIF et décodage complet pour accepter photos smartphone. |
+
+| PAPA-156 | Haute | Batterie intégrée multi-format | `tests/image-pipeline.integration.test.mjs` : dix scénarios JPEG/PNG/WebP (fichiers avec/sans métadonnées, CRC, RIFF, MIME), vérification qu'aucun OAuth ni Drive n'est sollicité si rejet. CI 50328306454 à confirmer. Prochain lot : décodage réel, import borné, droits, Drive et essais bout-en-bout. |
