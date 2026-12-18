@@ -6,4 +6,4 @@ export const firebaseConfig=Object.freeze({
  messagingSenderId:"77300170708",appId:"1:77300170708:web:d73a2f71850a577bd7a041"
 });
 // À renseigner uniquement après déploiement et vérification du Worker Papa indépendant.
-export const workerOrigin="";
+export const workerOrigin="https://atc-papa-documents.wispy-dust-cc1c.workers.dev";
