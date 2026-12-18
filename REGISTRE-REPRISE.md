@@ -291,3 +291,6 @@ Prompt de reprise : « Lire les deux registres et `docs/ATC-PORTAILS-AUTORISATIO
 
 ## 18/12/2026 — PAPA-115, règles Firestore étape 1 préparées
 Création de `firebase/firestore.rules` et `firebase/TESTS-SECURITE.md` dans le dépôt. Règles restrictives : lecture de son profil, lecture globale pour superadmin actif, lecture de sa propre appartenance, aucune écriture client, aucun accès albums/photos/commentaires. **Aucun test d'émulateur exécuté, aucun déploiement Firebase, aucun changement de l'interface Version B.** Les règles de production restent deny-all. Prochaine action : implémenter/exécuter les tests automatisés d'émulateur avant toute publication.
+
+## 18/12/2026 — PAPA-116, tests automatisés préparés
+Suite Node `firebase/tests/firestore.test.mjs` avec tests d'accès anonyme, admin, contributeur, compte désactivé, escalade, isolation albums et portails ; configuration `firebase.json`, `package.json` et aide `firebase/package-info.md`. **Aucune exécution réussie confirmée : dépendances Firebase CLI et émulateur absents de l'environnement courant.** Production deny-all inchangée. Prochaine action : installer dépendances et lancer `npm run test:rules`, corriger tout échec, puis envisager déploiement contrôlé.
