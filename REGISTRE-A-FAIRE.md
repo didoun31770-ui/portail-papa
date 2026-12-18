@@ -49,3 +49,7 @@
 | PAPA-035 | Haute | À tester | Géocodage adresse domicile, API Open-Meteo, gestion d'erreur, rendu mobile, cohérence localisation et liens de navigation ; confirmer éventuel troisième bouton. |
 
 | PAPA-036 | Haute | Documenté, intégration en attente | Contrat API et règles de sécurité dans `version-b/CONTRAT-SOUVENIRS.md` ; retrouver code du Worker déployé avant toute activation. |
+
+| PAPA-037 | Haute | Développé, tests navigateur en attente | Carte carburants : repère distinct de la position de référence (GPS, adresse libre, domicile), visible même sans station ; recentrage sur repère et stations. |
+| PAPA-038 | Haute | Développé partiellement, validation graphique en attente | En-têtes de la version B : pictogramme maison existant cliquable vers accueil et accès Réglages harmonisé ; choisir/valider un logo définitif. |
+| PAPA-039 | Haute | À tester | Carte Leaflet : bascule liste/carte, changement d'origine, GPS refusé, adresse domicile modifiée, géocodage, 0 résultat, marqueur et centrage sur smartphone. |
