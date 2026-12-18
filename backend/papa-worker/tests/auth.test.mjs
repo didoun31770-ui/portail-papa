@@ -99,3 +99,17 @@ test("disabled account denied", async () => {
     assert.equal((await worker.fetch(req(), env())).status, 403);
   });
 });
+
+test("photo upload is disabled by default even for authenticated contributor", async () => {
+  await withGoogleMock({}, async () => {
+    const albumId = "11111111-1111-4111-8111-111111111111";
+    const uploadRequest = new Request("https://worker.test/v1/papa/albums/" + albumId + "/photos", {
+      method: "POST",
+      headers: { origin, authorization: "Bearer " + token(), "content-type": "image/jpeg" },
+      body: Uint8Array.from([255,216,255,224,1,2,3,4,5,6,7,8]),
+    });
+    const result = await worker.fetch(uploadRequest, env());
+    assert.equal(result.status, 503);
+    assert.equal((await result.json()).error, "photo_upload_not_enabled");
+  });
+});
