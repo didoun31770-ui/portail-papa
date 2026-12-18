@@ -242,3 +242,6 @@ Bloquer **toute la période d'occupation** du pigeonnier issue du futur iCal Lod
 
 ## 18/12/2026 — PAPA-099 calendrier visuel local
 Création `version-b/assets/js/visit-calendar.js` : calendrier mensuel accessible avec sélection de deux dates, navigation par mois, dates passées désactivées, synchronisation des champs de `visit-proposal.js`. `version-b/venir.html` et `version-b/assets/css/home-visit.css` mis à jour. Date du jour calculée dans le fuseau Europe/Paris. **Pas de flux Lodgify ni de stockage Firebase actif** ; aucun jour affiché ne constitue une disponibilité garantie. Règle PAPA-098 (bloquer toute durée des réservations du pigeonnier) à implémenter lors du raccordement. Rendu Android, JS et non-régression à vérifier.
+
+## 18/12/2026 — PAPA-100 parseur iCal Lodgify préparé
+Ajout `server/lodgify-ical.mjs`, `tests/lodgify-ical.test.mjs`, `docs/PAPA-100-ICAL-LODGIFY.md`. Parseur serveur ESM sans accès réseau, événements journée entière, DTEND exclusif, fusion des plages, annulations ignorées, refus explicite des formats horaires/récurrents non pris en charge. **Tests présents mais non exécutés ; pas de backend, pas d'URL iCal ni de synchronisation réelle ; aucune indisponibilité affichée.** Suite : exécuter les tests, vérifier le flux réel Lodgify, connecter un backend privé et les deux comptes autorisés avant toute activation.
