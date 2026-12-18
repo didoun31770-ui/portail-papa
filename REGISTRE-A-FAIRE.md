@@ -305,3 +305,14 @@
 | PAPA-170 | Haute | Déploiement Worker Papa confirmé par sortie Wrangler utilisateur | Version Cloudflare `66caf65c-6e87-4628-9b25-b86ca9dd5f96`, `PAPA_ALBUMS` lié, clé Firebase présente, upload désactivé. UI configurée sur `https://atc-papa-documents.wispy-dust-cc1c.workers.dev`. Restent : vérifier `/health` depuis navigateur, OAuth Drive Papa, dossier Drive, activer import et tester deux photos réelles. |
 
 | PAPA-171 | Haute | Reprise Google Drive après changement de conversation | Worker Papa `/health` confirmé par utilisateur (`service:atc-papa-documents`, `phase:albums`, `deployed:true`). Décision validée : utiliser le compte Google ATC Documents existant avec **dossier Papa distinct** et accès OAuth approprié ; ne pas recopier les secrets Ispagnac ni toucher son Worker. Restent OAuth/Drive Papa, `PAPA_DRIVE_ROOT_FOLDER_ID`, activation upload après validation, essais de deux photos réelles. |
+
+
+### PAPA-172 — Validation OAuth Drive du Worker Papa
+- **Priorité : haute ; statut : en attente de déploiement et tests.**
+- [x] Corriger PAPA_DRIVE_ROOT_FOLDER_ID dans Cloudflare (confirmation utilisateur).
+- [x] Ajouter route de diagnostic Google Drive en lecture seule et réservée au superadmin (commit `bf48047316530accb8fadd5236f0b71d8c65f28f`).
+- [ ] Vérifier syntaxe et non-régression des tests existants.
+- [ ] Déployer sur Worker Papa uniquement, sans toucher à Ispagnac.
+- [ ] Tester rafraîchissement OAuth et accès au dossier réel ; analyser éventuel 403/404.
+- [ ] Désactiver ou supprimer la route de diagnostic après validation si non nécessaire.
+- [ ] Maintenir `PAPA_UPLOAD_ENABLED=false` jusqu'à validation des tests bout en bout.
