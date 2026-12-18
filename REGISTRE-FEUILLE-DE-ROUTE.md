@@ -34,3 +34,6 @@ Page Souvenirs allégée : un bouton ouvre une fenêtre explicative, aucun panne
 
 ### Ajustement présentation — PAPA-087
 Souvenirs propose désormais Liste, Mosaïque et Étendue, avec mémorisation locale et bouton d'album à côté du titre. Code livré, tests visuels et ergonomiques encore à valider.
+
+### Accueil et visite — PAPA-089/090/091
+Développé : accueil réduit à quatre zones, nouvelles pages `venir.html`, `jalberterie.html`, `savignac.html`, navigation Venir interne. Restent à valider les tests visuels et fonctionnels ; WhatsApp direct nécessite confirmation du numéro ; calendrier partagé nécessite architecture sécurisée et vérification Firebase ; liens médias/PDF et livrets à retrouver puis vérifier.
