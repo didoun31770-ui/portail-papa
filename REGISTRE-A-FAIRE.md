@@ -71,3 +71,6 @@
 | PAPA-049 | Normale | Développé, test smartphone en attente | Bandeau supérieur sticky compact écru sur dix pages de référence, avec logo cliquable, version 1.0.4 et accès rapide ; vérifier cohabitation avec barre basse et diaporama. |
 
 | PAPA-050 | Normale | Couleur validée par utilisateur, intégration commitée, vérification publique en attente | Encadré « Bonjour Papa » bleu ardoise #526B7A, boutons #3D5666, textes contrastés, version 1.0.5. |
+
+| PAPA-051 | Haute | Développé, tests réels en attente | Recherche Carburants/Recharge automatique lors du changement de motorisation, origine, carburant, rayon et puissance ; adresse saisie temporisée 650 ms ; tri local sans nouvel appel routier. |
+| PAPA-052 | Haute | Développé, tests réels en attente | Étiquettes carte : prix ou puissance + distance routière OSRM en km, indépendamment du tri. Distances de la liste déjà routières. Tester lisibilité et performance avec nombreux marqueurs. |
