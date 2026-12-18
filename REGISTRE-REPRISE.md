@@ -177,3 +177,6 @@ Demande : six chartes personnalisables depuis roue crantée, logo et icônes ass
 
 ## 18/12/2026 — PAPA-079 fermeture des réglages
 Sur les neuf pages principales, `assets/js/bottom-nav.js?v=3` mémorise la dernière URL interne hors Réglages en `sessionStorage["portail-papa:last-page:v1"]`. Sur `parametres.html`, le lien en-tête Réglages devient « ✕ Fermer » et renvoie à cette URL ; si l'item Réglages est choisi dans la barre du bas, un deuxième clic a le même effet. À défaut de dernière page valide, retour Accueil. URL contrôlée même origine et préfixe `/version-b/` pour éviter redirection externe. **À valider** sur smartphone : ouvrir depuis Souvenirs/Carburants/Actualités, fermer, lancement direct Réglages et retour Accueil. Aucune modification du raccourci maison/Accueil.
+
+## 18/12/2026 — PAPA-079 Réglages basculants
+`version-b/assets/js/bottom-nav.js` v3 mémorise la dernière URL du portail hors `parametres.html` dans sessionStorage `portail-papa:settings-return:v1`. Sur Réglages, bouton supérieur « ✕ Fermer » et raccourci inférieur Réglages renvoient à cette URL ; repli sûr vers `index.html`. Contrôle de même origine et de chemin sous `version-b/` avant retour. Branché sur neuf pages, cache JS v3. Non testé sur smartphone ; vérifier les parcours de navigation et l'absence de régression.
