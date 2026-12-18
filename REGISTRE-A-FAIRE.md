@@ -180,3 +180,5 @@
 
 | PAPA-106 | Haute | Développé V1.0.7 ; recette smartphone en attente | Actualités : deux cartes verticales, logos originaux agrandis, liens directs vers sites officiels, emplacements livrets désactivés tant que leurs URL ne sont pas vérifiées, accès aux pages détaillées. Tester rendu, liens et non-régression. |
 | PAPA-107 | Normale | À faire | Retrouver et vérifier les URL publiées des deux livrets d'accueil, puis activer les boutons correspondants sans lien fictif. |
+
+| PAPA-108 | Normale | Correctif V1.0.8 commité ; validation Android en attente | Aérer la page Actualités d'après capture smartphone : marges intérieures, écart entre cartes, identité/logo et boutons. Contrôler absence de débordement et visibilité de la barre fixe. |
