@@ -93,3 +93,24 @@ export async function deletePrivatePhoto({ fetcher = fetch, rootFolderId, access
   if (res.status !== 204) throw new Error("drive_delete_failed_" + res.status);
   return true;
 }
+
+export async function findPrivatePhotoByName({fetcher=fetch,rootFolderId,accessToken,name,timeoutMs=20000}){
+  validateDriveConfig({rootFolderId,accessToken});
+  if(typeof name!=="string"||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(jpg|png|webp)$/i.test(name))
+    throw new Error("invalid_photo_name");
+  if(!Number.isSafeInteger(timeoutMs)||timeoutMs<1000||timeoutMs>60000)
+    throw new Error("invalid_drive_timeout");
+  const escaped=name.replace(/'/g,"\\'");
+  const query="'"+rootFolderId+"' in parents and name = '"+escaped+"' and trashed = false";
+  const url=API+"?q="+encodeURIComponent(query)+"&fields="+encodeURIComponent("nextPageToken,files(id,name,mimeType,parents,trashed)")+"&page_size=100";
+  const response=await fetcher(url,{headers:{authorization:"Bearer "+accessToken},redirect:"manual",signal:AbortSignal.timeout(timeoutMs)});
+  if(!response.ok)throw new Error("drive_lookup_failed_"+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data?.files)||data.nextPageToken)
+    throw new Error("drive_lookup_incomplete");
+  const matches=data.files.filter(f=>f.name===name&&!f.trashed&&
+    Array.isArray(f.parents)&&f.parents.includes(rootFolderId)&&
+    ID.test(f.id||"")&&MIME.has(f.mimeType));
+  if(matches.length>1)throw new Error("drive_lookup_ambiguous");
+  return matches.length===1?{id:matches[0].id,mimeType:matches[0].mimeType}:null;
+}
