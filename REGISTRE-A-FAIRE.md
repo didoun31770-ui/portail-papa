@@ -211,3 +211,5 @@
 | PAPA-122 | Haute — en attente | Auditer Worker ATC Documents et droits Google Drive avant d'activer albums/photos/commentaires. Confirmer UID du père et provisionner appartenance ; ne pas exposer les 13 photos du dépôt public comme privées. |
 
 | PAPA-123 | À vérifier | Recherche ciblée du Worker ATC Documents V0.6.4 : aucun code source confirmé dans les dépôts accessibles (`ispagnac-demo`, `atelier-des-curiosites`, `jalberterie-wiki`). Ne pas brancher le Portail Papa à un endpoint non audité. Identifier le dépôt/code source ou exporter le Worker depuis Cloudflare avant intégration des photos. |
+
+| PAPA-124 | Audit initial réalisé ; sécurisation haute priorité | Code Cloudflare reçu, version annoncée 0.6.24 (2206 lignes). Archive ZIP locale créée, non publiée sur GitHub. Vérifier et corriger exemption d'authentification des routes `...photo-thumb-batch` avant mutualisation ; archiver le code dans dépôt privé et préparer backend Papa séparé. |
