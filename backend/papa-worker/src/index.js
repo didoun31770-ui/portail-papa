@@ -11,7 +11,7 @@ import { listPhotoMetadata, registerPhoto, isDriveFileIndexed, findPhotoForAutho
 // Portail Papa — backend indépendant, phase 1 (albums uniquement).
 // Aucun accès Drive ni traitement photo dans cette phase.
 const PROJECT = "atc-portails";
-const ORIGIN = "https://didoun31770-ui.github.io";
+const ALLOWED_ORIGINS = new Set(["https://didoun31770-ui.github.io", "https://portail.papa.latelierdescuriosites.fr"]);
 const MAX_BODY = 4096;
 const MAX_ALBUMS = 100;
 const MAX_COMMENTS_PER_ALBUM = 200;
@@ -24,7 +24,7 @@ const json = (status, data, origin) => new Response(JSON.stringify(data), {
     "x-content-type-options": "nosniff",
     "vary": "Origin",
     ...(origin ? {
-      "access-control-allow-origin": ORIGIN,
+      "access-control-allow-origin": origin,
       "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
       "access-control-allow-headers": "Authorization, Content-Type",
     } : {}),
@@ -230,7 +230,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const origin = request.headers.get("origin");
-    const cors = origin === ORIGIN;
+    const cors = ALLOWED_ORIGINS.has(origin);
     if (origin && !cors) return json(403, { error: "origin_denied" }, false);
     if (request.method === "OPTIONS") {
       return cors ? new Response(null, { status: 204, headers: {
@@ -241,13 +241,13 @@ export default {
       } }) : json(403, { error: "origin_denied" }, false);
     }
     if (url.pathname === "/health" && request.method === "GET")
-      return json(200, { service: "atc-papa-documents", phase: "albums", deployed: true }, cors);
+      return json(200, { service: "atc-papa-documents", phase: "albums", deployed: true }, cors ? origin : null);
     if (url.pathname === "/v1/papa/admin/drive-diagnostic") {
-      if (request.method !== "GET") return json(405, { error: "method_denied" }, cors);
+      if (request.method !== "GET") return json(405, { error: "method_denied" }, cors ? origin : null);
       let admin;
       try { admin = await authorize(request, env); }
-      catch { return json(503, { error: "auth_unavailable" }, cors); }
-      if (!admin || admin.role !== "superadmin") return json(403, { error: "access_denied" }, cors);
+      catch { return json(503, { error: "auth_unavailable" }, cors ? origin : null); }
+      if (!admin || admin.role !== "superadmin") return json(403, { error: "access_denied" }, cors ? origin : null);
       try {
         const { accessToken } = await refreshPapaDriveAccessToken(env);
         const folderId = env.PAPA_DRIVE_ROOT_FOLDER_ID;
@@ -261,15 +261,15 @@ export default {
         });
         if (!response.ok) return json(200, {
           oauth: "ok", drive: "failed", driveStatus: response.status
-        }, cors);
+        }, cors ? origin : null);
         const folder = await response.json();
         if (folder?.id !== folderId ||
             folder?.mimeType !== "application/vnd.google-apps.folder" ||
             folder?.trashed === true)
-          return json(200, { oauth: "ok", drive: "invalid_folder" }, cors);
-        return json(200, { oauth: "ok", drive: "ok", folderName: folder.name }, cors);
+          return json(200, { oauth: "ok", drive: "invalid_folder" }, cors ? origin : null);
+        return json(200, { oauth: "ok", drive: "ok", folderName: folder.name }, cors ? origin : null);
       } catch {
-        return json(200, { oauth: "failed", drive: "not_tested" }, cors);
+        return json(200, { oauth: "failed", drive: "not_tested" }, cors ? origin : null);
       }
     }
     const albumRoute = url.pathname === "/v1/papa/albums";
@@ -287,16 +287,16 @@ export default {
       commentParts[3] === "albums" && validId(commentParts[4]) &&
       commentParts[5] === "comments" &&
       (commentParts.length === 6 || validId(commentParts[6]));
-    if (!albumRoute && !commentRoute && !photoListRoute && !privatePhotoRoute) return json(404, { error: "not_found" }, cors);
-    if (privatePhotoRoute && request.method !== "GET") return json(405,{error:"method_denied"},cors);
-    if (photoListRoute && !["GET", "POST"].includes(request.method)) return json(405, { error: "method_denied" }, cors);
-    if (albumRoute && !["GET", "POST"].includes(request.method)) return json(405, { error: "method_denied" }, cors);
-    if (commentRoute && !["GET", "POST", "DELETE"].includes(request.method)) return json(405, { error: "method_denied" }, cors);
-    if (!env.PAPA_ALBUMS) return json(503, { error: "storage_unconfigured" }, cors);
+    if (!albumRoute && !commentRoute && !photoListRoute && !privatePhotoRoute) return json(404, { error: "not_found" }, cors ? origin : null);
+    if (privatePhotoRoute && request.method !== "GET") return json(405,{error:"method_denied"},cors ? origin : null);
+    if (photoListRoute && !["GET", "POST"].includes(request.method)) return json(405, { error: "method_denied" }, cors ? origin : null);
+    if (albumRoute && !["GET", "POST"].includes(request.method)) return json(405, { error: "method_denied" }, cors ? origin : null);
+    if (commentRoute && !["GET", "POST", "DELETE"].includes(request.method)) return json(405, { error: "method_denied" }, cors ? origin : null);
+    if (!env.PAPA_ALBUMS) return json(503, { error: "storage_unconfigured" }, cors ? origin : null);
     let identity;
     try { identity = await authorize(request, env); }
-    catch { return json(503, { error: "auth_unavailable" }, cors); }
-    if (!identity) return json(403, { error: "access_denied" }, cors);
+    catch { return json(503, { error: "auth_unavailable" }, cors ? origin : null); }
+    if (!identity) return json(403, { error: "access_denied" }, cors ? origin : null);
     const store = env.PAPA_ALBUMS.get(env.PAPA_ALBUMS.idFromName("papa-albums-v1"));
     if (privatePhotoRoute) {
       try {
@@ -304,7 +304,7 @@ export default {
           method:"POST",headers:{"content-type":"application/json"},
           body:JSON.stringify({albumId:photoParts[4],photoId:photoParts[6]}),
         });
-        if(!ref.ok)return json(ref.status,{error:"photo_not_found"},cors);
+        if(!ref.ok)return json(ref.status,{error:"photo_not_found"},cors ? origin : null);
         const {fileId,mimeType}=await ref.json();
         const {accessToken}=await refreshPapaDriveAccessToken(env);
         const file=await readPrivatePhoto({
@@ -314,29 +314,29 @@ export default {
         return new Response(file.bytes,{status:200,headers:{
           "content-type":mimeType,"cache-control":"private, no-store",
           "x-content-type-options":"nosniff","content-disposition":"inline",
-          "vary":"Origin",...(cors?{"access-control-allow-origin":ORIGIN}:{}),
+          "vary":"Origin",...(cors?{"access-control-allow-origin":origin}:{}),
         }});
-      } catch {return json(503,{error:"photo_read_unavailable"},cors);}
+      } catch {return json(503,{error:"photo_read_unavailable"},cors ? origin : null);}
     }
     if (photoListRoute && request.method === "POST") {
       // Explicitly disabled until OAuth, Drive, incident handling and end-to-end checks are approved.
       if (env.PAPA_UPLOAD_ENABLED !== "true")
-        return json(503, { error: "photo_upload_not_enabled" }, cors);
+        return json(503, { error: "photo_upload_not_enabled" }, cors ? origin : null);
       const albumId = photoParts[4];
       const preflight = await store.fetch("https://internal/photos/preflight", {
         method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({ albumId, uploaderUid: identity.uid }),
       });
-      if (!preflight.ok) return json(preflight.status, await preflight.json(), cors);
+      if (!preflight.ok) return json(preflight.status, await preflight.json(), cors ? origin : null);
       const mime = request.headers.get("content-type");
       if (!["image/jpeg", "image/png", "image/webp"].includes(mime))
-        return json(415, { error: "invalid_photo_type" }, cors);
+        return json(415, { error: "invalid_photo_type" }, cors ? origin : null);
       let bytes;
       try {
         bytes = await readBoundedPhotoBody(request);
       } catch (error) {
         return json(error?.message === "invalid_photo_size" ? 413 : 400,
-          { error: error?.message === "invalid_photo_size" ? "invalid_photo_size" : "invalid_photo_body" }, cors);
+          { error: error?.message === "invalid_photo_size" ? "invalid_photo_size" : "invalid_photo_body" }, cors ? origin : null);
       }
       try {
         const indexer = async metadata => {
@@ -387,15 +387,15 @@ export default {
         return json(result.status, result.status === 201
           ? { photo: publicPhoto(result.photo) }
           : { error: result.error, reconciliationRequired: result.reconciliationRequired || false,
-              queued: result.queued || false }, cors);
-      } catch { return json(503, { error: "photo_upload_unavailable" }, cors); }
+              queued: result.queued || false }, cors ? origin : null);
+      } catch { return json(503, { error: "photo_upload_unavailable" }, cors ? origin : null); }
     }
     if (photoListRoute) {
       const res = await store.fetch("https://internal/photos/list", {
         method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({ albumId: photoParts[4] }),
       });
-      return json(res.status, await res.json(), cors);
+      return json(res.status, await res.json(), cors ? origin : null);
     }
     if (commentRoute) {
       const pieces = url.pathname.split("/");
@@ -405,46 +405,46 @@ export default {
           method: "POST", headers: { "content-type": "application/json" },
           body: JSON.stringify({ albumId }),
         });
-        return json(res.status, await res.json(), cors);
+        return json(res.status, await res.json(), cors ? origin : null);
       }
       if (request.method === "DELETE" && commentId) {
         const res = await store.fetch("https://internal/comments/delete", {
           method: "POST", headers: { "content-type": "application/json" },
           body: JSON.stringify({ albumId, commentId, uid: identity.uid, role: identity.role }),
         });
-        return json(res.status, await res.json(), cors);
+        return json(res.status, await res.json(), cors ? origin : null);
       }
-      if (request.method !== "POST" || commentId) return json(405, { error: "method_denied" }, cors);
+      if (request.method !== "POST" || commentId) return json(405, { error: "method_denied" }, cors ? origin : null);
     }
     if (albumRoute && request.method === "GET") {
       const res = await store.fetch("https://internal/list");
-      return json(res.status, await res.json(), cors);
+      return json(res.status, await res.json(), cors ? origin : null);
     }
     if (request.headers.get("content-type") !== "application/json")
-      return json(415, { error: "content_type" }, cors);
+      return json(415, { error: "content_type" }, cors ? origin : null);
     const length = Number(request.headers.get("content-length") || 0);
-    if (!Number.isFinite(length) || length > MAX_BODY) return json(413, { error: "too_large" }, cors);
+    if (!Number.isFinite(length) || length > MAX_BODY) return json(413, { error: "too_large" }, cors ? origin : null);
     let body;
     try {
       const text = await request.text();
-      if (text.length > MAX_BODY) return json(413, { error: "too_large" }, cors);
+      if (text.length > MAX_BODY) return json(413, { error: "too_large" }, cors ? origin : null);
       body = JSON.parse(text);
-    } catch { return json(400, { error: "invalid_json" }, cors); }
+    } catch { return json(400, { error: "invalid_json" }, cors ? origin : null); }
     if (commentRoute) {
       if (!body || Object.keys(body).length !== 1 || !validComment(body.body))
-        return json(400, { error: "invalid_comment" }, cors);
+        return json(400, { error: "invalid_comment" }, cors ? origin : null);
       const res = await store.fetch("https://internal/comments/create", {
         method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({ albumId: url.pathname.split("/")[4], body: body.body, uid: identity.uid }),
       });
-      return json(res.status, await res.json(), cors);
+      return json(res.status, await res.json(), cors ? origin : null);
     }
     if (!body || Object.keys(body).length !== 1 || !validTitle(body.title))
-      return json(400, { error: "invalid_album" }, cors);
+      return json(400, { error: "invalid_album" }, cors ? origin : null);
     const res = await store.fetch("https://internal/create", {
       method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ title: body.title, uid: identity.uid }),
     });
-    return json(res.status, await res.json(), cors);
+    return json(res.status, await res.json(), cors ? origin : null);
   },
 };
