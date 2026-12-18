@@ -393,3 +393,6 @@ Workflow https://github.com/didoun31770-ui/portail-papa/actions/runs/50326189602
 
 ## 18/12/2026 — PAPA-150, contrôle CRC et structure PNG
 Créé `backend/papa-worker/src/png-integrity.js`, six tests dans `tests/png-integrity.test.mjs`, branché à `src/upload.js` avant OAuth/Drive pour les PNG. Contrôles signature, chunks, IHDR/IDAT/IEND, CRC32, données terminales et plafond 4096 chunks. CI https://github.com/didoun31770-ui/portail-papa/actions/runs/50326770758, job 155243639920 : **109/109 tests réussis**, syntaxe et contrôle Base64 réussis. Pas de décodage IDAT ni validation EXIF/JPEG/WebP complète. Aucun déploiement, route upload désactivée. Reprise : contrôle de fichiers réels et intégrité des autres formats, puis tests OAuth/Drive dédiés.
+
+## 18/12/2026 — PAPA-151, validation du conteneur WebP
+Ajout `backend/papa-worker/src/webp-integrity.js` et sept tests dans `tests/webp-integrity.test.mjs`. Vérification de la taille RIFF, des chunks et de la charge VP8/VP8L avant OAuth/Drive, via `src/upload.js`. Les fichiers animés sans charge principale sont refusés ; décodage des pixels non réalisé. CI https://github.com/didoun31770-ui/portail-papa/actions/runs/50327123153 en cours à cette étape. Aucun déploiement, route upload désactivée. Prochaine reprise : vérifier CI, intégrer tests de vraies images, renforcer JPEG/EXIF et essais Drive dédiés.
