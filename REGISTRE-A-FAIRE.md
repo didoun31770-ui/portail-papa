@@ -188,3 +188,5 @@
 | PAPA-110 | Normale | Correctif commité ; recette mobile en attente | Supprimer le bouton redondant « Départ… » de Carburants ; conserver la boîte de choix initiale et le sélecteur d'origine existant. Vérifier recherche domicile et première utilisation. |
 
 | PAPA-111 | Haute | Correctif commité ; recette Android en attente | Pages détaillées Jalberterie/Savignac : dégager le bas des contenus de la barre fixe, pouvoir scroller jusqu'au bouton « Donner mon avis » ; vérifier les deux pages sur smartphone. |
+
+| PAPA-112 | Haute | Correctif commité ; recette Android en attente | Venir me voir : même dégagement bas de page que les deux domaines pour voir complètement météo et itinéraires au-dessus de la barre fixe. |
