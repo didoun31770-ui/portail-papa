@@ -405,3 +405,6 @@ Création `backend/papa-worker/src/jpeg-integrity.js`, six tests `tests/jpeg-int
 
 ## 18/12/2026 — PAPA-154, confidentialité des photos avant Drive
 Ajout `backend/papa-worker/src/image-privacy.js` et onze tests `tests/image-privacy.test.mjs`, intégrés au chemin d'import. Politique conservatrice : refuser JPEG APP1/APP2/APP13, PNG chunks non autorisés (dont EXIF/texte) et WebP EXIF/XMP/ICCP ; **aucune suppression des EXIF** n'est prétendue. Nombreuses photos de smartphone risquent d'être refusées : normalisation/réencodage à développer avant usage familial. CI https://github.com/didoun31770-ui/portail-papa/actions/runs/50327806074 en cours. Aucun Worker Papa déployé, uploads désactivés. Reprise : vérifier CI, corriger échecs éventuels, puis préparer décodage/réencodage sécurisé et tests d'images réelles.
+
+## 18/12/2026 — PAPA-155, validation CI de la confidentialité
+Workflow https://github.com/didoun31770-ui/portail-papa/actions/runs/50327806074, job 155247212279 : **133/133 tests réussis**, syntaxe et contrôle Base64 réussis. La politique de refus des métadonnées sensibles est validée en simulation ; elle ne supprime pas les EXIF et peut refuser des photos de smartphone. Aucun déploiement. Reprise : préparer pipeline sécurisé de décodage/réencodage, puis tests de vrais fichiers et Drive.
