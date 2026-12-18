@@ -1,0 +1,29 @@
+# Worker Papa — phase 1
+
+**État : code créé, non déployé, non testé sur Cloudflare.** Ce Worker est indépendant de `atc-documents` (Ispagnac).
+
+## Implémenté dans le code
+
+- `GET /health` : diagnostic public, sans données personnelles.
+- `GET /v1/papa/albums` : liste des albums après authentification Firebase `atc-portails` et vérification des droits.
+- `POST /v1/papa/albums` : création d'album (titre validé), après les mêmes contrôles.
+- `PapaAlbums` : Durable Object SQLite distinct, index d'albums uniquement, limite de 100.
+- Les requêtes anonymes et comptes non membres sont refusés ; rôle `superadmin` global ou `contributor` Papa actif.
+
+## Limites et prérequis
+
+- Aucun accès Google Drive, photo ou commentaire n'est encore implémenté.
+- `wrangler.toml.example` est une configuration **d'exemple**, pas une configuration de production.
+- `FIREBASE_WEB_API_KEY` doit correspondre à `atc-portails`. La clé Web Firebase est publique, mais les secrets OAuth Drive ne doivent jamais être committés.
+- CORS autorise actuellement uniquement l'origine GitHub Pages `https://didoun31770-ui.github.io`. Avant domaine personnalisé, ajouter la nouvelle origine de manière explicite et testée ; CORS n'est pas une autorisation.
+- La vérification Firebase utilise Identity Toolkit et une lecture Firestore avec le jeton du membre ; nécessite règles Firestore Phase 1 déployées et profils/memberships actifs.
+- Tests unitaires et d'intégration, test de déploiement, tests de quotas et de concurrence **à réaliser avant activation**.
+- L'API est préparatoire : ne pas encore raccorder l'interface publique.
+
+## Déploiement ultérieur (après tests)
+
+1. Créer un Worker Cloudflare séparé et sa liaison Durable Object `PAPA_ALBUMS`.
+2. Configurer la clé Web Firebase et l'origine du portail ; confirmer l'UID du père dans Firebase.
+3. Vérifier les refus anonymes, hors groupe, désactivés et les comptes de projets Firebase différents.
+4. Tester création/liste sur deux appareils, puis non-régression Ispagnac.
+5. Seulement après validation, activer les écrans collaboratifs.
