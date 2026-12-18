@@ -11,3 +11,9 @@ class_name = "PapaAlbums"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["PapaAlbums"]
+
+# Activation différée, après tests Drive réels et revue des incidents.
+# PAPA_UPLOAD_ENABLED = "false"
+# PAPA_RECONCILIATION_ENABLED = "false"
+# [triggers]
+# crons = ["*/30 * * * *"]
