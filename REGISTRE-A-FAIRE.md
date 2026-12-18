@@ -32,3 +32,8 @@
 | PAPA-022 | Haute | À vérifier | Tester Pages `/version-b/` sur mobile/ordinateur, liens, images, JS, absence de Base64 et non-régression. |
 
 | PAPA-023 | Haute | Corrigé dans le CSS, contrôle smartphone utilisateur en attente | Cartes « Quoi de neuf chez nous ? » empilées sous 760 px ; liens sur deux colonnes, une sous 360 px. |
+
+| PAPA-024 | Haute | Développé, tests navigateur en attente | Version B.2 : reprise du moteur Ispagnac carburants/recharge (filtres, distances routières, liste/carte, animations jauge/batterie) dans `version-b/`. |
+| PAPA-025 | Haute | Développé, validation en attente | Barre inférieure à cinq accès : Accueil, Carburants, Venir, Actualités, Souvenirs ; réglages domicile local. |
+| PAPA-026 | Haute | À tester | Tests fonctionnels GPS, géocodage domicile, APIs carburants/IRVE, OSRM, Leaflet, affichage smartphone, permissions et liens externes. |
+| PAPA-027 | Normale | À vérifier | Uniformiser le retour à l'accueil et les liens vers les albums racine ; vérifier les éventuelles limites des APIs et du navigateur. |
