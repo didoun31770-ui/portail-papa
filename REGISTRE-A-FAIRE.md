@@ -44,3 +44,6 @@
 | PAPA-031 | Haute | Galerie tactile développée en B, test navigateur en attente | Galerie responsive et diaporama tactile (chevrons, swipe, compteur, fermeture, légendes, retour à la position). |
 | PAPA-032 | Haute | À développer | Stockage persistant et modération des commentaires par photo, attribution auteur, règles d'accès serveur. |
 | PAPA-033 | Haute | À tester | Sécurité, permissions, partage Drive, accès anonyme, mobile, liens, absence Base64/Data URI, intégrité des 13 photos et non-régression B.2. |
+
+| PAPA-034 | Haute | Développé en version B, tests en attente | Page météo indépendante : La Jalberterie et domicile enregistré, conditions actuelles, heures du jour et prévisions 7 jours. |
+| PAPA-035 | Haute | À tester | Géocodage adresse domicile, API Open-Meteo, gestion d'erreur, rendu mobile, cohérence localisation et liens de navigation ; confirmer éventuel troisième bouton. |
