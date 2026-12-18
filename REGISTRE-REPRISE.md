@@ -465,3 +465,10 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - État : code GitHub modifié ; **déploiement Cloudflare et tests réels non réalisés** ; `PAPA_UPLOAD_ENABLED=false` à conserver.
 - Prochaine action : vérifier syntaxe/tests, déployer Worker Papa uniquement, tester endpoint avec authentification superadmin ; corriger toute anomalie puis décider activation upload.
 - Prompt de reprise : « Reprends didoun31770-ui/portail-papa, lis REGISTRE-REPRISE.md et REGISTRE-A-FAIRE.md ; vérifie le commit bf480473 et le déploiement effectif du Worker atc-papa-documents ; valide le diagnostic Drive superadmin sans divulguer les secrets ; laisse PAPA_UPLOAD_ENABLED=false jusqu'aux tests. »
+
+
+### 2026-12-18 — Déploiement diagnostic confirmé par journal utilisateur
+- Version Cloudflare `3a0f3fa0-1b22-4846-97b4-2861024e1bba` du Worker `atc-papa-documents` déployée avec Wrangler (`--keep-vars`).
+- Test local `node --test tests/*.test.mjs` : **193/193 réussis**, aucun échec. Syntaxe JS vérifiée.
+- Bindings annoncés : PAPA_ALBUMS, FIREBASE_WEB_API_KEY, PAPA_UPLOAD_ENABLED=false, PAPA_DRIVE_ROOT_FOLDER_ID corrigé. Les secrets OAuth ne sont pas affichés par Wrangler et leur présence effective reste à vérifier par diagnostic.
+- **En attente :** test /health puis diagnostic Drive authentifié superadmin ; OAuth et accès au dossier non encore validés en production. Ne pas activer les uploads.
