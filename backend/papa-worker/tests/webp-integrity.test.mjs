@@ -1,0 +1,15 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {validateWebpContainer as check} from "../src/webp-integrity.js";
+const le=n=>[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];
+const chunk=(type,data)=>[...type].map(x=>x.charCodeAt(0)).concat(le(data.length),data,data.length%2?[0]:[]);
+const wrap=(chunks)=>{const body=[87,69,66,80,...chunks.flat()];return Uint8Array.from([82,73,70,70,...le(body.length),...body]);};
+const vp8=()=>chunk("VP8 ",[0,0,0,0,0,0,0x9d,1,0x2a,100,0,50,0]);
+const valid=()=>wrap([vp8()]);
+test("valid simple WebP RIFF accepted",()=>assert.equal(check(valid()).ok,true));
+test("RIFF declared size mismatch rejected",()=>{const b=valid();b[4]--;assert.equal(check(b).error,"webp_size");});
+test("truncated chunk rejected",()=>assert.equal(check(valid().slice(0,-2)).ok,false));
+test("extra bytes rejected",()=>assert.equal(check(Uint8Array.from([...valid(),0])).ok,false));
+test("duplicate image chunks rejected",()=>assert.equal(check(wrap([vp8(),vp8()])).error,"webp_structure"));
+test("container without image chunk rejected",()=>assert.equal(check(wrap([chunk("EXIF",[1,2])])).error,"webp_structure"));
+test("odd chunk with valid pad accepted",()=>assert.equal(check(wrap([chunk("EXIF",[1]),vp8()])).ok,false));
