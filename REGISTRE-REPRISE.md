@@ -48,3 +48,9 @@ Création sur `main` d'une version indépendante dans `version-b/` : accueil mob
 
 ## 18/12/2026 — Correctif responsive actualités version B
 Retour utilisateur smartphone : cartes Jalberterie et Savignac côte à côte, excessivement allongées. Correctif CSS dans `version-b/assets/css/style.css` : sous 760 px, `#news.twocol` passe en une colonne ; liens internes restent deux colonnes sauf écrans très étroits (<360 px). Aucun changement à la production ni aux données. Vérification navigateur smartphone et validation utilisateur encore attendues.
+
+## 18/12/2026 — Version B.2 : mobilité réutilisée depuis Ispagnac
+Source vérifiée : `didoun31770-ui/ispagnac-demo/js/mobility.js` et `css/mobility-loading.css`. Copie adaptée sous `version-b/assets/js/mobility.js` et `version-b/assets/css/mobility.css`. Nouvelle page `carburants.html` : thermique/électrique, filtre carburant/puissance/rayon, GPS/domicile/adresse libre, tri, liste/carte Leaflet, distance routière OSRM et animations jauge/batterie. `parametres.html` stocke une adresse domicile dans localStorage. Barre de navigation à cinq entrées, lien Google Maps vers 927 route de Saint-Grégoire, 82330 Varen. Version racine conservée. Développement commité, **tests en navigateur réel, API, GPS et validation utilisateur non effectués**. Les API publiques et tuiles Leaflet exigent une connexion ; la disponibilité des bornes n'est pas vérifiée.
+
+## Prompt de reprise B.2
+« Vérifier `didoun31770-ui/portail-papa`, lire les deux registres et tester `/version-b/carburants.html` sur smartphone. Contrôler carburants, bornes, animations, GPS, domicile, adresse libre, carte Leaflet et OSRM ; corriger sans modifier la version racine. Vérifier les liens de la barre fixe et l'absence de Base64/Data URI. Valider avec l'utilisateur avant toute promotion. »
