@@ -58,3 +58,7 @@ Le module **ne crée pas** la première autorisation OAuth : elle nécessite une
 ## Index privé des photos
 
 `src/photo-index.js` ajoute un index transactionnel Durable Object : 500 photos maximum par album et 250 par contributeur/album, unicité des IDs Drive dans un album, métadonnées publiques sans ID Drive. La route authentifiée `GET /v1/papa/albums/:id/photos` consulte cet index. La méthode interne `photos/register` existe dans le Durable Object mais **aucune route publique ne l'appelle** : pas d'ajout de photo possible tant que l'upload réel et sa compensation ne sont pas finalisés. L'index n'est pas encore une base de données de production.
+
+## Compensation après transfert Drive (non raccordée)
+
+`src/upload-transaction.js` orchestre un transfert Drive suivi de l'inscription à l'index. Si l'index échoue, `deletePrivatePhoto` vérifie l'appartenance du fichier au dossier Papa avant de le supprimer. Si la suppression échoue, le résultat exige une **réconciliation** ; la file durable d'incidents reste à construire. Ce mécanisme n'est pas atomique entre Google Drive et Durable Object et **ne garantit pas** l'absence de fichiers orphelins. L'album doit être vérifié avant le transfert, le Worker HTTP ne branche pas encore cette fonction et aucune photo réelle n'a été envoyée.
