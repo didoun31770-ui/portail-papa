@@ -1,5 +1,6 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const config = Object.freeze({
   apiKey: 'AIzaSyC3Cj3MqyD5ADHGhZBBw0utW_b73KgmDCY',
   authDomain: 'atc-portails.firebaseapp.com',
@@ -13,6 +14,9 @@ const form = document.getElementById('account-form');
 const logout = document.getElementById('account-logout');
 const identity = document.getElementById('account-identity');
 const submit = document.getElementById('account-submit');
+const diagnostic = document.getElementById('firestore-diagnostic');
+const firestoreStatus = document.getElementById('firestore-status');
+const firestoreCheck = document.getElementById('firestore-check');
 function showError(error) {
   const messages = {
     'auth/invalid-credential': 'Identifiants incorrects ou compte non reconnu.',
@@ -25,9 +29,35 @@ function showError(error) {
   status.textContent = messages[error?.code] || 'Connexion indisponible. Réessaie ultérieurement.';
 }
 try {
-  const auth = getAuth(initializeApp(config));
+  const app = initializeApp(config);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  let currentUser = null;
+  firestoreCheck.addEventListener('click', async () => {
+    if (!currentUser) return;
+    firestoreCheck.disabled = true;
+    firestoreStatus.textContent = 'Lecture de ton profil en cours…';
+    try {
+      const snap = await getDoc(doc(db, 'users', currentUser.uid));
+      if (!snap.exists()) {
+        firestoreStatus.textContent = 'Accès Firestore autorisé, mais aucun profil trouvé pour ce compte. Vérifier l’UID avant de poursuivre.';
+      } else {
+        const data = snap.data();
+        firestoreStatus.textContent = data.active === true && data.role === 'superadmin'
+          ? 'Profil actif et rôle superadmin confirmés par Firestore. Les albums restent verrouillés.'
+          : 'Profil accessible, mais rôle superadmin actif non confirmé. Aucune autorisation supplémentaire accordée.';
+      }
+    } catch (error) {
+      firestoreStatus.textContent = error?.code === 'permission-denied'
+        ? 'Lecture refusée par les règles Firestore actuellement publiées. C’est attendu tant que la production reste verrouillée.'
+        : 'Vérification indisponible : ' + (error?.code || 'erreur de connexion') + '.';
+    } finally { firestoreCheck.disabled = false; }
+  });
   onAuthStateChanged(auth, user => {
+    currentUser = user;
     const loggedIn = Boolean(user);
+    diagnostic.hidden = !loggedIn;
+    firestoreStatus.textContent = loggedIn ? 'Clique sur « Vérifier mes droits Firestore » pour contrôler les règles réellement publiées.' : '';
     form.hidden = loggedIn;
     logout.hidden = !loggedIn;
     identity.hidden = !loggedIn;
