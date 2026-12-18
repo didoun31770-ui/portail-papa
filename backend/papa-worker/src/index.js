@@ -249,9 +249,17 @@ export default {
           });
           return { status: res.status, ...await res.json() };
         };
+        const checkIndexed = async ({ fileId }) => {
+          const response = await store.fetch("https://internal/photos/is-indexed", {
+            method: "POST", headers: { "content-type": "application/json" },
+            body: JSON.stringify({ fileId }),
+          });
+          if (!response.ok) throw new Error("index_check_unavailable");
+          return response.json();
+        };
         const result = await uploadAndIndexPhoto({
           env, albumId, uploaderUid: identity.uid, bytes, declaredType: mime,
-          indexer, enqueueReconciliation,
+          indexer, checkIndexed, enqueueReconciliation,
         });
         // Never leak the Drive file ID or OAuth token.
         return json(result.status, result.status === 201
