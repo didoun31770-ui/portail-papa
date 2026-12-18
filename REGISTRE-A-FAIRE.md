@@ -194,3 +194,5 @@
 | PAPA-113 | Normale | Nettoyage commité ; vérification visuelle en attente | Supprimer les pieds de page « Version B expérimentale » dans Météo et Remarques ; retirer les mentions « Version B » des en-têtes Venir/Jalberterie/Savignac et du titre HTML accueil. Conserver les pieds de page informatifs. Audit des pages HTML principales réalisé, autres chemins secondaires à vérifier si nécessaire. |
 
 | PAPA-114 | Haute | Conception documentée ; implémentation et tests en attente | ATC Portails : compte administrateur créé dans Authentication et users/{uid} (superadmin, active), règles Firestore toujours deny-all. Contrat de droits par portail dans docs/ATC-PORTAILS-AUTORISATIONS.md. Préparer règles, émulateur, Worker, liaison Google et non-régression avant activation. |
+
+| PAPA-115 | Haute | Règles sources créées, non déployées ; tests d'émulateur à exécuter | Étape 1 ATC Portails : `firebase/firestore.rules` permet la lecture de son profil, et au superadmin actif la lecture des profils/appartenances ; aucune écriture client ni accès albums. Scénarios de recette dans `firebase/TESTS-SECURITE.md`. Ne pas déployer sans tests. |
