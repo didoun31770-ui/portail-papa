@@ -21,3 +21,6 @@
 | PAPA-014 | Haute | Bloqué par transfert binaire | Déposer 13 fichiers WebP depuis le ZIP dans assets/images/souvenirs/ sur GitHub ; les outils GitHub connectés ne prennent pas en entrée le ZIP local. Ne pas activer les galeries avant dépôt. |
 
 | PAPA-015 | Haute | Développé, contrôle navigateur en attente | 13 images WebP vérifiées dans `assets/images/assets/images/souvenirs/` et activées dans `assets/js/souvenirs.js`; liens individuels vers originaux Drive. Réorganiser plus tard vers `assets/images/souvenirs/` sans casser les galeries. |
+
+| PAPA-016 | Haute | Développé, validation utilisateur en attente | Maquette refonte dans `maquette/` : 6 pages, CSS/JS séparés, liens vers 13 photos et originaux Drive. Vérifier rendu réel GitHub Pages et ergonomie mobile. |
+| PAPA-017 | Moyenne | À faire | Après validation de la maquette : réintégrer sans régression les outils fonctionnels (météo, carburants, visites, recommandations, réglages). |
