@@ -18,3 +18,9 @@
 .papa-message-actions .primary{background:var(--dark);color:white}
 .papa-message [data-state=error]{color:#a73530}.papa-message [data-state=success]{color:var(--ink);font-weight:600}
 @media(prefers-reduced-motion:reduce){.papa-message [data-state=working]::after{animation:none}}
+
+.photo-prepare{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0 24px}
+.photo-prepare h2{margin:0 0 8px;font-size:20px}.photo-prepare p{margin:8px 0 14px}
+.photo-prepare input{max-width:100%;display:block;margin:10px 0}
+.photo-prepare button{border:0;border-radius:10px;background:var(--dark);color:white;padding:11px 16px}
+.photo-prepare button:disabled{opacity:.5}.photo-prepare li{overflow-wrap:anywhere;font-size:13px;margin:5px 0}
