@@ -381,3 +381,6 @@ GitHub Actions https://github.com/didoun31770-ui/portail-papa/actions/runs/50324
 
 ## 18/12/2026 — PAPA-146, requêtes Drive lentes
 Dans `backend/papa-worker/src/drive.js`, `deletePrivatePhoto` applique `AbortSignal.timeout(20000)` à la lecture des métadonnées et au DELETE, avec borne configurable 1–60 secondes. Deux tests ajoutés dans `tests/upload-transaction.test.mjs`. CI https://github.com/didoun31770-ui/portail-papa/actions/runs/50325086014 en cours à la rédaction. Aucun déploiement. Attention : l'abandon réseau n'annule pas nécessairement une suppression distante, mais le runner sait résoudre l'absence HTTP 404. Tester les latences réelles et le bail de cinq minutes avant activation.
+
+## 18/12/2026 — PAPA-147, CI timeouts validée
+Workflow https://github.com/didoun31770-ui/portail-papa/actions/runs/50325086014, job 155237760558 : **94/94 tests réussis**, syntaxe et contrôle Base64 réussis. Prochaine étape : tests de latence simulée réellement bloquante, sécurité des dimensions et décodage image, puis essais Drive avec environnement séparé. Aucun Worker Papa déployé.
