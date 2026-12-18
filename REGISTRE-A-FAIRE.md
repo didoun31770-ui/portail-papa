@@ -255,3 +255,5 @@
 | PAPA-144 | Haute | Lease transactionnel et reprise idempotente codés, CI à vérifier | `claimPendingOrphans` réserve jusqu'à 50 incidents avec bail 5 min et jeton unique ; le runner passe ce jeton pour résoudre. Absence Drive HTTP 404 traitée comme suppression déjà effectuée, 403/5xx restent erreurs. 5 tests supplémentaires. Restent tests Drive réels, contention après expiration du bail, supervision et déploiement. |
 
 | PAPA-145 | Haute | Tests unitaires lease validés | GitHub Actions 50324810868, job 155236792732 : 92/92 tests réussis, syntaxe et contrôle Base64 réussis. Aucun déploiement, tests Drive réels encore nécessaires. |
+
+| PAPA-146 | Haute | Timeouts Drive codés, CI à confirmer | `deletePrivatePhoto` borne les deux requêtes Drive à 20 s chacune par AbortSignal, configurable 1–60 s. Deux tests ajoutés. CI 50325086014 à vérifier. Restent simulations de vraies latences et d'expiration des baux, tests OAuth/Drive réels, supervision. |
