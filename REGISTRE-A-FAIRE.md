@@ -253,3 +253,5 @@
 | PAPA-143 | Haute | Retraitement différé codé et testé, non activé | `src/reconciliation-runner.js` (lot 10, OAuth serveur, suppression contrôlée et journalisation) et `scheduled()` derrière `PAPA_RECONCILIATION_ENABLED=true`. Exemple cron 30 min commenté. CI 50324490679 : 87/87 tests, syntaxe et contrôle Base64 réussis. À faire avant activation : verrouillage concurrent/lease, idempotence si suppression réussie mais accusé non enregistré, alertes de file pleine, tests réels. |
 
 | PAPA-144 | Haute | Lease transactionnel et reprise idempotente codés, CI à vérifier | `claimPendingOrphans` réserve jusqu'à 50 incidents avec bail 5 min et jeton unique ; le runner passe ce jeton pour résoudre. Absence Drive HTTP 404 traitée comme suppression déjà effectuée, 403/5xx restent erreurs. 5 tests supplémentaires. Restent tests Drive réels, contention après expiration du bail, supervision et déploiement. |
+
+| PAPA-145 | Haute | Tests unitaires lease validés | GitHub Actions 50324810868, job 155236792732 : 92/92 tests réussis, syntaxe et contrôle Base64 réussis. Aucun déploiement, tests Drive réels encore nécessaires. |
