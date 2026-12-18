@@ -200,3 +200,5 @@
 | PAPA-116 | Haute | Suite de tests écrite, non exécutée | `firebase/tests/firestore.test.mjs`, `firebase.json` et `package.json` ajoutés. Exécuter `npm install && npm run test:rules` dans un environnement Node/Java avec dépendances Firebase et émulateur ; analyser les résultats avant déploiement. |
 
 | PAPA-117 | Validé en émulateur ; production inchangée | 7 tests réussis, 0 échec | GitHub Actions exécution 50316578644 (18/12/2026) : suite de règles Firestore locale réussie (7/7). L'audit complet, le Worker photos et les essais sur comptes réels restent à faire ; ne pas confondre avec validation de production. |
+
+| PAPA-118 | Haute | Page de connexion développée, recette réelle en attente | `version-b/compte.html` et ressources séparées ; accès depuis Réglages, connexion e-mail/mot de passe ATC Portails, déconnexion, états d'erreur. Google volontairement désactivé pour éviter un compte doublon. Aucune lecture Firestore ni ouverture des souvenirs ; règles de production deny-all. Tester le domaine réel et l'UID du compte. |
