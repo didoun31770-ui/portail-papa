@@ -142,7 +142,12 @@ export default {
     if (url.pathname === "/health" && request.method === "GET")
       return json(200, { service: "atc-papa-documents", phase: "albums", deployed: true }, cors);
     const albumRoute = url.pathname === "/v1/papa/albums";
-    const commentRoute = /^\\/v1\\/papa\\/albums\\/[0-9a-f-]{36}\\/comments(?:\\/[0-9a-f-]{36})?$/i.test(url.pathname);
+    const commentParts = url.pathname.split("/");
+    const commentRoute = commentParts.length >= 6 && commentParts.length <= 7 &&
+      commentParts[1] === "v1" && commentParts[2] === "papa" &&
+      commentParts[3] === "albums" && validId(commentParts[4]) &&
+      commentParts[5] === "comments" &&
+      (commentParts.length === 6 || validId(commentParts[6]));
     if (!albumRoute && !commentRoute) return json(404, { error: "not_found" }, cors);
     if (albumRoute && !["GET", "POST"].includes(request.method)) return json(405, { error: "method_denied" }, cors);
     if (commentRoute && !["GET", "POST", "DELETE"].includes(request.method)) return json(405, { error: "method_denied" }, cors);
