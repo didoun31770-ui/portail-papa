@@ -243,3 +243,5 @@
 | PAPA-138 | Haute | Tests simulés validés | CI run 50323266599, job 155231415865 : 64/64 tests réussis, syntaxe et contrôle Base64 réussis. Compensation Drive encore non raccordée, pas de test réel ni de déploiement. |
 
 | PAPA-139 | Haute | File durable préparée ; CI en attente | `src/reconciliation.js` et 8 tests, actions internes Durable Object, `upload-transaction.js` enrichi pour callback de mise en file, 2 tests de compensation. CI run 50323608622 à vérifier. Pas encore de worker de reprise automatique ni de raccordement de l'upload HTTP. |
+
+| PAPA-140 | Haute | Tests unitaires validés | CI 50323608622, job 155232598400 : 74/74 tests réussis, syntaxe et contrôle Base64 réussis. File d'incidents non raccordée à une route d'upload, aucun retraitement automatique ni déploiement. |
