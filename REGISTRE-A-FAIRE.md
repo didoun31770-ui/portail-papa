@@ -13,3 +13,6 @@
 | PAPA-008 | Normale | En attente photos | Sélectionner les photos dans Drive Portails/Papa, optimiser en WebP, intégrer galerie et légendes. |
 | PAPA-009 | Haute | À vérifier | Tester pages souvenirs sur mobile, navigation, chargement, absence de Base64 et non-régression des fonctions existantes. |
 | PAPA-010 | Normale | À décider | Valider textes des deux récits et proposition de troisième sortie avec l’utilisateur. |
+
+| PAPA-011 | Haute | Préparé, publication en attente | 13 photographies WebP optimisées (7 Ars, 6 via ferrata), ZIP Portail-Papa-Photos-Selection-V1.zip avec script de galerie; transfert des images binaires dans GitHub restant à faire. |
+| PAPA-012 | Haute | En attente | Après transfert des images, activer le script de galerie et tester le chargement effectif des 13 photos, la navigation et la confidentialité des originaux Drive. |
