@@ -3,6 +3,12 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {firebaseConfig,workerOrigin} from "./private-albums-config.js";
 const root=document.querySelector("#private-albums");
+const albumAction=document.querySelector(".album-actions button");
+if(albumAction)albumAction.addEventListener("click",()=>{
+  document.querySelector("#private-souvenirs-section")?.scrollIntoView({behavior:"smooth",block:"start"});
+  if(root?.hidden)document.querySelector("#private-status")?.focus();
+  else document.querySelector("#private-title")?.focus({preventScroll:true});
+});
 const status=document.querySelector("#private-status");
 const list=document.querySelector("#private-list");
 const form=document.querySelector("#private-create");
