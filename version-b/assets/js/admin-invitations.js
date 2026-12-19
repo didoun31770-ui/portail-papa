@@ -54,7 +54,7 @@ form.addEventListener("submit",async event=>{
    return;
   }
   if(!/^[0-9a-f]{64}$/.test(data.token||""))throw Error("invalid_response");
-  link.value=new URL("activer.html?invitation="+data.token,location.href).href;
+  link.value=new URL("activer.html?invitation="+data.token,"https://portail.papa.latelierdescuriosites.fr/version-b/").href;
   expiration.textContent="Expire le "+new Date(data.expiresAt).toLocaleString("fr-FR")+".";
   result.hidden=false;
   status.textContent="Invitation créée pour "+email.value.trim().toLowerCase()+".";
