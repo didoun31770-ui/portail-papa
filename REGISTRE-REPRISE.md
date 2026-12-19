@@ -824,3 +824,11 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Retour utilisateur après essai : « C'est bon, ça marche ». **Changement de couverture validé fonctionnellement.** Ne pas confondre avec validation de tous les cas de persistance et des autres vues.
 - Cause des échecs précédents : le dossier local utilisé par Wrangler était resté à l'ancienne version, même après tentatives de `git pull`. GitHub dispose du correctif et du test.
 - Prochaine reprise : poursuivre les autres points du Portail Papa ; conserver le Worker et les données, éviter de redéployer sans vérification préalable du fichier local.
+
+
+### 19/12/2026 — Début du parcours d'activation réutilisable (PAPA-ACTIVATION-027)
+- Décision : inscription autonome en cinq étapes depuis NFC/lien, réservée aux adresses préautorisées ; séparation de l'identité Firebase commune et des autorisations propres à chaque portail.
+- GitHub publié : `version-b/activer.html` et `version-b/assets/css/activation.css`, lien `Mon compte → Activer mon accès` ; interface de démarrage uniquement, sans création de compte ni modification de l'authentification existante.
+- Sécurité : interdiction d'implémenter une simple allowlist dans le JS client ; préautorisation côté serveur et activation des documents Firestore à implémenter après vérification des règles et des mécanismes existants. Worker Cloudflare non redéployé.
+- **État réel :** étape 1 UI publiée, parcours complet non fonctionnel, aucun test utilisateur effectué. Prochaine étape : architecture de préautorisation côté serveur et création de compte Firebase, puis tests d'accès et de non-régression.
+- **Prompt de reprise :** « Reprendre `didoun31770-ui/portail-papa` en lisant REGISTRE-A-FAIRE.md et REGISTRE-REPRISE.md, tâche PAPA-ACTIVATION-027. La page activer.html est une interface de démarrage sans inscription ; concevoir et implémenter une préautorisation serveur sûre par portail, puis inscription Firebase, e-mail vérifié, droits Firestore et tests, sans casser les albums ni redéployer OAuth/Worker sans nécessité. »
