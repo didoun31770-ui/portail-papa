@@ -21,7 +21,7 @@ jobs:
         run: node --check version-b/assets/js/activation.js
       - name: Cohérence formulaire activation
         run: |
-          for id in activation-form activation-status activation-submit activation-email activation-password activation-confirm activation-invite activation-finish activation-resend; do
+          for id in activation-form activation-status activation-submit activation-email activation-password activation-confirm activation-invite activation-finish activation-resend activation-reconnect activation-reconnect-password activation-reconnect-submit; do
             grep -q "id=\"$id\"" version-b/activer.html || exit 1
             grep -q "getElementById(\"$id\")" version-b/assets/js/activation.js || exit 1
           done
