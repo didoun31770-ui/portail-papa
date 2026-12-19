@@ -460,3 +460,5 @@
 - [ ] **PAPA-DELETE-009 — VALIDATION RÉELLE** : Worker déployé version `be1b3fa1-4465-4c8a-bff7-05ff3b9d2c3f`, `/health` HTTP 200 ; corbeilles activées dans `version-b` commit `11eff883`. Attendre publication GitHub Pages, tester suppression d'un album vide puis photo test avec confirmation, sans toucher aux albums historiques.
 
 - [ ] **PAPA-DELETE-010 — MOBILE** : vérifier après publication Pages du commit `1f2485c` les corbeilles Chrome smartphone sur `/version-b/souvenirs/index.html?maj=19122026b` ; si absentes, diagnostiquer CSS/JS ou cache PWA. Aucun contenu supprimé.
+
+- [ ] **PAPA-ALBUM-011 — VALIDATION VISUELLE** : après publication `0694aca`, vérifier sur mobile et PC une seule couverture par album privé dans mosaïque et liste ; ouverture couverture doit donner accès à toutes les photos ; gestion via bouton + doit afficher suppression photo par photo ; corbeilles album visibles. Pas de suppression de données sans confirmation.
