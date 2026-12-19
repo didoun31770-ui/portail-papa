@@ -468,3 +468,5 @@
 - [ ] **PAPA-UPLOAD-013 — VALIDATION** : tester la nouvelle fenêtre d'ajout de photos depuis + sur mobile et PC ; 1 puis plusieurs images ; animation des étapes, fermeture/annulation, miniature et absence de doublons ; code publié commit `6fc6fcc`, validation utilisateur attendue.
 
 - [ ] **PAPA-ALBUM-014 — VALIDATION** : tester bouton + Album : message box, nom, Annuler, création réelle unique, retour succès, nouvel album visible, affichage mobile. Publication commit `deaccac`, validation utilisateur attendue.
+
+- [ ] **PAPA-ALBUM-015 — VALIDATION** : vérifier disparition du panneau « Gestion des albums » en bas, barre de navigation conservée, création/ajout photo en modales, suppression des photos existantes dans + ; commits `17c80f6`, `8f0cc5b`. Contrôler mobile et PC.
