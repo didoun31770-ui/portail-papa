@@ -12,5 +12,5 @@ assert.equal(evaluateInvitation({email:"papa@example.fr",portal:"papa",invitatio
 });
 test("expiration et rôle non autorisé",()=>{
 assert.equal(evaluateInvitation({email:"papa@example.fr",portal:"papa",invitation:{email:"papa@example.fr",portal:"papa",active:true,expiresAt:"2020-01-01T00:00:00Z"}}).allowed,false);
-assert.equal(evaluateInvitation({email:"papa@example.fr",portal:"papa",invitation:{email:"papa@example.fr",portal:"papa",active:true,role:"superadmin"}}).role,null);
+assert.equal(evaluateInvitation({email:"papa@example.fr",portal:"papa",invitation:{email:"papa@example.fr",portal:"papa",active:true,role:"superadmin"}}).allowed,false);
 });
