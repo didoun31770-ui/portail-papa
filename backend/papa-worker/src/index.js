@@ -1,5 +1,5 @@
 import { refreshPapaDriveAccessToken } from "./oauth.js";
-import { readPrivatePhoto } from "./drive.js";
+import { readPrivatePhoto, uploadPrivatePhoto, deletePrivatePhoto } from "./drive.js";
 import { inspectUploadIntents } from "./upload-intent-recovery.js";
 import { reserveUpload, markUpload, listUploadIntents, closeUpload, pruneClosedUploads, summarizeUploadIntents } from "./upload-intents.js";
 import { publicPhoto, readBoundedPhotoBody } from "./upload-boundary.js";
@@ -7,7 +7,7 @@ import { reconcileOrphans } from "./reconciliation-runner.js";
 import { uploadAndIndexPhoto } from "./upload-transaction.js";
 import { preflightPhotoUpload } from "./photo-preflight.js";
 import { enqueueOrphan, listPendingOrphans, claimPendingOrphans, recordOrphanOutcome } from "./reconciliation.js";
-import { listPhotoMetadata, registerPhoto, isDriveFileIndexed, findPhotoForAuthorizedRead } from "./photo-index.js";
+import { listPhotoMetadata, registerPhoto, isDriveFileIndexed, findPhotoForAuthorizedRead, attachPhotoThumbnail } from "./photo-index.js";
 // Portail Papa — backend indépendant, phase 1 (albums uniquement).
 // Aucun accès Drive ni traitement photo dans cette phase.
 const PROJECT = "atc-portails";
@@ -173,8 +173,12 @@ export class PapaAlbums {
     if (action === "/photos/read-reference" && request.method === "POST") {
       const {albumId,photoId}=await request.json();
       const photo=await findPhotoForAuthorizedRead(this.state.storage,albumId,photoId);
-      return photo ? json(200,{fileId:photo.driveFileId,mimeType:photo.mimeType},false)
+      return photo ? json(200,{fileId:photo.driveFileId,mimeType:photo.mimeType,thumbnailFileId:photo.thumbnailDriveFileId||null,uploaderUid:photo.uploaderUid},false)
         : json(404,{error:"photo_not_found"},false);
+    }
+    if(action==="/photos/attach-thumbnail"&&request.method==="POST"){
+      const result=await attachPhotoThumbnail(this.state.storage,await request.json());
+      return json(result.status,result.status===200?{attached:true}:{error:result.error},false);
     }
     if (action === "/photos/is-indexed" && request.method === "POST") {
       const { fileId } = await request.json();
@@ -319,13 +323,18 @@ export default {
       photoParts[1] === "v1" && photoParts[2] === "papa" &&
       photoParts[3] === "albums" && validId(photoParts[4]) &&
       photoParts[5] === "photos" && validId(photoParts[6]);
+    const thumbnailRoute = photoParts.length === 8 &&
+      photoParts[1] === "v1" && photoParts[2] === "papa" &&
+      photoParts[3] === "albums" && validId(photoParts[4]) &&
+      photoParts[5] === "photos" && validId(photoParts[6]) && photoParts[7] === "thumbnail";
     const commentParts = url.pathname.split("/");
     const commentRoute = commentParts.length >= 6 && commentParts.length <= 7 &&
       commentParts[1] === "v1" && commentParts[2] === "papa" &&
       commentParts[3] === "albums" && validId(commentParts[4]) &&
       commentParts[5] === "comments" &&
       (commentParts.length === 6 || validId(commentParts[6]));
-    if (!albumRoute && !commentRoute && !photoListRoute && !privatePhotoRoute) return json(404, { error: "not_found" }, cors ? origin : null);
+    if (!albumRoute && !commentRoute && !photoListRoute && !privatePhotoRoute && !thumbnailRoute) return json(404, { error: "not_found" }, cors ? origin : null);
+    if (thumbnailRoute && !["GET","POST"].includes(request.method)) return json(405,{error:"method_denied"},cors ? origin : null);
     if (privatePhotoRoute && request.method !== "GET") return json(405,{error:"method_denied"},cors ? origin : null);
     if (photoListRoute && !["GET", "POST"].includes(request.method)) return json(405, { error: "method_denied" }, cors ? origin : null);
     if (albumRoute && !["GET", "POST"].includes(request.method)) return json(405, { error: "method_denied" }, cors ? origin : null);
@@ -336,6 +345,57 @@ export default {
     catch { return json(503, { error: "auth_unavailable" }, cors ? origin : null); }
     if (!identity) return json(403, { error: "access_denied" }, cors ? origin : null);
     const store = env.PAPA_ALBUMS.get(env.PAPA_ALBUMS.idFromName("papa-albums-v1"));
+    if(thumbnailRoute){
+      const albumId=photoParts[4],photoId=photoParts[6];
+      const ref=await store.fetch("https://internal/photos/read-reference",{
+        method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({albumId,photoId}),
+      });
+      if(!ref.ok)return json(404,{error:"photo_not_found"},cors?origin:null);
+      // Ne pas exposer les identifiants Drive au navigateur.
+      const record=await ref.json();
+      if(request.method==="GET"){
+        if(!record.thumbnailFileId)return json(404,{error:"thumbnail_not_found"},cors?origin:null);
+        try{
+          const {accessToken}=await refreshPapaDriveAccessToken(env);
+          const file=await readPrivatePhoto({rootFolderId:env.PAPA_DRIVE_ROOT_FOLDER_ID,accessToken,fileId:record.thumbnailFileId});
+          if(file.mimeType!=="image/jpeg")throw Error("thumbnail_mime");
+          return new Response(file.bytes,{status:200,headers:{"content-type":"image/jpeg","cache-control":"private, no-store","x-content-type-options":"nosniff","vary":"Origin",...(cors?{"access-control-allow-origin":origin}:{})}});
+        }catch{return json(503,{error:"thumbnail_read_unavailable"},cors?origin:null);}
+      }
+      if(env.PAPA_UPLOAD_ENABLED!=="true")return json(503,{error:"photo_upload_not_enabled"},cors?origin:null);
+      if(record.uploaderUid!==identity.uid)return json(403,{error:"thumbnail_owner_denied"},cors?origin:null);
+      if(record.thumbnailFileId)return json(409,{error:"thumbnail_already_exists"},cors?origin:null);
+      if(request.headers.get("content-type")!=="image/jpeg")return json(415,{error:"invalid_thumbnail_type"},cors?origin:null);
+      let bytes;
+      try{bytes=await readBoundedPhotoBody(request,{maxBytes:100_000});}
+      catch{return json(413,{error:"invalid_thumbnail_size"},cors?origin:null);}
+      let uploaded;
+      try{
+        // Réutiliser la validation d'intégrité JPEG déjà en place pour les photos.
+        const {validateJpegHeaders}=await import("./jpeg-integrity.js");
+        const {inspectImageDimensions}=await import("./image-dimensions.js");
+        if(!validateJpegHeaders(bytes).ok||!inspectImageDimensions(bytes,"image/jpeg").ok)
+          return json(400,{error:"invalid_thumbnail_image"},cors?origin:null);
+        const {accessToken}=await refreshPapaDriveAccessToken(env);
+        uploaded=await uploadPrivatePhoto({rootFolderId:env.PAPA_DRIVE_ROOT_FOLDER_ID,accessToken,
+          name:crypto.randomUUID()+".jpg",mimeType:"image/jpeg",bytes});
+        const attached=await store.fetch("https://internal/photos/attach-thumbnail",{
+          method:"POST",headers:{"content-type":"application/json"},
+          body:JSON.stringify({albumId,photoId,uploaderUid:identity.uid,thumbnailDriveFileId:uploaded.id,thumbnailSize:bytes.byteLength}),
+        });
+        if(attached.ok)return json(201,{thumbnail:true},cors?origin:null);
+        // En cas d'échec de l'indexation, supprimer uniquement la miniature créée.
+        try{await deletePrivatePhoto({rootFolderId:env.PAPA_DRIVE_ROOT_FOLDER_ID,accessToken,fileId:uploaded.id});}
+        catch{
+          await store.fetch("https://internal/reconciliation/enqueue",{
+            method:"POST",headers:{"content-type":"application/json"},
+            body:JSON.stringify({fileId:uploaded.id,albumId,reason:"thumbnail_attach_failed"}),
+          }).catch(()=>{});
+          return json(503,{error:"thumbnail_cleanup_pending"},cors?origin:null);
+        }
+        return json(attached.status,{error:"thumbnail_attach_failed"},cors?origin:null);
+      }catch{return json(503,{error:"thumbnail_upload_unavailable"},cors?origin:null);}
+    }
     if (privatePhotoRoute) {
       try {
         const ref=await store.fetch("https://internal/photos/read-reference",{
