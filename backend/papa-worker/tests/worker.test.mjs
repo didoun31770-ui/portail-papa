@@ -152,3 +152,22 @@ test("album deletion rejects anonymous requests",async()=>{
   const r=await worker.fetch(request("/v1/papa/albums/"+albumId,"DELETE"),{PAPA_ALBUMS:{idFromName(){throw Error("unexpected storage access");}}});
   assert.equal(r.status,403);
 });
+
+test("album creator can delete another contributor photo only within their album",async()=>{
+ const albumId="11111111-1111-4111-8111-111111111111";
+ const photoId="22222222-2222-4222-8222-222222222222";
+ const storage={get:async key=>key==="albums"?[{id:albumId,creatorUid:"owner"}]:key==="photos:"+albumId?[{id:photoId,uploaderUid:"contributor"}]:undefined};
+ const obj=new PapaAlbums({storage});
+ const call=async uid=>obj.fetch(request("/photos/can-delete","POST",{"content-type":"application/json"},JSON.stringify({albumId,photoId,uid,role:"contributor"})));
+ assert.equal((await call("owner")).status,200);
+ assert.equal((await call("contributor")).status,200);
+ assert.equal((await call("outsider")).status,403);
+});
+test("photo deletion authorization denies nonexistent photo",async()=>{
+ const albumId="11111111-1111-4111-8111-111111111111";
+ const photoId="22222222-2222-4222-8222-222222222222";
+ const storage={get:async key=>key==="albums"?[{id:albumId,creatorUid:"owner"}]:[]};
+ const obj=new PapaAlbums({storage});
+ const res=await obj.fetch(request("/photos/can-delete","POST",{"content-type":"application/json"},JSON.stringify({albumId,photoId,uid:"owner",role:"contributor"})));
+ assert.equal(res.status,404);
+});
