@@ -622,3 +622,12 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Workflow étendu run `50449278325` : **échec** (193 tests réussis, 4 échoués sur 197), dans `tests/image-pipeline.integration.test.mjs` : les images JPEG EXIF, JPEG IPTC, PNG tEXt, WebP EXIF étaient acceptées alors que les tests exigent leur rejet avant OAuth/Drive. Ce résultat remplace le statut de tests complets « en attente ».
 - Commits `d580297`, `513a388`, `4c1b8b1` : module `src/image-metadata.js` de détection des segments EXIF/IPTC/XMP/texte, refus côté `upload.js` avant jeton OAuth/Drive, contrôle identique pour la miniature JPEG. Les tests existants n'ont pas été modifiés ni affaiblis.
 - Nouvelle CI **à confirmer** ; aucun déploiement Cloudflare effectué. Rester sur Worker existant en production jusqu'à tests verts et vérification de configuration.
+
+### 2026-12-19 — Déploiement et transfert réel Papa (version actuelle)
+- CI GitHub Actions `50450688575` : **success** pour le correctif ICC, commit `95bdde5`.
+- Diagnostic réel initial via `wrangler tail` : `papa_photo_upload_failed { code: 'embedded_metadata_not_allowed', type: 'Error' }`. Cause : profil ICC d'un JPEG généré par navigateur refusé par le contrôle de métadonnées.
+- Correction `backend/papa-worker/src/image-metadata.js` : autoriser APP2 `ICC_PROFILE` tout en refusant APP1 EXIF/XMP, APP13 IPTC, COM et APP2 non ICC. Test d'intégration ajouté/corrigé.
+- Utilisateur a téléchargé le seul fichier modifié avec curl, puis exécuté `npx wrangler deploy`. Déploiement confirmé : Worker `atc-papa-documents`, version `86a0e312-da65-4409-83cb-3613f2ba2cc6`, `PAPA_UPLOAD_ENABLED=true`, liaison `PAPA_ALBUMS` présente.
+- **Validation utilisateur en production :** « Photographie et miniature enregistrées. » Les deux uploads ont été acceptés. **Non encore validé indépendamment :** affichage des deux images après fermeture/réouverture de l'album ; ne pas annoncer un bout-en-bout complet avant cela.
+- Décision actuelle : **ne jamais transférer l'original**, uniquement JPEG optimisé et miniature ; conserver l'original sur l'appareil local. Les anciennes notes PAPA-184 sur l'import d'originaux sont historiques et remplacées par cette décision.
+- Reprise prochaine conversation : lire `REGISTRE-REPRISE.md` et `REGISTRE-A-FAIRE.md`, vérifier dépôt GitHub `didoun31770-ui/portail-papa` ; demander seulement si photo et miniature s'affichent après réouverture. Si oui, marquer la validation bout-en-bout. Ne pas modifier OAuth/Drive/Cloudflare sans anomalie constatée.
