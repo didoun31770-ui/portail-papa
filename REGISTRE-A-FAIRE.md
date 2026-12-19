@@ -421,3 +421,13 @@
 - **Validation PAPA-184 (19/12/2026)** — utilisateur : « Photographie enregistrée. » après déploiement Worker `63188b3b-389f-455c-a9d8-3212c63e90b5`. Import réel réussi avec photo auparavant rejetée pour métadonnées. À vérifier ultérieurement seulement si nécessaire : affichage après rafraîchissement, téléchargement original et conservation binaire des métadonnées (non contrôlés indépendamment).
 
 | PAPA-OPT-001 | Critique | Décision validée, développement à faire | **Remplace PAPA-030/PAPA-080 pour le stockage** : ne jamais transférer l'original ; produire côté navigateur photo optimisée + miniature ; enregistrer seulement ces deux fichiers dans Drive ; miniatures en galerie, image optimisée à l'ouverture. Tester stockage réel, qualité, poids, affichage, absence de doublons et non-régression. |
+
+
+### PAPA-OPT-002 — Upload optimisé + miniature (19/12/2026)
+- **Priorité : haute ; statut : transfert réel validé, affichage après réouverture à confirmer.**
+- [x] Corriger rejet des profils ICC navigateur sans autoriser EXIF/IPTC ; CI `50450688575` réussie.
+- [x] Déployer Worker `86a0e312-da65-4409-83cb-3613f2ba2cc6` avec uploads activés.
+- [x] Validation utilisateur : « Photographie et miniature enregistrées. »
+- [ ] Confirmer que miniature et photographie optimisée restent visibles après fermeture/réouverture de l'album.
+- [ ] Conserver le suivi séparé des risques OAuth/jetons déjà documentés, sans relancer de reconfiguration pour ce correctif.
+- **Note de priorité documentaire :** la décision actuelle « JPEG optimisé + miniature uniquement » remplace les anciennes intentions d'importer des originaux ou de préserver leurs EXIF dans Drive.
