@@ -1,5 +1,5 @@
 /* Portail Papa : cache de l'interface uniquement ; données touristiques toujours en réseau. */
-const CACHE="portail-papa-shell-v1";
+const CACHE="portail-papa-shell-v2";
 const SHELL=["./index.html","./parametres.html","./assets/css/style.css","./assets/js/bottom-nav.js","./assets/js/theme-install.js","./assets/icons/portail-sauge.svg"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(cache=>Promise.allSettled(SHELL.map(url=>cache.add(url)))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("portail-papa-shell-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
