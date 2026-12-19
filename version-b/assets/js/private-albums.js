@@ -65,7 +65,7 @@ async function refresh(){
       const data=await api("/v1/papa/albums/"+album.id+"/photos");
       const items=Array.isArray(data)?data:data.photos||[];
       detail.textContent=items.length+" photo"+(items.length>1?"s":"");
-      const removeAlbum=document.createElement("button");removeAlbum.type="button";removeAlbum.className="private-delete-album";removeAlbum.textContent="Supprimer l’album";
+      const removeAlbum=document.createElement("button");removeAlbum.type="button";removeAlbum.className="private-delete-album";removeAlbum.textContent="♻";removeAlbum.title="Supprimer cet album";
       removeAlbum.setAttribute("aria-label","Supprimer l’album "+(album.title||""));
       removeAlbum.addEventListener("click",async()=>{
         if(!confirm("Supprimer définitivement l’album « "+(album.title||"")+" » ?"+(items.length?" Ses "+items.length+" photos seront également supprimées.":"")))return;
@@ -90,7 +90,7 @@ async function refresh(){
       if(!items.length){
         const empty=element("span","Album vide");empty.className="private-empty-album";grid.append(empty);
       }
-      card.append(removeAlbum);
+      headingRow.append(removeAlbum);
       for(let i=0;i<items.length;i++){
         const button=document.createElement("button");button.type="button";
         button.setAttribute("aria-label",(album.title||"Album")+" — ouvrir photo "+(i+1));
