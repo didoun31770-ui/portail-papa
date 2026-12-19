@@ -22,7 +22,7 @@ const comments=document.querySelector("#private-comments");
 const commentForm=document.querySelector("#private-comment-form");
 const commentText=document.querySelector("#private-comment");
 let user=null,albumId=null,photoUrls=[],galleryUrls=[],photoObservers=[];
-const DELETE_ENABLED=true; // Worker déployé le 19/12/2026 ; suppressions confirmées par l'utilisateur.
+const COVER_ENABLED=false; // À activer uniquement après déploiement du Worker avec PATCH album.\nconst DELETE_ENABLED=true; // Worker déployé le 19/12/2026 ; suppressions confirmées par l'utilisateur.
 const fullCache=new Map();
 function clearFullCache(){for(const value of fullCache.values()){if(typeof value==="string")URL.revokeObjectURL(value);}fullCache.clear();}
 
@@ -130,7 +130,7 @@ function openPhotoUploadDialog(targetId,albumTitle){
         row.append(element("span","Photo "+(i+1)));
         const cover=element("button",item.id===selectedCover?"Couverture actuelle":"Choisir comme couverture");cover.type="button";cover.disabled=item.id===selectedCover;cover.className="papa-cover-choice";
         cover.addEventListener("click",async()=>{cover.disabled=true;try{await api("/v1/papa/albums/"+targetId,{method:"PATCH",body:{coverPhotoId:item.id}});await refresh();await showManage();message("Photo de couverture enregistrée.");}catch(error){cover.disabled=false;message("Choix non enregistré : "+error.message);}});
-        row.append(cover);
+        if(COVER_ENABLED)row.append(cover);
         const remove=element("button","Supprimer");remove.type="button";
         remove.addEventListener("click",async()=>{
           if(!await window.PapaPhotoMessages.confirmDelete({title:"Supprimer cette photo ?",message:"La photo "+(i+1)+" sera supprimée définitivement."}))return;
@@ -219,7 +219,7 @@ async function refresh(){
       headingRow.append(removeAlbum);
       // Une seule photo de couverture par album, dans les deux vues.
       // Le visualiseur conserve l'accès à toutes les photographies.
-      const chosenIndex=Math.max(0,items.findIndex(item=>item.id===album.coverPhotoId));
+      const chosenIndex=COVER_ENABLED?Math.max(0,items.findIndex(item=>item.id===album.coverPhotoId)):0;
       for(const i of items.length?[chosenIndex]:[]){
         const button=document.createElement("button");button.type="button";
         button.setAttribute("aria-label",(album.title||"Album")+" — ouvrir photo "+(i+1));
