@@ -1,3 +1,4 @@
+import { throttlePreflight } from "./activation-throttle.js";
 import { preflightInvitation } from "./activation-preflight.js";
 import { createInvitation } from "./invitations.js";
 import { finalizeActivation } from "./activation-finalization.js";
@@ -119,6 +120,8 @@ export class PapaAlbums {
     const action = new URL(request.url).pathname;
     if (action === "/activation/preflight" && request.method === "POST") {
       const body=await request.json();
+      const throttle=await throttlePreflight(this.state.storage,{email:body?.email});
+      if(!throttle.allowed)return json(throttle.status,{error:throttle.status===429?"too_many_attempts":"invalid_request"},false);
       const result=await preflightInvitation(this.state.storage,body);
       return json(result.status,result,false);
     }
