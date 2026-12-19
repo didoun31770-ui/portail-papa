@@ -768,3 +768,7 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Cause vérifiée : `home-visit.css` conservait `.home-screen .top.wrap` (51px/5px) et `.home-screen .top .mark` (32px), plus spécifiques que les règles communes de `style.css`.
 - Correctif commit `f9e6a97` : surcharge ciblée `header.top` pour rétablir les dimensions communes sans modifier la compacité du contenu d'accueil ; `index.html` cache-bust `home-visit.css?v=9`, commit `d07b7a3`.
 - À confirmer sur smartphone.
+
+### 2026-12-19 — Reprise sélection couverture
+- Backend PATCH et interface de choix préparés précédemment ; Worker Cloudflare non déployé, `COVER_ENABLED=false`.
+- Correction importante de syntaxe `private-albums.js` : séquence littérale `\\n` après commentaire `COVER_ENABLED` neutralisait la déclaration `DELETE_ENABLED` ; correction commit `9a3222c`. Ne pas activer couverture sans déploiement Worker et validation.
