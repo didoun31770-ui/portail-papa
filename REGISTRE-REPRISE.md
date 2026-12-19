@@ -542,3 +542,11 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - L'utilisateur souhaite différer la rotation du jeton Google exposé ; ne pas relancer OAuth pour ce diagnostic. Ne pas modifier le Worker Ispagnac.
 - **Reprise :** vérifier l'état réel du dépôt et le déploiement du Worker Papa, déployer le commit si nécessaire, refaire un seul envoi, consulter les journaux Worker, identifier la cause et corriger. Préserver les données et tester la non-régression.
 - **Prompt de reprise :** « Reprends Portail Papa, consulte REGISTRE-A-FAIRE.md et REGISTRE-REPRISE.md puis le dépôt GitHub. Le POST photo retourne 503 photo_upload_unavailable ; un journal sûr a été ajouté au Worker Papa au commit 7b1b728, à déployer et diagnostiquer. Ne touche pas Ispagnac ni OAuth. »
+
+
+### 2026-12-19 — Correctif diagnostic déployé sur Cloudflare
+- L'utilisateur a confirmé `npx wrangler deploy` réussi : Worker `atc-papa-documents`, version Cloudflare `57961e2d-2085-4331-9c47-64cf40885cde`, URL `https://atc-papa-documents.wispy-dust-cc1c.workers.dev`.
+- Configuration de production conservée : `PAPA_UPLOAD_ENABLED=true`, `PAPA_DRIVE_ROOT_FOLDER_ID=1Il5mS1lqvo5nIrLGfbYwMLUCw3UKFZsI` ; Durable Object `PAPA_ALBUMS` présent. Avertissement `cf` non bloquant.
+- Le dossier Windows local est une archive ZIP sans `.git`; ancienne source `src/index.js` sauvegardée en `src/index.js.avant-diagnostic`; nouveau fichier téléchargé depuis GitHub et syntaxe `node --check` validée.
+- Un premier déploiement a été annulé pour éviter l'écrasement de deux variables Cloudflare par des valeurs obsolètes dans `wrangler.toml`; fichier local corrigé puis déploiement réussi.
+- **Prochaine action :** effectuer un seul nouvel envoi de photo, relever le résultat puis consulter les journaux Worker `papa_photo_upload_failed` si HTTP 503. Le transfert réel reste non validé.
