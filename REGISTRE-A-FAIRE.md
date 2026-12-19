@@ -452,3 +452,5 @@
 - [ ] PAPA-DELETE-005 — Suivre CI commit `1de7a32` (tests d'accès anonymes corrigés). Les précédentes CI échouaient sur des attentes de tests obsolètes et fixtures incomplètes ; garder `DELETE_ENABLED=false` jusqu'au déploiement Cloudflare testé.
 
 - [ ] **PAPA-DELETE-006 — EN ATTENTE DÉPLOIEMENT** : CI Worker réussie sur `1de7a32`. Prochaines actions : déployer Worker depuis un environnement Wrangler autorisé, tester DELETE sur données de test, puis mettre `DELETE_ENABLED=true`, versionner frontend, vérifier sur téléphone. Ne pas supprimer les deux albums « test » avant validation de bout en bout.
+
+- [ ] **PAPA-DELETE-007 — CI EN ATTENTE** : vérifier workflow du commit `0b84c1f` pour contrôle des droits auteur photo / créateur album / superadmin ; ensuite déployer et valider avant activation. Aucune suppression effectuée.
