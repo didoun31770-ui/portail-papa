@@ -27,3 +27,14 @@
 .album-list[data-view=list] .album-card[data-private-id] .private-manage-album{grid-column:2;grid-row:3;justify-self:start;margin-top:3px}
 .album-list[data-view=list] .album-card[data-private-id] .thumbs{min-height:70px}
 .album-list[data-view=grid] .album-card[data-private-id] .private-manage-album{font-size:11px}
+
+/* Action compacte, sans rangée supplémentaire, accessible au toucher. */
+.album-card[data-private-id] .private-album-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.album-card[data-private-id] .private-album-heading h2{min-width:0;margin:0}
+.album-card[data-private-id] .private-manage-album{flex:0 0 38px;display:grid;place-items:center;width:38px;height:38px;min-height:38px;margin:0;padding:0;border:1px solid var(--line,#ccc);border-radius:11px;background:#eadbb9;color:#204837;font-size:23px;font-weight:600;line-height:1;cursor:pointer}
+.album-list[data-view=list] .album-card[data-private-id] .private-album-heading{grid-column:2;grid-row:1;align-self:end}
+.album-list[data-view=list] .album-card[data-private-id] .private-album-heading h2{grid-column:auto;grid-row:auto}
+.album-list[data-view=list] .album-card[data-private-id] .private-manage-album{grid-column:auto;grid-row:auto;margin:0}
+.album-list[data-view=grid] .album-card[data-private-id] .private-manage-album{font-size:23px}
+.album-list[data-view=list] .album-card[data-private-id] .thumbs{grid-column:1;grid-row:1 / 3}
+.album-list[data-view=list] .album-card[data-private-id] > p{grid-column:2;grid-row:2}
