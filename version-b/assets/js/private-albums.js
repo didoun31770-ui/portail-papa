@@ -5,10 +5,13 @@ import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.
 import {firebaseConfig,workerOrigin} from "./private-albums-config.js";
 const root=document.querySelector("#private-albums");
 const albumAction=document.querySelector(".album-actions button");
+const createPanel=document.querySelector("#private-create");
+const panel=document.querySelector("#private-souvenirs-section");
 if(albumAction)albumAction.addEventListener("click",()=>{
-  document.querySelector("#private-souvenirs-section")?.scrollIntoView({behavior:"smooth",block:"start"});
-  if(root?.hidden)document.querySelector("#private-status")?.focus();
-  else document.querySelector("#private-title")?.focus({preventScroll:true});
+  panel.scrollIntoView({behavior:"smooth",block:"start"});
+  if(root.hidden){document.querySelector("#private-status").focus();return;}
+  createPanel.hidden=false;
+  document.querySelector("#private-title").focus({preventScroll:true});
 });
 const status=document.querySelector("#private-status");
 const list=document.querySelector("#private-list");
@@ -41,13 +44,31 @@ async function api(path,{method="GET",body,mime}={}){
 }
 async function refresh(){
   list.replaceChildren();clearPhotos();comments.replaceChildren();albumId=null;
+  document.querySelectorAll("#albums .album-card[data-private-id]").forEach(node=>node.remove());
   upload.hidden=true;commentForm.hidden=true;
   const data=await api("/v1/papa/albums");
   const albums=Array.isArray(data)?data:(data.albums||[]);
   for(const album of albums){
-    const button=element("button",album.title||"Album");
-    button.type="button";button.addEventListener("click",()=>selectAlbum(album.id).catch(e=>message(e.message)));
-    list.append(button);
+    const card=document.createElement("section");card.className="album-card";card.dataset.privateId=album.id;
+    const heading=element("h2",album.title||"Album");
+    const detail=element("p","Album partagé");
+    const grid=document.createElement("div");grid.className="thumbs";
+    const open=element("button","Ouvrir l’album");open.type="button";open.className="private-open-album";
+    open.addEventListener("click",()=>selectAlbum(album.id).then(()=>panel.scrollIntoView({behavior:"smooth",block:"start"})).catch(e=>message(e.message)));
+    grid.append(open);card.append(heading,detail,grid);document.querySelector("#albums").append(card);
+    // Les miniatures sont chargées à la demande ; aucune image privée dans le HTML public.
+    try{
+      const data=await api("/v1/papa/albums/"+album.id+"/photos");
+      const items=Array.isArray(data)?data:data.photos||[];
+      detail.textContent=items.length+" photo(s)";
+      if(items.length){
+        const first=items[0],base="/v1/papa/albums/"+album.id+"/photos/"+first.id;
+        const thumb=await api(first.thumbnailSize?base+"/thumbnail":base);
+        const url=URL.createObjectURL(thumb);photoUrls.push(url);
+        const img=document.createElement("img");img.src=url;img.alt="Aperçu de "+(album.title||"l’album");
+        open.replaceChildren(img);
+      }
+    }catch{detail.textContent="Ouvrir l’album";}
   }
   message(albums.length?albums.length+" album(s) disponible(s).":"Aucun album privé pour le moment.");
 }
@@ -95,22 +116,22 @@ async function selectAlbum(id){
   const notesList=Array.isArray(notes)?notes:notes.comments||[];
   notesList.forEach(note=>comments.append(element("p",note.body||"")));
   upload.hidden=false;commentForm.hidden=false;
+  createPanel.hidden=true;
   message(items.length+" photo(s) dans cet album.");
 }
 form.addEventListener("submit",async event=>{
   event.preventDefault();
   try{const result=await api("/v1/papa/albums",{method:"POST",body:{title:title.value.trim()}});
-    title.value="";await refresh();message("Album créé.");
+    title.value="";createPanel.hidden=true;await refresh();if(result?.album?.id)await selectAlbum(result.album.id);message("Album créé. Tu peux maintenant ajouter des photographies.");
   }catch(error){message(error.message);}
 });
 upload.addEventListener("submit",async event=>{
   event.preventDefault();
   if(!albumId||!file.files.length)return;
-  const image=file.files[0];
-  const issue=photoIssue(image,"optimized");
-  if(issue){message(issue);return;}
+  const selected=[...file.files];
+  for(const image of selected){const issue=photoIssue(image,"optimized");if(issue){message(issue);return;}}
   const button=upload.querySelector("button");button.disabled=true;message("Optimisation puis transfert en cours…");
-  try{const normalized=await optimizePhoto(image);
+  try{for(const image of selected){const normalized=await optimizePhoto(image);
     const thumbnail=await makePhotoThumbnail(normalized);
     const result=await api("/v1/papa/albums/"+albumId+"/photos",{method:"POST",body:normalized,mime:"image/jpeg"});
     const photoId=result?.photo?.id;
@@ -123,7 +144,8 @@ upload.addEventListener("submit",async event=>{
       file.value="";await selectAlbum(albumId);
       throw Error("Photo enregistrée, mais miniature non confirmée : "+error.message);
     }
-    file.value="";await selectAlbum(albumId);message("Photographie et miniature enregistrées.");
+    }
+    file.value="";const currentId=albumId;await refresh();await selectAlbum(currentId);message(selected.length+" photographie(s) et miniature(s) enregistrées.");
   }catch(error){message("Transfert non confirmé : "+error.message);}
   finally{button.disabled=false;}
 });
@@ -137,7 +159,8 @@ try{
   const auth=getAuth(initializeApp(firebaseConfig));
   onAuthStateChanged(auth,async current=>{
     user=current;root.hidden=!current;
-    if(!current){clearPhotos();list.replaceChildren();upload.hidden=true;commentForm.hidden=true;message("Connecte-toi depuis « Mon compte » pour accéder aux albums privés.");return;}
+    if(!current){document.querySelectorAll("#albums .album-card[data-private-id]").forEach(node=>node.remove());}
+    if(!current){clearPhotos();list.replaceChildren();upload.hidden=true;commentForm.hidden=true;message("Pour accéder aux albums partagés sur cet appareil, ouvre Réglages → Mon compte et connecte-toi une première fois.");return;}
     try{await refresh();}catch(error){message(error.message);}
   },()=>message("Connexion Firebase indisponible."));
 }catch{message("Connexion Firebase indisponible.");}
