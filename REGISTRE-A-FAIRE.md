@@ -476,3 +476,5 @@
 - [ ] **PAPA-SLIDE-017 — VALIDATION** : diaporama Retest, passer image 16:9 puis photo portrait et retour, vérifier adaptation du cadre et absence de recadrage sur mobile et PC ; commits `c359bb3`, `17924cf`.
 
 - [ ] **PAPA-HEADER-018 — VALIDATION** : contrôler en-tête homogène (taille, version 1.0.23, lien ⚙ Réglages) sur Accueil, Carburants, Venir, Actualités, Souvenirs, Réglages, Mon compte, et inventorier les pages secondaires ; commits `f4ede34`, `15765dd`. Vérification smartphone requise.
+
+- [ ] **PAPA-COVER-019 — PRIORITÉ HAUTE / À DÉPLOYER** : choix de couverture préparé backend/frontend mais désactivé (`COVER_ENABLED=false`) ; tester, déployer Worker, activer frontend, versionner ressources, vérifier album Retest avec 2 photos, persistance PC/mobile, défaut première photo, suppression de la couverture. Commits `23354f5`, `4c37068`.
