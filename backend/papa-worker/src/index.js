@@ -26,7 +26,7 @@ const json = (status, data, origin) => new Response(JSON.stringify(data), {
     "vary": "Origin",
     ...(origin ? {
       "access-control-allow-origin": origin,
-      "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
+      "access-control-allow-methods": "GET, POST, PATCH, DELETE, OPTIONS",
       "access-control-allow-headers": "Authorization, Content-Type",
     } : {}),
   },
@@ -336,7 +336,7 @@ export default {
     if (request.method === "OPTIONS") {
       return cors ? new Response(null, { status: 204, headers: {
         "access-control-allow-origin": origin,
-        "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
+        "access-control-allow-methods": "GET, POST, PATCH, DELETE, OPTIONS",
         "access-control-allow-headers": "Authorization, Content-Type",
         "vary": "Origin",
       } }) : json(403, { error: "origin_denied" }, false);
