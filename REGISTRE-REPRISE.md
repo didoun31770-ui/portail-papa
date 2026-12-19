@@ -666,3 +666,7 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Syntaxe JS frontend et Worker vérifiée après correction de la route album. **Aucun déploiement Cloudflare, aucun test intégré/CI, aucune suppression réelle effectués**. Ne pas activer les boutons en production tant que Worker n'est pas déployé et testé. Version HTML actuelle 1.0.17 inchangée.
 - Risques à tester : suppression partielle d'album rempli si un fichier Drive échoue, relance idempotente (404 Drive), droits propriétaire/superadmin, conservation des albums historiques, photos et miniatures, cache diaporama. Les deux albums « test » restent intacts.
 - Reprise : contrôler CI, tests locaux backend et UI ; déployer Worker `atc-papa-documents` explicitement ; vérifier routes DELETE sur album de test ; ensuite actualiser URL JS et version Souvenirs, valider sur téléphone.
+
+### 2026-12-19 — Contrôle avant activation des suppressions
+- Correction critique commit `de488b0498662b8f8703452cf8e43207811c0fa3` : `photoParts` doit être initialisé avant `albumDeleteRoute` dans le Worker (évite ReferenceError sur les requêtes). Les workflows GitHub « Papa Worker checks » et « Papa - tests photos et ressources » étaient **en attente (queued)** lors du contrôle.
+- Aucun accès de déploiement Cloudflare disponible ici ; ne pas affirmer que le Worker a été déployé. Ne pas incrémenter la version publique ni activer la suppression UI avant réussite CI et déploiement. Photos et albums inchangés.
