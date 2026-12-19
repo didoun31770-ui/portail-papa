@@ -444,3 +444,5 @@
 
 - [ ] **PAPA-DELETE-001 — Priorité haute — À développer** : permettre la suppression sécurisée des albums créés depuis le portail (y compris les deux albums « test »), avec confirmation, suppression des photos originales optimisées, miniatures et commentaires. Préserver les albums historiques. Implémenter les routes DELETE dans Worker et Durable Object, coordination Google Drive et tests de cohérence/réessai ; ne pas annoncer fonctionnel avant déploiement Cloudflare et validation.
 - [ ] **PAPA-DELETE-002 — Priorité haute — À développer** : suppression d'une photo depuis le diaporama avec confirmation, autorisation côté Worker, retrait des deux fichiers Drive et de l'index, mise à jour galerie/compteur et tests.
+
+- [ ] **PAPA-DELETE-003 — Priorité haute — EN COURS** : code DELETE photo/album et boutons UI commité ; syntaxe JS vérifiée. RESTE : tests intégrés et CI, déploiement Worker Cloudflare, publication de la nouvelle version du JS frontend, validation sur téléphone. Aucune suppression effectuée ; ne pas présenter comme opérationnel.
