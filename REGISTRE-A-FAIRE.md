@@ -428,6 +428,6 @@
 - [x] Corriger rejet des profils ICC navigateur sans autoriser EXIF/IPTC ; CI `50450688575` réussie.
 - [x] Déployer Worker `86a0e312-da65-4409-83cb-3613f2ba2cc6` avec uploads activés.
 - [x] Validation utilisateur : « Photographie et miniature enregistrées. »
-- [ ] Confirmer que miniature et photographie optimisée restent visibles après fermeture/réouverture de l'album.
+- [x] **Validé par l'utilisateur** : miniature et photographie optimisée visibles après fermeture/réouverture de l'album, ouverture de l'image en grand.
 - [ ] Conserver le suivi séparé des risques OAuth/jetons déjà documentés, sans relancer de reconfiguration pour ce correctif.
 - **Note de priorité documentaire :** la décision actuelle « JPEG optimisé + miniature uniquement » remplace les anciennes intentions d'importer des originaux ou de préserver leurs EXIF dans Drive.
