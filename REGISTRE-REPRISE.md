@@ -691,3 +691,9 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - CSS commit `16b6b7d` : dimensions des miniatures et bouton de suppression album harmonisés avec les vues existantes ; aucun test sur smartphone.
 - Déploiement toujours bloqué faute d'accès Cloudflare Wrangler. La configuration `backend/papa-worker/wrangler.toml.example` est un exemple et ne doit pas écraser la configuration de production ; utiliser le poste/environnement Wrangler déjà configuré pour `atc-papa-documents`.
 - Suppressions frontend toujours `DELETE_ENABLED=false` ; aucun album ou photo supprimé.
+
+### 2026-12-19 — Worker déployé, santé validée, UI activée
+- L'utilisateur a déployé `atc-papa-documents` via `npx wrangler deploy` : version Cloudflare `be1b3fa1-4465-4c8a-bff7-05ff3b9d2c3f`, bindings `PAPA_ALBUMS`, `FIREBASE_WEB_API_KEY`, `PAPA_UPLOAD_ENABLED=true`, `PAPA_DRIVE_ROOT_FOLDER_ID` affichés. Pas de modification volontaire des secrets OAuth.
+- Vérification fournie par l'utilisateur : `GET /health` retourne HTTP 200 et `{"service":"atc-papa-documents","phase":"albums","deployed":true}`.
+- Frontend GitHub Pages : `DELETE_ENABLED=true` commit `11eff8834c8508f49670e6b4b9434e91c523a121` ; activation des corbeilles pour albums privés et photos. Publication Pages et test authentifié de suppression non encore confirmés.
+- Prochaines étapes : actualiser Pages, supprimer un album test vide après confirmation utilisateur, vérifier disparition ; tester une photo test, vérifier droits et absence de régression. Aucun contenu supprimé par l'assistant.
