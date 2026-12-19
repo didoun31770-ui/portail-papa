@@ -32,3 +32,21 @@ test("invitation expirée ou portail invalide refusé",async()=>{
  assert.equal((await createInvitation(storage,{email:"papa@example.fr",portal:"savignac"})).status,400);
  assert.equal((await createInvitation(storage,{email:"papa@example.fr",portal:"papa",expiresAt:"2020-01-01T00:00:00Z"})).status,400);
 });
+
+test("invitation expire par défaut sous sept jours",async()=>{
+ const storage=new FakeStorage();
+ const before=Date.now();
+ const created=await createInvitation(storage,{email:"papa@example.fr",portal:"papa"});
+ assert.equal(created.status,201);
+ const expiration=Date.parse(created.expiresAt);
+ assert.ok(expiration>before+6*24*60*60*1000);
+ assert.ok(expiration<=Date.now()+7*24*60*60*1000);
+ const stored=[...storage.data.values()][0];
+ assert.equal(stored.expiresAt,created.expiresAt);
+});
+test("invitation refuse expiration au-delà de trente jours",async()=>{
+ const storage=new FakeStorage();
+ const far=new Date(Date.now()+31*24*60*60*1000).toISOString();
+ assert.equal((await createInvitation(storage,{email:"papa@example.fr",portal:"papa",expiresAt:far})).status,400);
+ assert.equal(storage.data.size,0);
+});
