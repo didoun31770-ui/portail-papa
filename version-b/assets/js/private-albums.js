@@ -24,6 +24,9 @@ const comments=document.querySelector("#private-comments");
 const commentForm=document.querySelector("#private-comment-form");
 const commentText=document.querySelector("#private-comment");
 let user=null,albumId=null,photoUrls=[],galleryUrls=[],photoObservers=[];
+const fullCache=new Map();
+function clearFullCache(){for(const value of fullCache.values()){if(typeof value==="string")URL.revokeObjectURL(value);}fullCache.clear();}
+
 const clearPhotos=()=>{photoObservers.forEach(o=>o.disconnect());photoObservers=[];photoUrls.forEach(URL.revokeObjectURL);photoUrls=[];photos.replaceChildren();};
 function message(value){status.textContent=value;}
 function element(tag,text){const node=document.createElement(tag);node.textContent=text;return node;}
@@ -44,7 +47,7 @@ async function api(path,{method="GET",body,mime}={}){
 }
 async function refresh(){
   list.replaceChildren();clearPhotos();comments.replaceChildren();albumId=null;
-  galleryUrls.forEach(URL.revokeObjectURL);galleryUrls=[];
+  clearFullCache();galleryUrls.forEach(URL.revokeObjectURL);galleryUrls=[];
   document.querySelectorAll("#albums .album-card[data-private-id]").forEach(node=>node.remove());
   upload.hidden=true;commentForm.hidden=true;
   const data=await api("/v1/papa/albums");
@@ -52,18 +55,26 @@ async function refresh(){
   for(const album of albums){
     const card=document.createElement("section");card.className="album-card";card.dataset.privateId=album.id;
     const heading=element("h2",album.title||"Album");
+    const manage=document.createElement("button");manage.type="button";manage.className="private-manage-album";manage.textContent="＋";manage.title="Ajouter des photos et commenter";manage.setAttribute("aria-label","Ajouter des photos ou commenter l’album "+(album.title||""));
+    manage.addEventListener("click",()=>{panel.hidden=false;return selectAlbum(album.id).then(()=>panel.scrollIntoView({behavior:"smooth",block:"start"})).catch(e=>message(e.message));});
+    const headingRow=document.createElement("div");headingRow.className="private-album-heading";headingRow.append(heading,manage);
     const detail=element("p","Chargement des photographies…");
     const grid=document.createElement("div");grid.className="thumbs";
-    card.append(heading,detail,grid);document.querySelector("#albums").append(card);
+    card.append(headingRow,detail,grid);document.querySelector("#albums").append(card);
     try{
       const data=await api("/v1/papa/albums/"+album.id+"/photos");
       const items=Array.isArray(data)?data:data.photos||[];
       detail.textContent=items.length+" photo"+(items.length>1?"s":"");
-      const loadFull=async i=>{
-        const blob=await api("/v1/papa/albums/"+album.id+"/photos/"+items[i].id);
-        const url=URL.createObjectURL(blob);photoUrls.push(url);return url;
+      const loadFull=i=>{
+        const key=album.id+":"+items[i].id;
+        if(fullCache.has(key))return Promise.resolve(fullCache.get(key));
+        const pending=api("/v1/papa/albums/"+album.id+"/photos/"+items[i].id).then(blob=>{
+          const url=URL.createObjectURL(blob);fullCache.set(key,url);return url;
+        }).catch(error=>{fullCache.delete(key);throw error;});
+        fullCache.set(key,pending);return pending;
       };
-      const openPhoto=i=>window.papaAlbumViewer?.openPrivate(album.title||"Album",items,loadFull,i);
+      const preload=i=>{if(items.length>1)loadFull((i+1)%items.length).catch(()=>{});};
+      const openPhoto=i=>window.papaAlbumViewer?.openPrivate(album.title||"Album",items,loadFull,i,preload);
       if(!items.length){
         const empty=element("span","Album vide");empty.className="private-empty-album";grid.append(empty);
       }
@@ -80,10 +91,6 @@ async function refresh(){
         }catch{img.alt="Aperçu indisponible";}};
         load();
       }
-      const manage=element("button","Ajouter des photos / commenter");
-      manage.type="button";manage.className="private-manage-album";
-      manage.addEventListener("click",()=>{panel.hidden=false;return selectAlbum(album.id).then(()=>panel.scrollIntoView({behavior:"smooth",block:"start"})).catch(e=>message(e.message));});
-      card.append(manage);
     }catch{detail.textContent="Album momentanément indisponible";}
   }
   message(albums.length?albums.length+" album(s) disponible(s).":"Aucun album privé pour le moment.");
@@ -176,7 +183,7 @@ try{
   const auth=getAuth(initializeApp(firebaseConfig));
   onAuthStateChanged(auth,async current=>{
     user=current;root.hidden=!current;
-    if(!current){galleryUrls.forEach(URL.revokeObjectURL);galleryUrls=[];document.querySelectorAll("#albums .album-card[data-private-id]").forEach(node=>node.remove());}
+    if(!current){clearFullCache();galleryUrls.forEach(URL.revokeObjectURL);galleryUrls=[];document.querySelectorAll("#albums .album-card[data-private-id]").forEach(node=>node.remove());}
     if(!current){clearPhotos();list.replaceChildren();upload.hidden=true;commentForm.hidden=true;message("Pour accéder aux albums partagés sur cet appareil, ouvre Réglages → Mon compte et connecte-toi une première fois.");return;}
     try{await refresh();}catch(error){message(error.message);}
   },()=>message("Connexion Firebase indisponible."));
