@@ -1,0 +1,38 @@
+name: Papa - tests photos et ressources
+on:
+  push:
+    paths:
+      - 'backend/papa-worker/src/**'
+      - 'backend/papa-worker/test/**'
+      - 'version-b/assets/js/**'
+      - 'version-b/souvenirs/**'
+      - '.github/workflows/papa-photo-tests.yml'
+  workflow_dispatch:
+jobs:
+  photo-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tests index miniatures
+        run: node --test backend/papa-worker/test/photo-thumbnail.test.mjs
+      - name: Vérification syntaxe JS
+        run: |
+          node --check backend/papa-worker/src/index.js
+          node --check backend/papa-worker/src/photo-index.js
+          node --check version-b/assets/js/private-albums.js
+          node --check version-b/assets/js/photo-thumbnail.mjs
+      - name: Interdire les images Base64 et Data URI
+        run: |
+          if grep -RniE 'data:image/|;base64,|toDataURL[[:space:]]*\\(' version-b/assets/js version-b/souvenirs backend/papa-worker/src; then
+            echo 'Images Base64 / Data URI interdites'; exit 1
+          fi
+      - name: Contrôler les ressources locales
+        run: |
+          test -f version-b/assets/js/private-albums.js
+          test -f version-b/assets/js/photo-optimize.mjs
+          test -f version-b/assets/js/photo-thumbnail.mjs
+          test -f version-b/assets/css/private-albums.css
+          test -f version-b/assets/js/albums.js
