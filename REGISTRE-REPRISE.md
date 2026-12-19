@@ -550,3 +550,10 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Le dossier Windows local est une archive ZIP sans `.git`; ancienne source `src/index.js` sauvegardée en `src/index.js.avant-diagnostic`; nouveau fichier téléchargé depuis GitHub et syntaxe `node --check` validée.
 - Un premier déploiement a été annulé pour éviter l'écrasement de deux variables Cloudflare par des valeurs obsolètes dans `wrangler.toml`; fichier local corrigé puis déploiement réussi.
 - **Prochaine action :** effectuer un seul nouvel envoi de photo, relever le résultat puis consulter les journaux Worker `papa_photo_upload_failed` si HTTP 503. Le transfert réel reste non validé.
+
+### 2026-12-19 — Cause photo identifiée et correction GitHub non déployée
+- `wrangler tail atc-papa-documents --format pretty` a montré : `papa_photo_upload_failed { code: 'image_metadata_not_allowed', type: 'Error' }` après préflight album réussi.
+- `src/upload.js` appelait `rejectSensitiveMetadata` après les vérifications d'intégrité et avant OAuth/Drive ; cette règle rejetait les métadonnées courantes EXIF/XMP/ICC/IPTC.
+- **Décision utilisateur explicite : conserver intégralement les métadonnées des photos du portail familial.** Commit `e53328f91bc25c67d8cb9bd66f4f88298ebe255d` : retrait de l'import et de l'appel à `rejectSensitiveMetadata` dans `backend/papa-worker/src/upload.js`. Les autres contrôles demeurent.
+- **Non encore déployé** : le Worker Cloudflare tourne toujours sur la version `57961e2d-2085-4331-9c47-64cf40885cde`. Les tests et le transfert réel sont en attente.
+- **Reprise immédiate :** depuis `backend\\papa-worker` du dossier Windows, sauvegarder `src\\upload.js`, télécharger la version GitHub corrigée via `curl.exe -fL https://raw.githubusercontent.com/didoun31770-ui/portail-papa/main/backend/papa-worker/src/upload.js -o src\\upload.js.nouveau`, copier vers `src\\upload.js` après sauvegarde, vérifier `node --check src\\upload.js`, déployer avec `npx wrangler deploy` (vérifier que `PAPA_UPLOAD_ENABLED=true` et le bon dossier Drive restent configurés), puis retester un envoi réel. Ne pas réinitialiser OAuth.
