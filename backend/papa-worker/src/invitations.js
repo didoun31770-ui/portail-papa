@@ -12,7 +12,7 @@ export async function createInvitation(storage, { email, portal, role = "contrib
   await storage.put("invite:" + hash, { email: normalized, portal, role, active: true, expiresAt: expiresAt || null });
   return { status: 201, token: secret };
 }
-export async function redeemInvitation(storage, { token, email, portal, uid }) {
+export async function checkInvitation(storage, { token, email, portal, uid }) {
   if (typeof token !== "string" || !/^[0-9a-f]{64}$/.test(token) || !normalizeEmail(email) ||
       portal !== "papa" || typeof uid !== "string" || uid.length < 1 || uid.length > 128)
     return { status: 400, error: "invalid_request" };
@@ -22,7 +22,8 @@ export async function redeemInvitation(storage, { token, email, portal, uid }) {
   return storage.transaction(async tx => {
     const invitation = await tx.get(key);
     if (!evaluateInvitation({ email, portal, invitation }).allowed) return { status: 403, error: "invitation_invalid" };
-    await tx.put(key, { ...invitation, active: false, redeemedBy: uid, redeemedAt: new Date().toISOString() });
-    return { status: 200, portal, uid, role: "contributor" };
+    // Ne jamais consommer le code avant confirmation du provisionnement Firestore.
+    // Cette fonction est réservée à la phase de préparation : aucun droit n’est attribué ici.
+    return { status: 200, portal, uid, role: "contributor", pendingProvisioning: true };
   });
 }
