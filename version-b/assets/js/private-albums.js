@@ -24,7 +24,7 @@ const comments=document.querySelector("#private-comments");
 const commentForm=document.querySelector("#private-comment-form");
 const commentText=document.querySelector("#private-comment");
 let user=null,albumId=null,photoUrls=[],galleryUrls=[],photoObservers=[];
-const DELETE_ENABLED=false; // Activer uniquement après validation CI et déploiement du Worker.
+const DELETE_ENABLED=true; // Worker déployé le 19/12/2026 ; suppressions confirmées par l'utilisateur.
 const fullCache=new Map();
 function clearFullCache(){for(const value of fullCache.values()){if(typeof value==="string")URL.revokeObjectURL(value);}fullCache.clear();}
 
