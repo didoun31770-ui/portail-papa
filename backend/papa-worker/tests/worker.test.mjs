@@ -172,3 +172,19 @@ test("photo deletion authorization denies nonexistent photo",async()=>{
  const res=await obj.fetch(request("/photos/can-delete","POST",{"content-type":"application/json"},JSON.stringify({albumId,photoId,uid:"owner",role:"contributor"})));
  assert.equal(res.status,404);
 });
+
+test("activation disabled by default even with a token",async()=>{
+ const r=await worker.fetch(request("/v1/papa/activation","POST",{"content-type":"application/json"},JSON.stringify({token:"a".repeat(64)})),{});
+ assert.equal(r.status,503);
+ assert.equal((await r.json()).error,"activation_not_configured");
+});
+test("invitation administration disabled by default",async()=>{
+ const r=await worker.fetch(request("/v1/papa/admin/activation/invitations","POST",{"content-type":"application/json"},"{}"),{});
+ assert.equal(r.status,503);
+});
+test("activation refuses anonymous identity when enabled",async()=>{
+ const r=await worker.fetch(request("/v1/papa/activation","POST",{"content-type":"application/json"},"{}"),{
+   PAPA_ACTIVATION_ENABLED:"true",GOOGLE_SERVICE_ACCOUNT_JSON:"configured",FIREBASE_WEB_API_KEY:"test"
+ });
+ assert.equal(r.status,403);
+});
