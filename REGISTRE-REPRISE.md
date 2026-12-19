@@ -644,3 +644,8 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Prompt de reprise : « Reprends Portail Papa depuis les registres GitHub ; vérifie les changements de galerie unique du 19/12, la CI et le comportement réel sur téléphone avant toute autre évolution. »
 
 - 2026-12-19 : signalement téléphone v1.0.6 : lien « Mon compte » perçu comme texte non cliquable. Correction GitHub `859c8769` : bouton contrasté dans `version-b/parametres.html`, et correction lien bas de page Souvenirs. **Non encore validé sur téléphone** ; version affichée toujours 1.0.6.
+
+### 2026-12-19 — Correction affichage albums Drive v1.0.16 (non validée utilisateur)
+- Captures téléphone : albums Drive visibles mais cartes différentes ; clic sur Retest ouvrait le panneau d'import/commentaires au lieu du diaporama ; miniatures cassées dans le panneau.
+- GitHub : `albums.js` fournit `window.papaAlbumViewer.openPrivate` pour réutiliser le diaporama historique avec récupération authentifiée des images ; `private-albums.js` affiche les photos Drive dans les mêmes `.album-card/.thumbs`, clic photo → diaporama ; gestion import/commentaires séparée sur bouton secondaire ; panneau masqué au repos. `souvenirs/index.html` passe en 1.0.16 ; CSS adapté.
+- Vérification syntaxique JS OK. **Pas encore testé sur appareil ni CI confirmée.** Tester Retest, défilement, vue liste/mosaïque/étendue, import et commentaires ; vérifier absence de régression et disponibilité des miniatures. Ne pas modifier les fichiers Drive.
