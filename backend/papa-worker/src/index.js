@@ -347,7 +347,7 @@ export default {
       }
     }
     const albumRoute = url.pathname === "/v1/papa/albums";
-    const albumDeleteRoute = /^\\/v1\\/papa\\/albums\\/[0-9a-f-]{36}$/i.test(url.pathname) && validId(url.pathname.split("/")[4]);
+    const albumDeleteRoute = photoParts.length === 5 && photoParts[1] === "v1" && photoParts[2] === "papa" && photoParts[3] === "albums" && validId(photoParts[4]);
     const photoParts = url.pathname.split("/");
     const photoListRoute = photoParts.length === 6 && photoParts[1] === "v1" &&
       photoParts[2] === "papa" && photoParts[3] === "albums" &&
