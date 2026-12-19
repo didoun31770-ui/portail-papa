@@ -84,3 +84,11 @@ body{background:var(--bg)}
   body:has(> nav.bottom) > main{padding-bottom:max(155px,calc(125px + env(safe-area-inset-bottom,0px)))!important;scroll-padding-bottom:155px}
   html{scroll-padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 }
+
+/* Bandeau d'identité unifié sur toutes les pages du portail. */
+header.top.wrap{min-height:84px;padding-top:16px;padding-bottom:16px;gap:12px}
+header.top .brand{display:flex;align-items:center;gap:12px;min-width:0;font-size:13px;font-weight:800;letter-spacing:.07em}
+header.top .brand .mark{flex:0 0 44px;width:44px;height:44px}
+header.top .brand small{display:block;font-size:11px;font-weight:400;letter-spacing:0}
+header.top .settings{flex:0 0 auto;white-space:nowrap;font-size:13px;font-weight:600;padding:9px 3px}
+@media(max-width:420px){header.top.wrap{min-height:76px;padding-top:12px;padding-bottom:12px}header.top .brand{gap:9px}}
