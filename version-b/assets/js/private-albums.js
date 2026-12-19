@@ -23,7 +23,7 @@ const photos=document.querySelector("#private-photos");
 const comments=document.querySelector("#private-comments");
 const commentForm=document.querySelector("#private-comment-form");
 const commentText=document.querySelector("#private-comment");
-let user=null,albumId=null,photoUrls=[],photoObservers=[];
+let user=null,albumId=null,photoUrls=[],galleryUrls=[],photoObservers=[];
 const clearPhotos=()=>{photoObservers.forEach(o=>o.disconnect());photoObservers=[];photoUrls.forEach(URL.revokeObjectURL);photoUrls=[];photos.replaceChildren();};
 function message(value){status.textContent=value;}
 function element(tag,text){const node=document.createElement(tag);node.textContent=text;return node;}
@@ -44,6 +44,7 @@ async function api(path,{method="GET",body,mime}={}){
 }
 async function refresh(){
   list.replaceChildren();clearPhotos();comments.replaceChildren();albumId=null;
+  galleryUrls.forEach(URL.revokeObjectURL);galleryUrls=[];
   document.querySelectorAll("#albums .album-card[data-private-id]").forEach(node=>node.remove());
   upload.hidden=true;commentForm.hidden=true;
   const data=await api("/v1/papa/albums");
@@ -64,7 +65,7 @@ async function refresh(){
       if(items.length){
         const first=items[0],base="/v1/papa/albums/"+album.id+"/photos/"+first.id;
         const thumb=await api(first.thumbnailSize?base+"/thumbnail":base);
-        const url=URL.createObjectURL(thumb);photoUrls.push(url);
+        const url=URL.createObjectURL(thumb);galleryUrls.push(url);
         const img=document.createElement("img");img.src=url;img.alt="Aperçu de "+(album.title||"l’album");
         open.replaceChildren(img);
       }
@@ -159,7 +160,7 @@ try{
   const auth=getAuth(initializeApp(firebaseConfig));
   onAuthStateChanged(auth,async current=>{
     user=current;root.hidden=!current;
-    if(!current){document.querySelectorAll("#albums .album-card[data-private-id]").forEach(node=>node.remove());}
+    if(!current){galleryUrls.forEach(URL.revokeObjectURL);galleryUrls=[];document.querySelectorAll("#albums .album-card[data-private-id]").forEach(node=>node.remove());}
     if(!current){clearPhotos();list.replaceChildren();upload.hidden=true;commentForm.hidden=true;message("Pour accéder aux albums partagés sur cet appareil, ouvre Réglages → Mon compte et connecte-toi une première fois.");return;}
     try{await refresh();}catch(error){message(error.message);}
   },()=>message("Connexion Firebase indisponible."));
