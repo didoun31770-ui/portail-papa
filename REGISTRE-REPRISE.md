@@ -708,3 +708,10 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - JS commit `c1def57` : la boucle de rendu des cartes limite à une photo ; le visualiseur garde l'ensemble `items` et sa navigation. Le panneau de gestion de l'album expose des commandes textuelles de suppression photo par photo, indépendamment de la couverture.
 - CSS commit `9881a1b` : commandes photo dans panneau de gestion. Page Souvenirs commit `0694aca` : cache-busting JS/CSS `1.0.19` pour smartphone.
 - Pas de test visuel réel encore confirmé ; aucune donnée supprimée. Les albums historiques restent inchangés.
+
+### 2026-12-19 — Confirmation suppression personnalisée
+- Utilisateur confirme : corbeilles visibles sur smartphone et PC ; suppression d'un album test réussie. La boîte `window.confirm` native est jugée disgracieuse.
+- `photo-messages.js` commit `ba20497` : nouvelle API asynchrone `PapaPhotoMessages.confirmDelete` (dialog natif HTML stylisé, boutons Annuler/Supprimer, fermeture clavier, réponse booléenne).
+- `private-albums.js` commit `f148238` : remplacement des trois confirmations natives (album, photo sur carte, photo depuis gestion) par `await PapaPhotoMessages.confirmDelete`.
+- `photo-messages.css` commit `b64bafe` : charte du portail, SVG externe corbeille, adaptation mobile ; `souvenirs/index.html` commit `2184c25` : versions des assets actualisées.
+- À confirmer sur téléphone : affichage de la nouvelle fenêtre, annulation sans suppression, validation effective. Aucun test visuel utilisateur effectué à ce stade.
