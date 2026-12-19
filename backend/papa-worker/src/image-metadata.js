@@ -17,8 +17,7 @@ export function hasEmbeddedMetadata(bytes,mime){
       if(i+1>=bytes.length)return true;
       const length=be16(bytes,i);
       if(length<2||i+length>bytes.length)return true;
-      // APP1/APP2/APP13: EXIF, XMP, ICC/IPTC ; COM: commentaires.
-      if([0xe1,0xe2,0xed,0xfe].includes(marker))return true;
+      // APP2 ICC_PROFILE est un profil colorimétrique standard que certains\n      // navigateurs ajoutent lors de canvas.toBlob ; il ne contient pas de GPS/EXIF.\n      // Les autres APP2, APP1 (EXIF/XMP), APP13 (IPTC) et COM sont refusés.\n      if(marker===0xe2){\n        const signature="ICC_PROFILE\u0000";\n        const icc=length>=16&&[...signature].every((c,j)=>bytes[i+2+j]===c.charCodeAt(0));\n        if(!icc)return true;\n      }\n      if([0xe1,0xed,0xfe].includes(marker))return true;
       i+=length;
     }
     return false;
