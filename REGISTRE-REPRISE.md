@@ -812,3 +812,9 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Piste prioritaire : préflight CORS de la requête `PATCH` vers `atc-papa-documents.wispy-dust-cc1c.workers.dev` (méthode et en-têtes `Authorization, Content-Type`), ou incident réseau. Hypothèse non confirmée.
 - Code du Worker non trouvé dans les chemins GitHub courants du dépôt `portail-papa` ; tentative d'accès réseau au Worker impossible dans cet environnement (DNS indisponible). Aucun déploiement Worker effectué.
 - Reprise : localiser le dépôt ou le fichier source du Worker, contrôler `OPTIONS`, `Access-Control-Allow-Methods` et la route PATCH, corriger si nécessaire, déployer et faire retester Retest.
+
+### Correctif du 19/12/2026 — Origine de « Failed to fetch » retrouvée
+- Source du Worker localisée dans le même dépôt : `backend/papa-worker/src/index.js`.
+- Cause prouvée par inspection : les deux réponses CORS annonçaient `GET, POST, DELETE, OPTIONS` sans `PATCH`, alors que la route `PATCH /v1/papa/albums/:id` existe. Le préflight navigateur refuse donc la sélection de couverture.
+- Correctif GitHub : `PATCH` ajouté aux deux listes CORS, commit `ac9e89e`. Test de régression ajouté, commit `ced13fa`.
+- **Important :** code publié dans GitHub uniquement. Aucun déploiement Cloudflare ni test utilisateur post-correctif encore réalisé. Reprendre par tests puis déploiement Worker avec configuration existante, sans reconfigurer OAuth ou Drive ; ensuite vérifier Retest et persistance de la couverture.
