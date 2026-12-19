@@ -82,19 +82,20 @@ function openPhotoUploadDialog(targetId,albumTitle){
   const cancel=element("button","Annuler");cancel.type="button";
   const send=element("button","Ajouter les photos");send.type="button";send.className="primary";send.disabled=true;
   actions.append(cancel,send);dialog.append(heading,body,actions);document.body.append(dialog);
-  let busy=false;
+  let busy=false,completed=false;
   const close=()=>{if(!busy)dialog.close();};
   cancel.addEventListener("click",close);
   dialog.addEventListener("cancel",e=>{if(busy)e.preventDefault()});
   dialog.addEventListener("close",()=>dialog.remove(),{once:true});
   send.addEventListener("click",async()=>{
+    if(completed){dialog.close();return;}
     const selected=[...picker.files];if(!selected.length||busy)return;
     for(const image of selected){const issue=photoIssue(image,"optimized");if(issue){state.hidden=false;state.textContent=issue;state.dataset.state="error";return;}}
     busy=true;picker.disabled=true;send.disabled=true;cancel.hidden=true;selection.hidden=true;bar.hidden=false;state.hidden=false;state.dataset.state="working";
     try{
       await uploadSelectedPhotos(targetId,selected,(text,percent)=>{state.textContent=text;if(percent!==undefined)bar.value=percent;else bar.removeAttribute("value");});
       state.dataset.state="success";state.textContent=selected.length+" photographie(s) ajoutée(s) à l’album.";
-      bar.hidden=true;heading.textContent="Photos enregistrées";send.textContent="Terminer";send.disabled=false;send.onclick=()=>dialog.close();
+      bar.hidden=true;heading.textContent="Photos enregistrées";send.textContent="Terminer";completed=true;send.disabled=false;
     }catch(error){
       state.dataset.state="error";state.textContent="Transfert non confirmé : "+error.message;
       bar.hidden=true;picker.disabled=false;cancel.hidden=false;send.disabled=false;
