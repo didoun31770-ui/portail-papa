@@ -474,3 +474,5 @@
 - [ ] **PAPA-NAV-016 — VALIDATION** : vérifier sur smartphone que la dernière rubrique Réglages et le dernier album Souvenirs restent entièrement visibles au défilement maximum, sans être cachés par la barre fixe ; test PWA et Chrome, commits `e5d15a2`, `a56a85a`.
 
 - [ ] **PAPA-SLIDE-017 — VALIDATION** : diaporama Retest, passer image 16:9 puis photo portrait et retour, vérifier adaptation du cadre et absence de recadrage sur mobile et PC ; commits `c359bb3`, `17924cf`.
+
+- [ ] **PAPA-HEADER-018 — VALIDATION** : contrôler en-tête homogène (taille, version 1.0.23, lien ⚙ Réglages) sur Accueil, Carburants, Venir, Actualités, Souvenirs, Réglages, Mon compte, et inventorier les pages secondaires ; commits `f4ede34`, `15765dd`. Vérification smartphone requise.
