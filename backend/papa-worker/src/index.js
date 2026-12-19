@@ -128,6 +128,37 @@ export class PapaAlbums {
       });
       return album ? json(201, { album }, false) : json(409, { error: "quota" }, false);
     }
+    if (action === "/albums/delete" && request.method === "POST") {
+      const {albumId,uid,role}=await request.json();
+      if(!validId(albumId))return json(400,{error:"invalid_id"},false);
+      const result=await this.state.storage.transaction(async tx=>{
+        const albums=await tx.get("albums")||[];
+        const album=albums.find(a=>a.id===albumId);
+        if(!album)return {status:404,error:"album_not_found"};
+        if(album.creatorUid!==uid&&role!=="superadmin")return {status:403,error:"not_authorized"};
+        const photos=await tx.get("photos:"+albumId)||[];
+        if(photos.length)return {status:409,error:"album_not_empty"};
+        await tx.put("albums",albums.filter(a=>a.id!==albumId));
+        await tx.delete("comments:"+albumId);
+        await tx.delete("photos:"+albumId);
+        return {status:200,deleted:true};
+      });
+      return json(result.status,result.deleted?{deleted:true}:{error:result.error},false);
+    }
+    if (action === "/photos/delete-index" && request.method === "POST") {
+      const {albumId,photoId,uid,role}=await request.json();
+      if(!validId(albumId)||!validId(photoId))return json(400,{error:"invalid_id"},false);
+      const result=await this.state.storage.transaction(async tx=>{
+        const key="photos:"+albumId;
+        const photos=await tx.get(key)||[];
+        const photo=photos.find(p=>p.id===photoId);
+        if(!photo)return {status:404,error:"photo_not_found"};
+        if(photo.uploaderUid!==uid&&role!=="superadmin")return {status:403,error:"not_authorized"};
+        await tx.put(key,photos.filter(p=>p.id!==photoId));
+        return {status:200,deleted:true};
+      });
+      return json(result.status,result.deleted?{deleted:true}:{error:result.error},false);
+    }
     if (action === "/reconciliation/enqueue" && request.method === "POST") {
       const result = await enqueueOrphan(this.state.storage, await request.json());
       return json(result.status, result.status < 300 ? { entry: result.entry, duplicate: result.duplicate || false } : { error: result.error }, false);
@@ -316,6 +347,7 @@ export default {
       }
     }
     const albumRoute = url.pathname === "/v1/papa/albums";
+    const albumDeleteRoute = /^\\/v1\\/papa\\/albums\\/[0-9a-f-]{36}$/i.test(url.pathname) && validId(url.pathname.split("/")[4]);
     const photoParts = url.pathname.split("/");
     const photoListRoute = photoParts.length === 6 && photoParts[1] === "v1" &&
       photoParts[2] === "papa" && photoParts[3] === "albums" &&
@@ -334,9 +366,10 @@ export default {
       commentParts[3] === "albums" && validId(commentParts[4]) &&
       commentParts[5] === "comments" &&
       (commentParts.length === 6 || validId(commentParts[6]));
-    if (!albumRoute && !commentRoute && !photoListRoute && !privatePhotoRoute && !thumbnailRoute) return json(404, { error: "not_found" }, cors ? origin : null);
+    if (!albumRoute && !albumDeleteRoute && !commentRoute && !photoListRoute && !privatePhotoRoute && !thumbnailRoute) return json(404, { error: "not_found" }, cors ? origin : null);
     if (thumbnailRoute && !["GET","POST"].includes(request.method)) return json(405,{error:"method_denied"},cors ? origin : null);
-    if (privatePhotoRoute && request.method !== "GET") return json(405,{error:"method_denied"},cors ? origin : null);
+    if (albumDeleteRoute && request.method !== "DELETE") return json(405,{error:"method_denied"},cors ? origin : null);
+    if (privatePhotoRoute && !["GET","DELETE"].includes(request.method)) return json(405,{error:"method_denied"},cors ? origin : null);
     if (photoListRoute && !["GET", "POST"].includes(request.method)) return json(405, { error: "method_denied" }, cors ? origin : null);
     if (albumRoute && !["GET", "POST"].includes(request.method)) return json(405, { error: "method_denied" }, cors ? origin : null);
     if (commentRoute && !["GET", "POST", "DELETE"].includes(request.method)) return json(405, { error: "method_denied" }, cors ? origin : null);
@@ -402,6 +435,31 @@ export default {
         }
         return json(attached.status,{error:"thumbnail_attach_failed"},cors?origin:null);
       }catch{return json(503,{error:"thumbnail_upload_unavailable"},cors?origin:null);}
+    }
+    if(albumDeleteRoute){
+      const albumId=url.pathname.split("/")[4];
+      const photosResponse=await store.fetch("https://internal/photos/list",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({albumId})});
+      if(!photosResponse.ok)return json(photosResponse.status,await photosResponse.json(),cors?origin:null);
+      const data=await photosResponse.json();
+      if(data.photos?.length)return json(409,{error:"album_not_empty",count:data.photos.length},cors?origin:null);
+      const result=await store.fetch("https://internal/albums/delete",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({albumId,uid:identity.uid,role:identity.role})});
+      return json(result.status,await result.json(),cors?origin:null);
+    }
+    if(privatePhotoRoute&&request.method==="DELETE"){
+      const albumId=photoParts[4],photoId=photoParts[6];
+      const ref=await store.fetch("https://internal/photos/read-reference",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({albumId,photoId})});
+      if(!ref.ok)return json(404,{error:"photo_not_found"},cors?origin:null);
+      const record=await ref.json();
+      if(record.uploaderUid!==identity.uid&&identity.role!=="superadmin")return json(403,{error:"not_authorized"},cors?origin:null);
+      try{
+        const {accessToken}=await refreshPapaDriveAccessToken(env);
+        for(const fileId of [record.fileId,record.thumbnailFileId].filter(Boolean)){
+          try{await deletePrivatePhoto({rootFolderId:env.PAPA_DRIVE_ROOT_FOLDER_ID,accessToken,fileId});}
+          catch(error){if(error?.message!=="drive_delete_metadata_failed_404")throw error;}
+        }
+      }catch{return json(503,{error:"photo_delete_drive_unavailable_retry"},cors?origin:null);}
+      const result=await store.fetch("https://internal/photos/delete-index",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({albumId,photoId,uid:identity.uid,role:identity.role})});
+      return json(result.status,await result.json(),cors?origin:null);
     }
     if (privatePhotoRoute) {
       try {
