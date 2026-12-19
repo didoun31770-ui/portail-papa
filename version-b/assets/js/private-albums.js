@@ -20,8 +20,8 @@ const photos=document.querySelector("#private-photos");
 const comments=document.querySelector("#private-comments");
 const commentForm=document.querySelector("#private-comment-form");
 const commentText=document.querySelector("#private-comment");
-let user=null,albumId=null,photoUrls=[];
-const clearPhotos=()=>{photoUrls.forEach(URL.revokeObjectURL);photoUrls=[];photos.replaceChildren();};
+let user=null,albumId=null,photoUrls=[],photoObservers=[];
+const clearPhotos=()=>{photoObservers.forEach(o=>o.disconnect());photoObservers=[];photoUrls.forEach(URL.revokeObjectURL);photoUrls=[];photos.replaceChildren();};
 function message(value){status.textContent=value;}
 function element(tag,text){const node=document.createElement(tag);node.textContent=text;return node;}
 async function api(path,{method="GET",body,mime}={}){
@@ -65,14 +65,19 @@ async function selectAlbum(id){
     const base="/v1/papa/albums/"+id+"/photos/"+item.id;
     const thumbPath=item.thumbnailSize?base+"/thumbnail":base;
     // Les anciennes photos n'ont pas de miniature : compatibilité préservée.
-    const observer=new IntersectionObserver(async entries=>{
-      if(!entries.some(entry=>entry.isIntersecting))return;
-      observer.disconnect();
+    const loadThumbnail=async()=>{
+
       try{const blob=await api(thumbPath);const url=URL.createObjectURL(blob);
         photoUrls.push(url);img.src=url;
       }catch{img.alt="Photographie momentanément indisponible";}
-    },{rootMargin:"160px"});
-    observer.observe(button);
+    };
+    if(typeof IntersectionObserver==="function"){
+      const observer=new IntersectionObserver(entries=>{
+        if(!entries.some(entry=>entry.isIntersecting))return;
+        observer.disconnect();loadThumbnail();
+      },{rootMargin:"160px"});
+      photoObservers.push(observer);observer.observe(button);
+    }else loadThumbnail();
     button.addEventListener("click",async()=>{
       try{
         message("Chargement de la photographie…");
