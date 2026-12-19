@@ -8,7 +8,7 @@ const albumAction=document.querySelector(".album-actions button");
 const createPanel=document.querySelector("#private-create");
 const panel=document.querySelector("#private-souvenirs-section");
 if(albumAction)albumAction.addEventListener("click",()=>{
-  if(root.hidden){panel.hidden=false;panel.scrollIntoView({behavior:"smooth",block:"start"});document.querySelector("#private-status").focus();return;}
+  if(root.hidden){window.location.href="../parametres.html";return;}
   openCreateAlbumDialog();
 });
 const status=document.querySelector("#private-status");
@@ -113,6 +113,30 @@ function openPhotoUploadDialog(targetId,albumTitle){
   const bar=document.createElement("progress");bar.max=100;bar.value=0;bar.hidden=true;
   picker.addEventListener("change",()=>{const n=picker.files.length;selection.textContent=n?n+" photographie(s) sélectionnée(s)":"Aucun fichier sélectionné";send.disabled=!n;});
   body.append(subtitle,label,picker,selection,state,bar);
+  const manageHeading=element("p","Photographies existantes");manageHeading.className="papa-upload-manage-title";
+  const manageList=document.createElement("div");manageList.className="papa-upload-manage-list";
+  const showManage=async()=>{
+    manageList.replaceChildren();
+    try{
+      const data=await api("/v1/papa/albums/"+targetId+"/photos");
+      const items=Array.isArray(data)?data:data.photos||[];
+      manageHeading.hidden=!items.length;
+      for(let i=0;i<items.length;i++){
+        const item=items[i],row=document.createElement("div");row.className="papa-upload-manage-row";
+        row.append(element("span","Photo "+(i+1)));
+        const remove=element("button","Supprimer");remove.type="button";
+        remove.addEventListener("click",async()=>{
+          if(!await window.PapaPhotoMessages.confirmDelete({title:"Supprimer cette photo ?",message:"La photo "+(i+1)+" sera supprimée définitivement."}))return;
+          remove.disabled=true;
+          try{await api("/v1/papa/albums/"+targetId+"/photos/"+item.id,{method:"DELETE"});await refresh();await showManage();message("Photographie supprimée.");}
+          catch(error){remove.disabled=false;message("Suppression non confirmée : "+error.message);}
+        });
+        row.append(remove);manageList.append(row);
+      }
+    }catch{manageHeading.hidden=true;}
+  };
+  body.append(manageHeading,manageList);
+  showManage();
   const actions=document.createElement("div");actions.className="papa-message-actions";
   const cancel=element("button","Annuler");cancel.type="button";
   const send=element("button","Ajouter les photos");send.type="button";send.className="primary";send.disabled=true;
@@ -126,14 +150,14 @@ function openPhotoUploadDialog(targetId,albumTitle){
     if(completed){dialog.close();return;}
     const selected=[...picker.files];if(!selected.length||busy)return;
     for(const image of selected){const issue=photoIssue(image,"optimized");if(issue){state.hidden=false;state.textContent=issue;state.dataset.state="error";return;}}
-    busy=true;picker.disabled=true;send.disabled=true;cancel.hidden=true;selection.hidden=true;bar.hidden=false;state.hidden=false;state.dataset.state="working";
+    busy=true;picker.disabled=true;send.disabled=true;cancel.hidden=true;selection.hidden=true;manageHeading.hidden=true;manageList.hidden=true;bar.hidden=false;state.hidden=false;state.dataset.state="working";
     try{
       await uploadSelectedPhotos(targetId,selected,(text,percent)=>{state.textContent=text;if(percent!==undefined)bar.value=percent;else bar.removeAttribute("value");});
       state.dataset.state="success";state.textContent=selected.length+" photographie(s) ajoutée(s) à l’album.";
       bar.hidden=true;heading.textContent="Photos enregistrées";send.textContent="Terminer";completed=true;send.disabled=false;
     }catch(error){
       state.dataset.state="error";state.textContent="Transfert non confirmé : "+error.message;
-      bar.hidden=true;picker.disabled=false;cancel.hidden=false;send.disabled=false;
+      bar.hidden=true;picker.disabled=false;cancel.hidden=false;send.disabled=false;manageList.hidden=false;await showManage();
       // Une photo peut avoir été ajoutée avant l'erreur : actualiser la liste.
       await refresh().catch(()=>{});
     }finally{busy=false;}
