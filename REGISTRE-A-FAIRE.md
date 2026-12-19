@@ -462,3 +462,5 @@
 - [ ] **PAPA-DELETE-010 — MOBILE** : vérifier après publication Pages du commit `1f2485c` les corbeilles Chrome smartphone sur `/version-b/souvenirs/index.html?maj=19122026b` ; si absentes, diagnostiquer CSS/JS ou cache PWA. Aucun contenu supprimé.
 
 - [ ] **PAPA-ALBUM-011 — VALIDATION VISUELLE** : après publication `0694aca`, vérifier sur mobile et PC une seule couverture par album privé dans mosaïque et liste ; ouverture couverture doit donner accès à toutes les photos ; gestion via bouton + doit afficher suppression photo par photo ; corbeilles album visibles. Pas de suppression de données sans confirmation.
+
+- [ ] **PAPA-DIALOG-012 — TEST** : vérifier sur mobile et PC la nouvelle confirmation de suppression, boutons Annuler/Supprimer, fermeture clavier, suppression effective ; mise à jour fichiers commit `2184c25`. Le test réel de suppression d'album avec boîte native avait réussi.
