@@ -46,6 +46,64 @@ async function api(path,{method="GET",body,mime}={}){
   return response.status===204?null:response.headers.get("content-type")?.startsWith("image/")
     ?response.blob():response.json();
 }
+
+async function uploadSelectedPhotos(targetId,selected,progress=()=>{}){
+  for(const image of selected){const issue=photoIssue(image,"optimized");if(issue)throw Error(issue);}
+  for(let i=0;i<selected.length;i++){
+    progress("Optimisation de la photo "+(i+1)+"/"+selected.length+"…");
+    const normalized=await optimizePhoto(selected[i]);
+    progress("Création de la miniature "+(i+1)+"/"+selected.length+"…");
+    const thumbnail=await makePhotoThumbnail(normalized);
+    progress("Envoi de la photo "+(i+1)+"/"+selected.length+"…");
+    const result=await api("/v1/papa/albums/"+targetId+"/photos",{method:"POST",body:normalized,mime:"image/jpeg"});
+    const photoId=result?.photo?.id;
+    if(!photoId)throw Error("Photo transférée, mais identifiant non confirmé.");
+    progress("Enregistrement de la miniature "+(i+1)+"/"+selected.length+"…");
+    try{await api("/v1/papa/albums/"+targetId+"/photos/"+photoId+"/thumbnail",{method:"POST",body:thumbnail,mime:"image/jpeg"});}
+    catch(error){throw Error("Photo enregistrée, mais miniature non confirmée : "+error.message);}
+    progress((i+1)+" photo(s) sur "+selected.length+" enregistrée(s).",(i+1)/selected.length*100);
+  }
+  await refresh();
+  message(selected.length+" photographie(s) enregistrée(s).");
+}
+function openPhotoUploadDialog(targetId,albumTitle){
+  const dialog=document.createElement("dialog");dialog.className="papa-message papa-upload-dialog";dialog.dataset.operation="upload";
+  const heading=element("h2","Ajouter des photos");
+  const body=document.createElement("div");body.className="papa-message-body";
+  const subtitle=element("p","Album : "+(albumTitle||"Album"));
+  const label=element("label","Choisir des photographies");label.htmlFor="papa-upload-choice";
+  const picker=document.createElement("input");picker.type="file";picker.id="papa-upload-choice";picker.accept="image/jpeg,image/png,image/webp";picker.multiple=true;
+  const selection=element("p","Aucun fichier sélectionné");selection.className="papa-upload-selection";
+  const state=element("p","");state.setAttribute("role","status");state.setAttribute("aria-live","polite");state.hidden=true;
+  const bar=document.createElement("progress");bar.max=100;bar.value=0;bar.hidden=true;
+  picker.addEventListener("change",()=>{const n=picker.files.length;selection.textContent=n?n+" photographie(s) sélectionnée(s)":"Aucun fichier sélectionné";send.disabled=!n;});
+  body.append(subtitle,label,picker,selection,state,bar);
+  const actions=document.createElement("div");actions.className="papa-message-actions";
+  const cancel=element("button","Annuler");cancel.type="button";
+  const send=element("button","Ajouter les photos");send.type="button";send.className="primary";send.disabled=true;
+  actions.append(cancel,send);dialog.append(heading,body,actions);document.body.append(dialog);
+  let busy=false;
+  const close=()=>{if(!busy)dialog.close();};
+  cancel.addEventListener("click",close);
+  dialog.addEventListener("cancel",e=>{if(busy)e.preventDefault()});
+  dialog.addEventListener("close",()=>dialog.remove(),{once:true});
+  send.addEventListener("click",async()=>{
+    const selected=[...picker.files];if(!selected.length||busy)return;
+    for(const image of selected){const issue=photoIssue(image,"optimized");if(issue){state.hidden=false;state.textContent=issue;state.dataset.state="error";return;}}
+    busy=true;picker.disabled=true;send.disabled=true;cancel.hidden=true;selection.hidden=true;bar.hidden=false;state.hidden=false;state.dataset.state="working";
+    try{
+      await uploadSelectedPhotos(targetId,selected,(text,percent)=>{state.textContent=text;if(percent!==undefined)bar.value=percent;else bar.removeAttribute("value");});
+      state.dataset.state="success";state.textContent=selected.length+" photographie(s) ajoutée(s) à l’album.";
+      bar.hidden=true;heading.textContent="Photos enregistrées";send.textContent="Terminer";send.disabled=false;send.onclick=()=>dialog.close();
+    }catch(error){
+      state.dataset.state="error";state.textContent="Transfert non confirmé : "+error.message;
+      bar.hidden=true;picker.disabled=false;cancel.hidden=false;send.disabled=false;
+      // Une photo peut avoir été ajoutée avant l'erreur : actualiser la liste.
+      await refresh().catch(()=>{});
+    }finally{busy=false;}
+  });
+  dialog.showModal();
+}
 async function refresh(){
   list.replaceChildren();clearPhotos();comments.replaceChildren();albumId=null;
   clearFullCache();galleryUrls.forEach(URL.revokeObjectURL);galleryUrls=[];
@@ -57,7 +115,7 @@ async function refresh(){
     const card=document.createElement("section");card.className="album-card";card.dataset.privateId=album.id;
     const heading=element("h2",album.title||"Album");
     const manage=document.createElement("button");manage.type="button";manage.className="private-manage-album";manage.textContent="＋";manage.title="Ajouter des photos et commenter";manage.setAttribute("aria-label","Ajouter des photos ou commenter l’album "+(album.title||""));
-    manage.addEventListener("click",()=>{panel.hidden=false;return selectAlbum(album.id).then(()=>panel.scrollIntoView({behavior:"smooth",block:"start"})).catch(e=>message(e.message));});
+    manage.addEventListener("click",()=>openPhotoUploadDialog(album.id,album.title));
     const headingRow=document.createElement("div");headingRow.className="private-album-heading";headingRow.append(heading,manage);
     const detail=element("p","Chargement des photographies…");
     const grid=document.createElement("div");grid.className="thumbs";
@@ -190,27 +248,10 @@ form.addEventListener("submit",async event=>{
   }catch(error){message(error.message);}
 });
 upload.addEventListener("submit",async event=>{
-  event.preventDefault();
-  if(!albumId||!file.files.length)return;
-  const selected=[...file.files];
-  for(const image of selected){const issue=photoIssue(image,"optimized");if(issue){message(issue);return;}}
-  const button=upload.querySelector("button");button.disabled=true;message("Optimisation puis transfert en cours…");
-  try{for(const image of selected){const normalized=await optimizePhoto(image);
-    const thumbnail=await makePhotoThumbnail(normalized);
-    const result=await api("/v1/papa/albums/"+albumId+"/photos",{method:"POST",body:normalized,mime:"image/jpeg"});
-    const photoId=result?.photo?.id;
-    if(!photoId)throw Error("Photo transférée, mais confirmation d’identifiant absente.");
-    try{
-      await api("/v1/papa/albums/"+albumId+"/photos/"+photoId+"/thumbnail",{
-        method:"POST",body:thumbnail,mime:"image/jpeg"
-      });
-    }catch(error){
-      file.value="";await selectAlbum(albumId);
-      throw Error("Photo enregistrée, mais miniature non confirmée : "+error.message);
-    }
-    }
-    file.value="";const currentId=albumId;await refresh();await selectAlbum(currentId);message(selected.length+" photographie(s) et miniature(s) enregistrées.");
-  }catch(error){message("Transfert non confirmé : "+error.message);}
+  event.preventDefault();if(!albumId||!file.files.length)return;
+  const button=upload.querySelector("button");button.disabled=true;
+  try{await uploadSelectedPhotos(albumId,[...file.files],text=>message(text));file.value="";}
+  catch(error){message("Transfert non confirmé : "+error.message);}
   finally{button.disabled=false;}
 });
 commentForm.addEventListener("submit",async event=>{
