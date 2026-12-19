@@ -26,7 +26,7 @@ test("preflight only approved origin", async () => {
   const r = await worker.fetch(request("/v1/papa/albums", "OPTIONS", { origin }), {});
   assert.equal(r.status, 204);
   assert.equal(r.headers.get("access-control-allow-origin"), origin);
-  assert.match(r.headers.get("access-control-allow-methods"), /(?:^|,\\s*)PATCH(?:,|$)/);
+  assert.match(r.headers.get("access-control-allow-methods"), /(?:^|,\s*)PATCH(?:,|$)/);
 });
 
 test("missing Durable Object fails closed", async () => {
