@@ -486,3 +486,9 @@
 - [ ] **PAPA-COVER-019** : en attente du déploiement Worker Cloudflare, puis activation de la sélection de couverture et test complet. Corrigé incident syntaxique de drapeau `DELETE_ENABLED` commit `9a3222c` ; vérifier fonctionnement suppression existante.
 
 - [ ] **PAPA-COVER-019 — VALIDATION** : Worker version `80396ea6-6307-4b00-9716-cdf025b16d28` déployé ; frontend choix couverture activé commits `12663e9`, `549c471`. Vérifier sélection photo 2, affichage mosaïque/liste, persistance après réouverture et droits.
+
+### PAPA-COVER-022 — Miniatures pour choisir la couverture (19/12/2026)
+- **Priorité :** moyenne — **Statut :** code publié, validation utilisateur en attente.
+- Remplacement de la liste « Photo 1 / Photo 2 » par des lignes avec aperçus miniatures dans la fenêtre de gestion d'album ; boutons de couverture et suppression conservés.
+- Fichiers : `version-b/assets/js/private-albums.js`, `version-b/assets/css/private-albums.css`, `version-b/souvenirs/index.html` (versions cache 1.0.25 / 1.0.20).
+- Contrôles statiques effectués : chargement authentifié des miniatures, révocation des URL temporaires, aucune image Base64/Data URI ajoutée. **Test réel sur mobile et confirmation utilisateur restant à effectuer.**
