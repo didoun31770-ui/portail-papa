@@ -806,3 +806,9 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Analyse : la réponse succès/échec était affichée dans le statut de la page, masqué par la fenêtre modale. Correctif commité : retour dans la fenêtre, état d'attente et erreur explicite ; nettoyage de fermeture de la fenêtre de création corrigé.
 - Versions frontend : `private-albums.js?v=1.0.26`, `private-albums.css?v=1.0.21`.
 - **Reste à valider** : résultat réel du PATCH, persistance de la couverture et affichage dans les deux vues ; demander à l'utilisateur le texte affiché après clic.
+
+### Diagnostic du 19/12/2026 — Échec réel de sélection de couverture
+- L'utilisateur obtient « Choix non enregistré : Failed to fetch » en cliquant sur « Choisir comme couverture ». Le clic et le message d'erreur sont donc fonctionnels ; **sauvegarde non validée**.
+- Piste prioritaire : préflight CORS de la requête `PATCH` vers `atc-papa-documents.wispy-dust-cc1c.workers.dev` (méthode et en-têtes `Authorization, Content-Type`), ou incident réseau. Hypothèse non confirmée.
+- Code du Worker non trouvé dans les chemins GitHub courants du dépôt `portail-papa` ; tentative d'accès réseau au Worker impossible dans cet environnement (DNS indisponible). Aucun déploiement Worker effectué.
+- Reprise : localiser le dépôt ou le fichier source du Worker, contrôler `OPTIONS`, `Access-Control-Allow-Methods` et la route PATCH, corriger si nécessaire, déployer et faire retester Retest.
