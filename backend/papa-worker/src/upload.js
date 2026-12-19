@@ -1,3 +1,4 @@
+import {hasEmbeddedMetadata} from "./image-metadata.js";
 import { validateJpegHeaders } from "./jpeg-integrity.js";
 import { validateWebpContainer } from "./webp-integrity.js";
 import { validatePngChunks } from "./png-integrity.js";
@@ -33,6 +34,7 @@ export async function preparePrivatePhotoUpload({
     const integrity = validateWebpContainer(bytes);
     if (!integrity.ok) throw new Error(integrity.error);
   }
+  if(hasEmbeddedMetadata(bytes,validation.mime))throw new Error("embedded_metadata_not_allowed");
   if (!env || typeof env.PAPA_DRIVE_ROOT_FOLDER_ID !== "string")
     throw new Error("missing_papa_folder");
   const name = intentId + "." + EXT[validation.mime];
