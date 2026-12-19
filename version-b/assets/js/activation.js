@@ -56,23 +56,26 @@ function firebaseError(error){
 form.addEventListener("submit",async event=>{
  event.preventDefault();
  if(busy)return;
- if(!email.validity.valid||password.value.length<12||password.value!==confirmPassword.value||!/^[0-9a-f]{64}$/i.test(invite.value.trim())){
-   message("Vérifie l'adresse e-mail, les deux mots de passe et le code d'invitation.");return;
- }
+ const address=email.value.trim();
+ const code=invite.value.trim();
+ if(!address||!email.checkValidity()||address!==email.value){message("Adresse e-mail invalide ou contenant des espaces. Vérifie ce champ.");email.focus();return;}
+ if(password.value.length<12){message("Le mot de passe doit comporter au moins 12 caractères (actuellement "+password.value.length+").");password.focus();return;}
+ if(password.value!==confirmPassword.value){message("Les deux mots de passe ne sont pas identiques.");confirmPassword.focus();return;}
+ if(!/^[0-9a-f]{64}$/i.test(code)){message("Code d'invitation invalide : il doit contenir exactement 64 caractères (actuellement "+code.length+"). Ouvre à nouveau le lien personnel d'invitation.");invite.focus();return;}
  setBusy(true);message("Vérification de l'invitation…");
- const address=email.value.trim().toLowerCase(),code=invite.value.trim().toLowerCase();
+ const normalizedAddress=address.toLowerCase(),normalizedCode=code.toLowerCase();
  try{
-   const preflight=await request("/activation/preflight",{email:address,token:code});
+   const preflight=await request("/activation/preflight",{email:normalizedAddress,token:normalizedCode});
    if(!preflight.ok){
      message(preflight.status===503?"Les inscriptions ne sont pas encore ouvertes. Réessaie plus tard.":"Invitation non reconnue ou expirée. Contacte l'administrateur.");return;
    }
    let user;
-   try{user=(await createUserWithEmailAndPassword(auth,address,password.value)).user;}
+   try{user=(await createUserWithEmailAndPassword(auth,normalizedAddress,password.value)).user;}
    catch(error){
      if(error?.code!=="auth/email-already-in-use")throw error;
      user=(await signInWithEmailAndPassword(auth,address,password.value)).user;
    }
-   setPending({email:address,token:code,uid:user.uid});
+   setPending({email:normalizedAddress,token:normalizedCode,uid:user.uid});
    password.value="";confirmPassword.value="";invite.value="";
    showPending();
    if(!user.emailVerified){
