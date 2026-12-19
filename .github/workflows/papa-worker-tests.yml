@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'backend/papa-worker/**'
+      - 'version-b/activer.html'
+      - 'version-b/assets/js/activation.js'
       - '.github/workflows/papa-worker-tests.yml'
   workflow_dispatch:
 jobs:
@@ -15,10 +17,18 @@ jobs:
           node-version: '22'
       - name: Syntax
         run: node --check backend/papa-worker/src/index.js
+      - name: Syntax activation navigateur
+        run: node --check version-b/assets/js/activation.js
+      - name: Cohérence formulaire activation
+        run: |
+          for id in activation-form activation-status activation-submit activation-email activation-password activation-confirm activation-invite activation-finish activation-resend; do
+            grep -q "id=\"$id\"" version-b/activer.html || exit 1
+            grep -q "getElementById(\"$id\")" version-b/assets/js/activation.js || exit 1
+          done
       - name: Tests
         run: node --test backend/papa-worker/tests/*.test.mjs
       - name: No image Data URI or embedded image Base64
         run: |
-          if grep -RniE 'data:image/|base64,[A-Za-z0-9+/]' backend/papa-worker/src backend/papa-worker/tests; then
+          if grep -RniE 'data:image/|base64,[A-Za-z0-9+/]' backend/papa-worker/src backend/papa-worker/tests version-b/assets/js/activation.js version-b/activer.html; then
             echo 'Embedded image detected'; exit 1
           fi
