@@ -144,3 +144,9 @@
 
 /* PAPA-111 — pages domaines : accès au dernier bouton malgré le menu inférieur fixe. */
 .domain-detail-page main.wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom, 0px))}
+
+/* L'accueil conserve son contenu compact, mais pas un bandeau différent. */
+.home-screen header.top.wrap{min-height:84px;padding:16px 0;gap:12px}
+.home-screen header.top .mark{width:44px;height:44px;flex:0 0 44px;font-size:27px;border-radius:12px}
+.home-screen header.top .brand{gap:12px}
+@media(max-width:420px){.home-screen header.top.wrap{min-height:76px;padding:12px 0}.home-screen header.top .brand{gap:9px}}
