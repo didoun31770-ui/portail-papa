@@ -1,5 +1,26 @@
 /* Portail Papa — menu bas personnalisable, sans ressource embarquée. */
 (()=>{"use strict";
+/* En-tête partagé : même identité, version et accès Réglages sur toutes les pages. */
+const header=document.querySelector("header.top");
+if(header){
+  const prefix=location.pathname.includes("/souvenirs/")?"../":"";
+  const brand=header.querySelector(".brand");
+  if(brand){
+    brand.href=prefix+"index.html";
+    let label=brand.querySelector("span:last-child");
+    if(label){
+      label.textContent="PORTAIL PAPA";
+      const version=document.createElement("small");
+      version.textContent="Version 1.0.23";
+      label.append(version);
+    }
+  }
+  let settingsLink=header.querySelector(".settings");
+  if(!settingsLink){settingsLink=document.createElement("a");settingsLink.className="settings";header.append(settingsLink);}
+  settingsLink.href=prefix+"parametres.html";
+  settingsLink.textContent="⚙ Réglages";
+  settingsLink.setAttribute("aria-label","Ouvrir les réglages");
+}
 const KEY="portail-papa:bottom-nav:v1",DEFAULT=["accueil","carburants","venir","actualites","souvenirs"];
 const ITEMS=[
 {id:"accueil",name:"Accueil",icon:"⌂",path:"index.html"},
