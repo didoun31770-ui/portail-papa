@@ -721,3 +721,9 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - `private-albums.js` commits `91e4ee5`, `c3d5dcc` : clic + ouvre dialogue, choix multiple JPEG/PNG/WebP, étapes réelles optimisation/miniature/transfert/confirmation, progression par photo, succès/erreur, fermeture interdite pendant transfert. Logique de transfert partagée avec ancien formulaire (conservé pour compatibilité). Empêche double transfert en cliquant sur Terminer.
 - CSS `photo-messages.css` commit `a9100ae`, publication cache-bust `souvenirs/index.html` commit `6fc6fcc` (`private-albums.js?v=1.0.21`, CSS v4).
 - À tester sur mobile et ordinateur avec un petit fichier : sélection, progression, ajout effectif, miniature, fermeture, annulation et échec. Aucun upload utilisateur effectué par l'assistant.
+
+### 2026-12-19 — Création d'album en message box
+- L'utilisateur signale que le bouton + Album fait encore défiler la page vers la section basse. Souhaite la même fenêtre stylisée que pour ajouter des photos.
+- `private-albums.js` commit `3526c9c` : clic + Album ouvre un dialogue de création (nom, Annuler, Créer, état réel de l'appel API, confirmation, Terminer) sans défilement pour utilisateur connecté ; le parcours connexion conserve l'aide existante. Pas de changement Worker.
+- `photo-messages.css` commit `8ba49a7` : charte graphique et mobile ; `souvenirs/index.html` commit `deaccac` : cache-busting CSS v5, JS 1.0.22.
+- À tester : affichage téléphone/PC, annulation, création unique, affichage nouvel album, erreur réseau ; ne pas confondre publication avec validation utilisateur.
