@@ -744,3 +744,9 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Signalement : dans l'album Retest, passage capture écran 16:9 vers photo téléphone portrait conserve une présentation trop large.
 - `version-b/assets/css/albums.css` commit `c359bb3` : zone diaporama centrée, image à largeur/hauteur automatiques, maximums selon écran et viewport, flèches positionnées sans contraindre le ratio ; `souvenirs/index.html` commit `17924cf` : CSS albums v1.0.7.
 - À tester avec l'album Retest sur smartphone : paysage → portrait → paysage, sans recadrage ni débordement ; les fichiers originaux ne sont pas modifiés.
+
+### 2026-12-19 — Harmonisation des bandeaux hauts
+- Signalement utilisateur : hauteurs incohérentes, versions différentes, page Venir sans version, Souvenirs avec Accueil à la place de Réglages.
+- Sept pages corrigées directement : `index.html`, `carburants.html`, `venir.html`, `actualites.html`, `parametres.html`, `souvenirs/index.html`, `compte.html` ; en-tête commun `PORTAIL PAPA / Version 1.0.23 / ⚙ Réglages`.
+- `assets/js/bottom-nav.js` commit `f4ede34` synchronise dynamiquement version et lien Réglages ; cache-busting v5. `assets/css/style.css` commit `15765dd` fixe dimensions/espacement ; cache-busting nav4.
+- À tester visuellement sur mobile/PC, y compris pages secondaires non encore inventoriées ; vérifier également que la version affichée correspond à la politique de version du projet. Aucune modification du Worker.
