@@ -5,12 +5,17 @@ import { normalizeEmail, evaluateInvitation } from "./activation-policy.js";
 export async function createInvitation(storage, { email, portal, role = "contributor", expiresAt }) {
   const normalized = normalizeEmail(email);
   if (!normalized || portal !== "papa" || role !== "contributor") return { status: 400, error: "invalid_invitation" };
-  if (expiresAt && (!Number.isFinite(Date.parse(expiresAt)) || Date.parse(expiresAt) <= Date.now())) return { status: 400, error: "invalid_expiration" };
+  const now=Date.now();
+  const defaultExpiration=new Date(now+7*24*60*60*1000).toISOString();
+  const expiration=expiresAt||defaultExpiration;
+  const expirationTime=Date.parse(expiration);
+  if(!Number.isFinite(expirationTime)||expirationTime<=now||expirationTime>now+30*24*60*60*1000)
+    return {status:400,error:"invalid_expiration"};
   const secret = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, "0")).join("");
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(secret));
   const hash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
-  await storage.put("invite:" + hash, { email: normalized, portal, role, active: true, expiresAt: expiresAt || null });
-  return { status: 201, token: secret };
+  await storage.put("invite:" + hash, { email: normalized, portal, role, active: true, expiresAt: expiration });
+  return { status: 201, token: secret, expiresAt: expiration };
 }
 export async function checkInvitation(storage, { token, email, portal, uid }) {
   if (typeof token !== "string" || !/^[0-9a-f]{64}$/.test(token) || !normalizeEmail(email) ||
