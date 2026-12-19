@@ -1,3 +1,7 @@
+import { createInvitation } from "./invitations.js";
+import { finalizeActivation } from "./activation-finalization.js";
+import { provisionPapaMember } from "./firestore-provisioning.js";
+import { verifyActivationIdentity } from "./activation-identity.js";
 import {hasEmbeddedMetadata} from "./image-metadata.js";
 import { refreshPapaDriveAccessToken } from "./oauth.js";
 import { readPrivatePhoto, uploadPrivatePhoto, deletePrivatePhoto } from "./drive.js";
@@ -108,10 +112,24 @@ async function authorize(request, env) {
   return { uid: user.localId, role: "contributor" };
 }
 export class PapaAlbums {
-  constructor(state) { this.state = state; }
+  constructor(state, env) { this.state = state; this.env = env; }
   async fetch(request) {
     // This Durable Object is reachable only via the Worker binding, not a public URL.
     const action = new URL(request.url).pathname;
+    if (action === "/activation/create" && request.method === "POST") {
+      const body=await request.json();
+      const result=await createInvitation(this.state.storage,body);
+      return json(result.status,result,false);
+    }
+    if (action === "/activation/finalize" && request.method === "POST") {
+      const {token,identity}=await request.json();
+      const result=await finalizeActivation({
+        storage:this.state.storage,token,identity,
+        provision:args=>provisionPapaMember(this.env,args)
+      });
+      return json(result.status,result,false);
+    }
+
     if (action === "/list" && request.method === "GET") {
       const albums = await this.state.storage.get("albums") || [];
       return json(200, { albums }, false);
@@ -343,6 +361,57 @@ export default {
     }
     if (url.pathname === "/health" && request.method === "GET")
       return json(200, { service: "atc-papa-documents", phase: "albums", deployed: true }, cors ? origin : null);
+    // Fonction désactivée par défaut : nécessite secret serveur et audit d'intégration.
+    if (url.pathname === "/v1/papa/activation" && request.method === "POST") {
+      if (env.PAPA_ACTIVATION_ENABLED !== "true" || !env.GOOGLE_SERVICE_ACCOUNT_JSON)
+        return json(503,{error:"activation_not_configured"},cors?origin:null);
+      let identity;
+      try { identity=await verifyActivationIdentity(request,env); }
+      catch {return json(503,{error:"identity_unavailable"},cors?origin:null);}
+      if (!identity) return json(403,{error:"verified_identity_required"},cors?origin:null);
+      let body;
+      try {
+        if(Number(request.headers.get("content-length")||"0")>MAX_BODY)return json(413,{error:"too_large"},cors?origin:null);
+        const raw=await request.text();
+        if(raw.length>MAX_BODY)return json(413,{error:"too_large"},cors?origin:null);
+        body=JSON.parse(raw);
+      } catch {return json(400,{error:"invalid_json"},cors?origin:null);}
+      if(!body||typeof body.token!=="string"||!/^[0-9a-f]{64}$/.test(body.token))
+        return json(400,{error:"invalid_token"},cors?origin:null);
+      if(!env.PAPA_ALBUMS)return json(503,{error:"storage_unavailable"},cors?origin:null);
+      const store=env.PAPA_ALBUMS.get(env.PAPA_ALBUMS.idFromName("papa-albums-v1"));
+      try {
+        const response=await store.fetch("https://internal/activation/finalize",{
+          method:"POST",headers:{"content-type":"application/json"},
+          body:JSON.stringify({token:body.token,identity})
+        });
+        return json(response.status,await response.json(),cors?origin:null);
+      }catch{return json(503,{error:"activation_unavailable"},cors?origin:null);}
+    }
+    if (url.pathname === "/v1/papa/admin/activation/invitations" && request.method === "POST") {
+      if (env.PAPA_ACTIVATION_ENABLED !== "true" || !env.GOOGLE_SERVICE_ACCOUNT_JSON)
+        return json(503,{error:"activation_not_configured"},cors?origin:null);
+      let admin;
+      try {admin=await authorize(request,env);}
+      catch{return json(503,{error:"auth_unavailable"},cors?origin:null);}
+      if(admin?.role!=="superadmin")return json(403,{error:"access_denied"},cors?origin:null);
+      let body;
+      try {
+        if(Number(request.headers.get("content-length")||"0")>MAX_BODY)return json(413,{error:"too_large"},cors?origin:null);
+        const raw=await request.text();
+        if(raw.length>MAX_BODY)return json(413,{error:"too_large"},cors?origin:null);
+        body=JSON.parse(raw);
+      }catch{return json(400,{error:"invalid_json"},cors?origin:null);}
+      if(!env.PAPA_ALBUMS)return json(503,{error:"storage_unavailable"},cors?origin:null);
+      const store=env.PAPA_ALBUMS.get(env.PAPA_ALBUMS.idFromName("papa-albums-v1"));
+      try {
+        const response=await store.fetch("https://internal/activation/create",{
+          method:"POST",headers:{"content-type":"application/json"},
+          body:JSON.stringify({...body,portal:"papa",role:"contributor"})
+        });
+        return json(response.status,await response.json(),cors?origin:null);
+      }catch{return json(503,{error:"invitation_unavailable"},cors?origin:null);}
+    }
     if (url.pathname === "/v1/papa/admin/drive-diagnostic") {
       if (request.method !== "GET") return json(405, { error: "method_denied" }, cors ? origin : null);
       let admin;
