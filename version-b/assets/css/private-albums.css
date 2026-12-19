@@ -59,3 +59,9 @@
 .private-photo-management p{margin:0 0 4px;font-weight:600}
 .private-photo-management-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 10px;border:1px solid var(--line,#ccc);border-radius:8px}
 .private-photo-management-row button{min-height:38px;padding:6px 12px;border:1px solid #a87a75;border-radius:8px;background:transparent;color:#78372e;font:inherit;cursor:pointer}
+
+/* Aperçus dans la gestion des couvertures : fichiers servis par le Worker, sans encodage embarqué. */
+.papa-upload-manage-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.papa-upload-manage-preview{width:76px;height:60px;flex:0 0 76px;object-fit:cover;border-radius:8px;background:#e6ece7;border:1px solid var(--line,#ccc)}
+.papa-upload-manage-label{min-width:55px}
+@media(max-width:480px){.papa-upload-manage-preview{width:68px;height:54px;flex-basis:68px}.papa-upload-manage-row{gap:8px}}
