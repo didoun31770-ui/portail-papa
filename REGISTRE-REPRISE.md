@@ -675,3 +675,8 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - CI du commit `de488b0` : 193/194 et 197/198 réussis, échec unique du test ancien « DELETE non autorisé » (DELETE est désormais une méthode prévue). Test remplacé par PUT non autorisé ; tests supplémentaires d'accès anonyme ajoutés.
 - CI `3225723` : tests supplémentaires ont révélé qu'en l'absence de binding `PAPA_ALBUMS`, le Worker retourne 503 avant vérification Firebase ; fixtures corrigées au commit `1de7a32`. Résultat de ce dernier commit à vérifier.
 - **Sécurité** : contrôles de suppression explicitement masqués via `DELETE_ENABLED=false` et CSS `[hidden]`, jusqu'à tests et déploiement Cloudflare. Ne pas activer sans validation. Aucun fichier supprimé.
+
+### 2026-12-19 — CI Worker réussie, publication suspendue
+- GitHub Actions **Papa Worker checks** sur commit `1de7a3210bb13080cdf1b4e7f736cea19504d931` : **completed/success** (vérifié via GitHub). Les échecs précédents concernaient les tests devenus obsolètes et fixtures d'authentification.
+- Contrôle du code : `DELETE` figure déjà dans CORS ; vérification propriétaire photo/superadmin ; album vide seulement côté DO ; fichiers Drive supprimés avant index ; `DELETE_ENABLED=false` et CSS `[hidden]` conservent les corbeilles invisibles.
+- **Non validé** : tests bout-en-bout réels avec Drive/Cloudflare, déploiement du Worker, activation UI et test sur téléphone. Aucune suppression de donnée. Déploiement Cloudflare impossible depuis les outils actuellement accessibles ; intervention par environnement Wrangler authentifié requise.
