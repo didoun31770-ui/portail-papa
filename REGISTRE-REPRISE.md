@@ -685,3 +685,9 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Correction commit `0ebbc1d` : ajout de l'action interne `/photos/can-delete` ; autorise auteur de la photo, créateur de l'album ou superadmin, refuse les tiers ; contrôle **avant** toute suppression Drive et recontrôle transactionnel lors de la suppression d'index. Permet au créateur de supprimer un album contenant des photos ajoutées par d'autres.
 - Tests commit `0b84c1f` : créateur/contributeur/tiers et photo inexistante. Workflow « Papa Worker checks » **queued** au dernier contrôle ; résultat à vérifier.
 - **Aucun déploiement Cloudflare ni suppression réelle**. UI `DELETE_ENABLED=false` ; conservation des données. Reprendre par validation CI, tests intégrés et déploiement Cloudflare authentifié, puis activation UI.
+
+### 2026-12-19 — CI permissions validée et géométrie des miniatures
+- CI `Papa Worker checks` commit `0b84c1fd2cb2d1f72fa7c786d1a4b9503f701df1` : **completed/success** (vérification GitHub). Autorisations photo auteur / créateur album / superadmin testées.
+- CSS commit `16b6b7d` : dimensions des miniatures et bouton de suppression album harmonisés avec les vues existantes ; aucun test sur smartphone.
+- Déploiement toujours bloqué faute d'accès Cloudflare Wrangler. La configuration `backend/papa-worker/wrangler.toml.example` est un exemple et ne doit pas écraser la configuration de production ; utiliser le poste/environnement Wrangler déjà configuré pour `atc-papa-documents`.
+- Suppressions frontend toujours `DELETE_ENABLED=false` ; aucun album ou photo supprimé.
