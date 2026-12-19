@@ -144,11 +144,11 @@ test("private photo read refuses unsupported methods",async()=>{
 test("private photo deletion rejects anonymous requests",async()=>{
   const albumId="11111111-1111-4111-8111-111111111111";
   const photoId="22222222-2222-4222-8222-222222222222";
-  const r=await worker.fetch(request("/v1/papa/albums/"+albumId+"/photos/"+photoId,"DELETE"),{});
+  const r=await worker.fetch(request("/v1/papa/albums/"+albumId+"/photos/"+photoId,"DELETE"),{PAPA_ALBUMS:{idFromName(){throw Error("unexpected storage access");}}});
   assert.equal(r.status,403);
 });
 test("album deletion rejects anonymous requests",async()=>{
   const albumId="11111111-1111-4111-8111-111111111111";
-  const r=await worker.fetch(request("/v1/papa/albums/"+albumId,"DELETE"),{});
+  const r=await worker.fetch(request("/v1/papa/albums/"+albumId,"DELETE"),{PAPA_ALBUMS:{idFromName(){throw Error("unexpected storage access");}}});
   assert.equal(r.status,403);
 });
