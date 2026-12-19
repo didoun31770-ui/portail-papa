@@ -19,3 +19,11 @@
 .album-card .private-open-album{display:block;width:100%;min-height:110px;border:0;border-radius:12px;background:#e6ece7;color:#244b43;font:inherit;cursor:pointer;overflow:hidden;padding:0}
 .album-card .private-open-album img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
 #private-create[hidden],#private-upload[hidden]{display:none}
+
+/* Actions secondaires distinctes du diaporama, même carte et même format. */
+#private-souvenirs-section[hidden]{display:none}
+.private-manage-album{display:block;margin:10px 0 0;padding:7px 10px;border:1px solid var(--line,#ccc);border-radius:9px;background:transparent;color:var(--ink,#244b43);font:inherit;font-size:12px;cursor:pointer}
+.private-empty-album{display:grid;place-items:center;min-height:84px;color:var(--muted,#526b5c);font-size:13px}
+.album-list[data-view=list] .album-card[data-private-id] .private-manage-album{grid-column:2;grid-row:3;justify-self:start;margin-top:3px}
+.album-list[data-view=list] .album-card[data-private-id] .thumbs{min-height:70px}
+.album-list[data-view=grid] .album-card[data-private-id] .private-manage-album{font-size:11px}
