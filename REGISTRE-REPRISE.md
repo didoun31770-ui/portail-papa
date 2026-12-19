@@ -649,3 +649,8 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Captures téléphone : albums Drive visibles mais cartes différentes ; clic sur Retest ouvrait le panneau d'import/commentaires au lieu du diaporama ; miniatures cassées dans le panneau.
 - GitHub : `albums.js` fournit `window.papaAlbumViewer.openPrivate` pour réutiliser le diaporama historique avec récupération authentifiée des images ; `private-albums.js` affiche les photos Drive dans les mêmes `.album-card/.thumbs`, clic photo → diaporama ; gestion import/commentaires séparée sur bouton secondaire ; panneau masqué au repos. `souvenirs/index.html` passe en 1.0.16 ; CSS adapté.
 - Vérification syntaxique JS OK. **Pas encore testé sur appareil ni CI confirmée.** Tester Retest, défilement, vue liste/mosaïque/étendue, import et commentaires ; vérifier absence de régression et disponibilité des miniatures. Ne pas modifier les fichiers Drive.
+
+### 2026-12-19 — Souvenirs 1.0.17
+- Retour utilisateur v1.0.16 : affichage photos validé mais action ajout/commentaire crée une ligne supplémentaire ; chargement photo Drive plus lent que les images statiques.
+- GitHub : bouton d'action compact « ＋ » à droite du titre, sans ligne additionnelle ; cache mémoire des photos optimisées Drive déjà chargées, déduplication des requêtes en cours, préchargement de la suivante après affichage ; `souvenirs/index.html` v1.0.17 avec nouveaux paramètres de cache. Aucune modification du Worker ni de Drive.
+- Syntaxe des deux JS contrôlée. **Tests fonctionnels sur téléphone et CI non confirmés.** Tester les trois vues, le diaporama, l'action +, le retour arrière, le chargement et la persistance des photos. Les photos Drive peuvent rester plus lentes au premier affichage.
