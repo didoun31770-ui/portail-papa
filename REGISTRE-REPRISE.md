@@ -635,3 +635,10 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 ### 2026-12-19 — Validation finale de l'affichage privé
 - Confirmation explicite de l'utilisateur : après fermeture et réouverture de l'album, la miniature est visible et la photographie s'ouvre en grand. Le parcours réel upload JPEG optimisé + miniature, persistance et consultation est **validé par l'utilisateur**.
 - Aucun nouveau déploiement nécessaire pour ce point. Conserver la version Cloudflare validée `86a0e312-da65-4409-83cb-3613f2ba2cc6` et la possibilité de retour arrière.
+
+### 2026-12-19 — Galerie Souvenirs unifiée (modifications GitHub non validées sur téléphone)
+- Demande confirmée : abandon des invitations, conservation des droits existants ; « Mon compte » accessible depuis Réglages.
+- Modifié `version-b/souvenirs/index.html`, `version-b/assets/js/private-albums.js`, `version-b/assets/css/private-albums.css`, `version-b/compte.html`, `version-b/parametres.html` : albums Drive ajoutés à `#albums`, création par bouton « + Album », import multiple, textes de compte actualisés.
+- **Statut : code commité, pas de test réel ni validation utilisateur de cette nouvelle interface.** L'accès aux albums Drive reste conditionné à une session Firebase autorisée. Les anciens albums restent statiques.
+- À reprendre : vérifier sur téléphone l'affichage de « Retest », l'ouverture, les trois vues, la création, l'import multiple et la connexion depuis Réglages. Contrôler la CI et corriger toute anomalie avant validation. Ne pas modifier le Worker opérationnel sans nécessité.
+- Prompt de reprise : « Reprends Portail Papa depuis les registres GitHub ; vérifie les changements de galerie unique du 19/12, la CI et le comportement réel sur téléphone avant toute autre évolution. »
