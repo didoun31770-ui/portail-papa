@@ -739,3 +739,8 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - `version-b/assets/css/style.css` commit `e5d15a2` : réserve d'espace de défilement pour `main` des pages avec navigation fixe en mobile, incluant la zone safe-area ; priorité CSS sur anciens paddings inline.
 - Cache-busting style `nav3` dans `version-b/parametres.html` commit `4168f0b` et `version-b/souvenirs/index.html` commit `a56a85a`.
 - À confirmer sur smartphone en fin de page, y compris PWA. La barre reste fixe.
+
+### 2026-12-19 — Ratio naturel du diaporama
+- Signalement : dans l'album Retest, passage capture écran 16:9 vers photo téléphone portrait conserve une présentation trop large.
+- `version-b/assets/css/albums.css` commit `c359bb3` : zone diaporama centrée, image à largeur/hauteur automatiques, maximums selon écran et viewport, flèches positionnées sans contraindre le ratio ; `souvenirs/index.html` commit `17924cf` : CSS albums v1.0.7.
+- À tester avec l'album Retest sur smartphone : paysage → portrait → paysage, sans recadrage ni débordement ; les fichiers originaux ne sont pas modifiés.
