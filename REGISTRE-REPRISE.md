@@ -610,3 +610,10 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - GitHub Actions run `50449110535` pour le commit `7a87080` : statut `completed`, conclusion `success`. Tests unitaires miniatures, syntaxe et vérifications statiques exécutés par le workflow ; ceci **ne vaut pas validation Firebase/Drive/Cloudflare en production**.
 - Commit `a3d785b` : libération des IntersectionObserver lors du changement d'album et fallback sans IntersectionObserver pour navigateurs incompatibles.
 - **Toujours non réalisé** : déploiement Worker Cloudflare et validation bout-en-bout avec photo réelle. Aucun outil de déploiement Cloudflare n'est connecté dans cette session. Vérifier la variable `PAPA_UPLOAD_ENABLED` avant essai ; une valeur `false` bloque volontairement les transferts.
+
+### 2026-12-19 — Vérification avant déploiement (suite)
+- CI précédemment validée : GitHub Actions run `50449110535`, conclusion `success`.
+- Commit `e051f99` : correction d'un bug d'affichage : les commentaires privés renvoient `body` (et non `text`) ; formulaires de photo/commentaire masqués tant qu'aucun album n'est sélectionné ou si l'utilisateur est déconnecté.
+- Commit `4310b25` : le workflow GitHub Actions lance désormais **tous les tests Worker existants** (`backend/papa-worker/tests/*.test.mjs`) en plus des nouveaux tests miniatures, avant vérifications syntaxiques et Base64.
+- Résultat de cette nouvelle exécution : **non encore disponible** au moment de la vérification. Ne pas déployer sur la base de l'ancien succès seulement.
+- Aucun accès de déploiement Cloudflare n'est disponible ici ; ne pas prétendre avoir déployé. L'exemple `backend/papa-worker/wrangler.toml.example` ne doit pas être confondu avec la configuration active. Avant activation de `PAPA_UPLOAD_ENABLED`, vérifier Worker, bindings Durable Object, secrets existants, réconciliation et essai réel.
