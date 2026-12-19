@@ -8,7 +8,7 @@ function show(i){if(!current)return;index=(i+current.count)%current.count;const 
   photo.removeAttribute("src");
   photo.alt=current.title+", photo "+(index+1);
   counter.textContent=(index+1)+" / "+current.count;caption.textContent=current.title+" — photo "+(index+1);
-  if(remote){caption.textContent="Chargement de la photographie…";remote.load(index).then(url=>{if(requested!==requestId||viewer.hidden)return;photo.src=url;caption.textContent=current.title+" — photo "+(index+1);}).catch(()=>{if(requested===requestId)caption.textContent="Photographie indisponible. Réessaie."});}
+  if(remote){caption.textContent="Chargement de la photographie…";remote.load(index).then(url=>{if(requested!==requestId||viewer.hidden)return;photo.src=url;caption.textContent=current.title+" — photo "+(index+1);remote.preload?.(index);}).catch(()=>{if(requested===requestId)caption.textContent="Photographie indisponible. Réessaie."});}
   else photo.src=path(current,index);
 }
 function open(a,i){remote=null;previousFocus=document.activeElement;current=a;title.textContent=a.title;viewer.hidden=false;document.body.classList.add("viewer-open");show(i);document.querySelector("#close").focus();}
@@ -20,4 +20,4 @@ photo.addEventListener("touchstart",e=>{touchStart=e.changedTouches[0].clientX;}
 photo.addEventListener("touchend",e=>{if(touchStart===null)return;const d=e.changedTouches[0].clientX-touchStart;touchStart=null;if(Math.abs(d)>45)show(index+(d<0?1:-1));},{passive:true});
 
 /* API commune : les albums privés utilisent exactement le même diaporama. */
-window.papaAlbumViewer={openPrivate(albumTitle,items,load,start=0){if(!items.length)return;remote={load};previousFocus=document.activeElement;current={title:albumTitle,count:items.length};title.textContent=albumTitle;viewer.hidden=false;document.body.classList.add("viewer-open");show(start);document.querySelector("#close").focus();}};
+window.papaAlbumViewer={openPrivate(albumTitle,items,load,start=0,preload){if(!items.length)return;remote={load,preload};previousFocus=document.activeElement;current={title:albumTitle,count:items.length};title.textContent=albumTitle;viewer.hidden=false;document.body.classList.add("viewer-open");show(start);document.querySelector("#close").focus();}};
