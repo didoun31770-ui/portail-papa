@@ -470,3 +470,5 @@
 - [ ] **PAPA-ALBUM-014 — VALIDATION** : tester bouton + Album : message box, nom, Annuler, création réelle unique, retour succès, nouvel album visible, affichage mobile. Publication commit `deaccac`, validation utilisateur attendue.
 
 - [ ] **PAPA-ALBUM-015 — VALIDATION** : vérifier disparition du panneau « Gestion des albums » en bas, barre de navigation conservée, création/ajout photo en modales, suppression des photos existantes dans + ; commits `17c80f6`, `8f0cc5b`. Contrôler mobile et PC.
+
+- [ ] **PAPA-NAV-016 — VALIDATION** : vérifier sur smartphone que la dernière rubrique Réglages et le dernier album Souvenirs restent entièrement visibles au défilement maximum, sans être cachés par la barre fixe ; test PWA et Chrome, commits `e5d15a2`, `a56a85a`.
