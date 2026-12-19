@@ -778,3 +778,18 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Activation `COVER_ENABLED=true` dans `version-b/assets/js/private-albums.js`, commit `12663e9`; cache-bust JS v1.0.24 dans `version-b/souvenirs/index.html`, commit `549c471`.
 - Fonction : dans la fenêtre + d'un album, choisir une photo parmi la liste ; couverture affichée dans Liste/Mosaïque ; première photo par défaut. Backend limite changement au créateur ou superadmin.
 - Validation utilisateur en conditions réelles encore à effectuer ; aucune confirmation d'un PATCH réussi à ce stade.
+
+## POINT DE REPRISE PRIORITAIRE — 19/12/2026 (nouveau fil)
+**État le plus récent, faisant foi sur les notes antérieures :** le Worker Cloudflare `atc-papa-documents` a été déployé avec succès par l'utilisateur, version `80396ea6-6307-4b00-9716-cdf025b16d28`. La fonctionnalité de sélection de photo représentative est ACTIVÉE côté frontend (`COVER_ENABLED=true`, commit `12663e9` ; cache-bust `private-albums.js?v=1.0.24`, commit `549c471`). Les mentions précédentes « non déployé / désactivé » sont historiques et OBSOLÈTES. **Aucun test réel du changement de couverture n'a encore été confirmé.**
+
+**Première action dans le prochain fil :** demander à l'utilisateur le résultat du test dans l'album « Retest » (bouton +, sélectionner seconde photo comme couverture, vérifier vues Liste/Mosaïque et persistance après réouverture). En cas d'échec, inspecter le dépôt GitHub et la réponse PATCH, ne pas refaire les développements déjà réalisés.
+
+**Autres validations encore ouvertes :** cohérence du bandeau Accueil après correctif `home-visit.css?v=9` ; PWA cache SW v3 sans actualisation manuelle ; adaptation portrait/paysage du diaporama ; dialogues d'ajout/suppression ; navigation mobile sans masquage de la dernière rubrique. Préserver les albums historiques Cascade d'Ars / Via ferrata, ne pas toucher aux secrets, OAuth ni `wrangler.toml` sans nécessité. Registres à tenir à jour.
+
+**Dépôt :** https://github.com/didoun31770-ui/portail-papa
+**Application :** https://didoun31770-ui.github.io/portail-papa/version-b/
+**Souvenirs :** https://didoun31770-ui.github.io/portail-papa/version-b/souvenirs/index.html
+**Worker :** https://atc-papa-documents.wispy-dust-cc1c.workers.dev
+
+### PROMPT DE REPRISE À COPIER
+« Reprenons le projet Portail Papa depuis les registres GitHub du dépôt didoun31770-ui/portail-papa, en particulier le point de reprise du 19 décembre 2026 dans REGISTRE-REPRISE.md et REGISTRE-A-FAIRE.md. Le Worker Cloudflare est déployé (version 80396ea6-6307-4b00-9716-cdf025b16d28) et la sélection de la photo de couverture est activée dans le frontend. Commençons par valider cette fonction dans l'album Retest, puis les correctifs du bandeau Accueil et du cache PWA. Vérifie l'état réel du dépôt avant toute modification ; évite de redévelopper les fonctions existantes, respecte les règles sans Base64 et mets à jour les deux registres. »
