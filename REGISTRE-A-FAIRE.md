@@ -450,3 +450,5 @@
 - [ ] **PAPA-DELETE-004 — BLOQUANT** : attendre la réussite des deux workflows GitHub sur le correctif `de488b0`, contrôler les tests de suppression (dont échecs partiels Drive), déployer Worker via Wrangler, puis seulement publier l'interface et vérifier sur un album de test. Corrigé : ordre d'initialisation de `photoParts`.
 
 - [ ] PAPA-DELETE-005 — Suivre CI commit `1de7a32` (tests d'accès anonymes corrigés). Les précédentes CI échouaient sur des attentes de tests obsolètes et fixtures incomplètes ; garder `DELETE_ENABLED=false` jusqu'au déploiement Cloudflare testé.
+
+- [ ] **PAPA-DELETE-006 — EN ATTENTE DÉPLOIEMENT** : CI Worker réussie sur `1de7a32`. Prochaines actions : déployer Worker depuis un environnement Wrangler autorisé, tester DELETE sur données de test, puis mettre `DELETE_ENABLED=true`, versionner frontend, vérifier sur téléphone. Ne pas supprimer les deux albums « test » avant validation de bout en bout.
