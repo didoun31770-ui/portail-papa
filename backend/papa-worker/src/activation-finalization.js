@@ -15,11 +15,20 @@ export async function finalizeActivation({ storage, token, identity, provision }
   const key = "invite:"+hash;
   const reservation = await storage.transaction(async tx => {
     const invitation=await tx.get(key);
-    if (invitation?.redeemedBy === identity.uid && invitation?.active === false)
-      return { status: 200, alreadyRedeemed: true };
-    if (invitation?.pendingUid && invitation.pendingUid !== identity.uid)
-      return { status: 409, error: "invitation_reserved" };
-    if (!evaluateInvitation({email:args.email,portal:args.portal,invitation}).allowed)
+    // Même après consommation, l'identité et l'adresse doivent toujours correspondre.
+    const matches=invitation?.portal===args.portal &&
+      normalizeEmail(invitation?.email)===args.email &&
+      invitation?.role==="contributor";
+    if(!matches)return {status:403,error:"invitation_invalid"};
+    if(invitation.redeemedBy===identity.uid && invitation.active===false)
+      return {status:200,alreadyRedeemed:true};
+    if(invitation.pendingUid && invitation.pendingUid!==identity.uid)
+      return {status:409,error:"invitation_reserved"};
+    // Une réservation valide peut être reprise après expiration du code :
+    // elle a été créée avant expiration et reste liée à cet UID vérifié.
+    if(invitation.pendingUid===identity.uid && invitation.active===true)
+      return {status:200,resuming:true};
+    if(!evaluateInvitation({email:args.email,portal:args.portal,invitation}).allowed)
       return {status:403,error:"invitation_invalid"};
     await tx.put(key,{...invitation,pendingUid:identity.uid});
     return {status:200};
