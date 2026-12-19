@@ -1,0 +1,10 @@
+/* Albums partagés : styles isolés, sans toucher aux albums historiques. */
+#private-souvenirs-section{margin:18px 0 120px;padding:18px;background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:16px}
+#private-souvenirs-section h2{margin-top:0}
+.private-controls{display:grid;gap:10px;max-width:520px;margin:12px 0 18px}
+.private-controls input,.private-controls textarea{padding:10px;max-width:100%;min-width:0;border:1px solid var(--line,#ccc);border-radius:8px;font:inherit}
+.private-controls button,.private-album-buttons button{min-height:44px;padding:10px 14px;border:1px solid var(--line,#ccc);border-radius:10px;font:inherit;cursor:pointer}
+.private-album-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.private-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:12px 0}
+.private-photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+#private-status{min-height:1.5em}
