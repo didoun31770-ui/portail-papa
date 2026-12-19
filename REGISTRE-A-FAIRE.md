@@ -498,3 +498,8 @@
 - Diagnostic code : le résultat était envoyé vers `#private-status` derrière la boîte de dialogue ; cause éventuelle d'échec de PATCH non encore confirmée.
 - Correctif : retour de progression/succès/erreur directement dans la fenêtre ; correction d'une fermeture de dialogue de création d'album introduite lors du changement précédent ; JS `1.0.26`, CSS `1.0.21`.
 - À tester : sélectionner une photo autre que la couverture actuelle, observer le message, fermer/réouvrir et confirmer la persistance en Mosaïque/Liste. Ne pas déclarer la sauvegarde validée avant essai.
+
+### PAPA-COVER-024 — « Failed to fetch » au choix de couverture (19/12/2026)
+- **Priorité : haute — Statut : diagnostic en attente côté Worker.** L'utilisateur confirme que le bouton répond mais affiche « Choix non enregistré : Failed to fetch ».
+- Hypothèse prioritaire : requête préliminaire CORS `OPTIONS` ne permettant pas `PATCH` avec `Authorization, Content-Type`, ou problème réseau. **Non vérifié** ; aucun accès réseau de test au Worker depuis l'environnement actuel.
+- Prochaine action : vérifier la configuration CORS et la route `PATCH /v1/papa/albums/:id` dans le code source du Worker Cloudflare ; ne pas modifier le frontend à l'aveugle. Tester ensuite la persistance.
