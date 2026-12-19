@@ -733,3 +733,9 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - `souvenirs/index.html` commit `8f0cc5b` : section `private-souvenirs-section` conservée techniquement pour les références JS, mais définitivement masquée (`hidden`, `display:none`) ; ressources JS v1.0.23/CSS v6.
 - `private-albums.js` commit `17c80f6` : suppression photo par photo disponible depuis la modale + de chaque album (chargement réel de toutes les photos), connexion non établie renvoie aux paramètres.
 - `photo-messages.css` commit `0df8f2f` : présentation de la gestion des photos dans la fenêtre. Aucune suppression de données effectuée. Test mobile à confirmer.
+
+### 2026-12-19 — Dégagement des dernières sections sous la barre fixe
+- Signalement utilisateur : dernière section masquée par le menu bas dans Souvenirs et Réglages.
+- `version-b/assets/css/style.css` commit `e5d15a2` : réserve d'espace de défilement pour `main` des pages avec navigation fixe en mobile, incluant la zone safe-area ; priorité CSS sur anciens paddings inline.
+- Cache-busting style `nav3` dans `version-b/parametres.html` commit `4168f0b` et `version-b/souvenirs/index.html` commit `a56a85a`.
+- À confirmer sur smartphone en fin de page, y compris PWA. La barre reste fixe.
