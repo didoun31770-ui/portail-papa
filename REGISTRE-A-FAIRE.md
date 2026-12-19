@@ -415,3 +415,5 @@
 - [ ] Refaire un seul envoi de petite photo, relever le journal Worker, identifier la cause et corriger.
 - [ ] Tests automatisés et régression, validation réelle d'import et lecture ; ne pas toucher Ispagnac.
 - **Décision utilisateur :** différer la rotation du jeton précédemment exposé ; risque résiduel accepté pour le moment.
+
+- **PAPA-184 — Import des photos avec métadonnées intégrales** — priorité haute ; statut **code corrigé sur GitHub, déploiement et validation réelle en attente**. Erreur observée `image_metadata_not_allowed` dans `wrangler tail` le 19/12/2026. Décision utilisateur : conserver toutes les métadonnées des photos familiales, y compris EXIF/GPS. Suppression du refus `rejectSensitiveMetadata` dans `backend/papa-worker/src/upload.js` (commit `e53328f`). Conserver validation MIME, taille, dimensions, intégrité PNG/JPEG/WebP, authentification et Drive privé. À faire : synchroniser ce fichier dans le dossier Windows de déploiement, vérifier syntaxe/tests, déployer et tester photo originale.
