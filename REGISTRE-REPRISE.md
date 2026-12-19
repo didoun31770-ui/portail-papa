@@ -605,3 +605,8 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Commit `1ae5e5e` : ajout de `backend/papa-worker/test/photo-thumbnail.test.mjs` couvrant association unique, compatibilité anciennes photos, contrôle propriétaire, doublons et tailles invalides.
 - Commit `7a87080` : ajout du workflow `.github/workflows/papa-photo-tests.yml` : tests Node 22, vérification syntaxique, absence de Base64/Data URI d'images et existence des ressources essentielles.
 - **CI non encore confirmée** : la recherche de workflow run pour ce commit ne retournait aucun résultat au moment de la vérification. Ne pas annoncer tests passés. Worker Cloudflare non déployé ; la variable `PAPA_UPLOAD_ENABLED` et l'essai réel restent à contrôler.
+
+### 2026-12-19 — CI confirmée et robustesse navigateur
+- GitHub Actions run `50449110535` pour le commit `7a87080` : statut `completed`, conclusion `success`. Tests unitaires miniatures, syntaxe et vérifications statiques exécutés par le workflow ; ceci **ne vaut pas validation Firebase/Drive/Cloudflare en production**.
+- Commit `a3d785b` : libération des IntersectionObserver lors du changement d'album et fallback sans IntersectionObserver pour navigateurs incompatibles.
+- **Toujours non réalisé** : déploiement Worker Cloudflare et validation bout-en-bout avec photo réelle. Aucun outil de déploiement Cloudflare n'est connecté dans cette session. Vérifier la variable `PAPA_UPLOAD_ENABLED` avant essai ; une valeur `false` bloque volontairement les transferts.
