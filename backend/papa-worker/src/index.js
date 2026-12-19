@@ -426,7 +426,16 @@ export default {
           ? { photo: publicPhoto(result.photo) }
           : { error: result.error, reconciliationRequired: result.reconciliationRequired || false,
               queued: result.queued || false }, cors ? origin : null);
-      } catch { return json(503, { error: "photo_upload_unavailable" }, cors ? origin : null); }
+      } catch (error) {
+        // Diagnostic serveur sans jetons OAuth, identifiants Drive ni données personnelles.
+        // Seuls les codes d'erreur internes sûrs sont journalisés.
+        const rawCode = error instanceof Error ? error.message : "";
+        const safeCode = /^[a-z][a-z0-9_]{0,79}$/.test(rawCode) ? rawCode : "unclassified";
+        const safeName = error instanceof Error && /^[A-Za-z]{1,40}$/.test(error.name)
+          ? error.name : "UnknownError";
+        console.error("papa_photo_upload_failed", { code: safeCode, type: safeName });
+        return json(503, { error: "photo_upload_unavailable" }, cors ? origin : null);
+      }
     }
     if (photoListRoute) {
       const res = await store.fetch("https://internal/photos/list", {
