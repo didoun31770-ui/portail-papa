@@ -631,3 +631,7 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - **Validation utilisateur en production :** « Photographie et miniature enregistrées. » Les deux uploads ont été acceptés. **Non encore validé indépendamment :** affichage des deux images après fermeture/réouverture de l'album ; ne pas annoncer un bout-en-bout complet avant cela.
 - Décision actuelle : **ne jamais transférer l'original**, uniquement JPEG optimisé et miniature ; conserver l'original sur l'appareil local. Les anciennes notes PAPA-184 sur l'import d'originaux sont historiques et remplacées par cette décision.
 - Reprise prochaine conversation : lire `REGISTRE-REPRISE.md` et `REGISTRE-A-FAIRE.md`, vérifier dépôt GitHub `didoun31770-ui/portail-papa` ; demander seulement si photo et miniature s'affichent après réouverture. Si oui, marquer la validation bout-en-bout. Ne pas modifier OAuth/Drive/Cloudflare sans anomalie constatée.
+
+### 2026-12-19 — Validation finale de l'affichage privé
+- Confirmation explicite de l'utilisateur : après fermeture et réouverture de l'album, la miniature est visible et la photographie s'ouvre en grand. Le parcours réel upload JPEG optimisé + miniature, persistance et consultation est **validé par l'utilisateur**.
+- Aucun nouveau déploiement nécessaire pour ce point. Conserver la version Cloudflare validée `86a0e312-da65-4409-83cb-3613f2ba2cc6` et la possibilité de retour arrière.
