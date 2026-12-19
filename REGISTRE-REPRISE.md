@@ -702,3 +702,9 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - L'utilisateur confirme les corbeilles visibles sur ordinateur, absentes sur smartphone même dans Chrome avec paramètre `?maj=19122026` sur l'accueil.
 - Diagnostic : `version-b/souvenirs/index.html` pointait encore sur `private-albums.js?v=1.0.17` et `private-albums.css?v=1.0.17` malgré activation ; risque de ressources anciennes via cache du navigateur/PWA.
 - Correction commit `1f2485c` : passage des deux références à `?v=1.0.18`. Attendre propagation GitHub Pages et demander de tester directement `/version-b/souvenirs/index.html?maj=19122026b` dans Chrome mobile. Ne pas conclure avant confirmation.
+
+### 2026-12-19 — Une couverture par album (mobile et bureau)
+- Demande : en vue mosaïque ET liste, une seule miniature de couverture par album privé, pas toutes les photos les unes sous les autres.
+- JS commit `c1def57` : la boucle de rendu des cartes limite à une photo ; le visualiseur garde l'ensemble `items` et sa navigation. Le panneau de gestion de l'album expose des commandes textuelles de suppression photo par photo, indépendamment de la couverture.
+- CSS commit `9881a1b` : commandes photo dans panneau de gestion. Page Souvenirs commit `0694aca` : cache-busting JS/CSS `1.0.19` pour smartphone.
+- Pas de test visuel réel encore confirmé ; aucune donnée supprimée. Les albums historiques restent inchangés.
