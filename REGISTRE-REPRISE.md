@@ -570,3 +570,11 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Audit code : `version-b/assets/js/private-albums.js` réencode actuellement en JPEG qualité 0.86, côté maximum 3000 px, via canvas avant envoi ; il ne transfère donc **pas l'original** et supprime ses métadonnées. `version-b/assets/js/albums.js` présente seulement deux albums historiques statiques ; `souvenirs/prives.html` contient les albums dynamiques Drive, séparés de la galerie principale.
 - La validation « Photographie enregistrée » prouve le transfert de la version réencodée, **pas** la conservation des métadonnées ou de l'original. Les déclarations antérieures selon lesquelles les métadonnées de la photo testée auraient été conservées sont à rectifier.
 - Prochaine priorité : aligner architecture et UI sur PAPA-030, sans nouvelle sécurisation superflue : original Drive, dérivés optimisés/miniatures, albums dynamiques dans Souvenirs, tests réels et non-régression. Aucun changement de code supplémentaire effectué à cette étape.
+
+### 2026-12-19 — Décision utilisateur définitive : stockage photo minimal
+- **Remplace les hypothèses précédentes** de conservation de l'original Drive : NE PAS sauvegarder l'original. L'original reste uniquement sur l'appareil source de l'utilisateur.
+- Avant transfert, le navigateur corrige l'orientation, redimensionne et compresse la photo pour obtenir une version d'affichage légère ; il génère aussi une petite miniature dérivée.
+- Google Drive doit contenir **exactement deux ressources par photo** : la photo optimisée et sa miniature. Pas de troisième original, ni de duplication inutile. Les tailles cibles seront validées par des tests de qualité/poids.
+- La galerie charge les miniatures en priorité et ne récupère la version optimisée que lors de l'ouverture. Garder les contrôles d'accès existants.
+- État réel : le client `private-albums.js` ne transmet actuellement qu'un JPEG recompressé (max 3000 px, qualité .86) ; le couple photo optimisée + miniature et son affichage ne sont pas encore implémentés. Ne pas déclarer la fonction livrée sans test bout en bout.
+- La mention précédente « original Drive + dérivés » est désormais **obsolète**. Priorité : raccordement minimal sans réécriture du système fonctionnel.
