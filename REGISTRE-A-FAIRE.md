@@ -509,3 +509,9 @@
 - Source Worker retrouvée dans `backend/papa-worker/src/index.js`. Deux listes `Access-Control-Allow-Methods` omettaient `PATCH`, pourtant implémenté par la route de couverture : explication du `Failed to fetch` navigateur.
 - Ajout de `PATCH` aux réponses CORS et préflight OPTIONS (commit `ac9e89e`). Test de non-régression CORS ajouté dans `backend/papa-worker/tests/worker.test.mjs` (commit `ced13fa`).
 - À faire : exécuter les tests automatisés, déployer le Worker `atc-papa-documents` via Wrangler avec la configuration existante, tester la sélection de couverture et sa persistance. Ne pas prétendre que le déploiement est réalisé.
+
+### PAPA-COVER-026 — Sélection de couverture validée par l'utilisateur (19/12/2026)
+- **Statut : validé fonctionnellement par l'utilisateur.** Après correction locale des deux listes CORS avec `PATCH` puis redéploiement Wrangler, l'utilisateur confirme : « C'est bon, ça marche ».
+- Cause racine : la copie locale déployée ne contenait pas le correctif GitHub, malgré les déploiements précédents. Vérification `findstr` a confirmé deux lignes `GET, POST, PATCH, DELETE, OPTIONS` avant le dernier déploiement.
+- Le code GitHub contenait déjà le correctif (commit `ac9e89e`) et son test (commit `ced13fa`).
+- À vérifier ultérieurement : persistance après rechargement et vues Mosaïque/Liste si non encore testées explicitement. Ne pas redéployer inutilement.
