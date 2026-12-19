@@ -441,3 +441,6 @@
 - [ ] PAPA-UI-DIAPO — Haute priorité : valider sur téléphone version Souvenirs 1.0.16 : albums Drive au même format, clic miniature ouvre diaporama commun, navigation et retour, bouton secondaire d'ajout de photos, miniatures, trois vues. Code commité ; syntaxe JS vérifiée, tests terrain/CI non confirmés.
 
 - [ ] PAPA-UI-117 — Vérifier sur téléphone v1.0.17 : bouton + intégré à droite du titre, plus de ligne additionnelle ; clic photo → diaporama ; retour sur photo déjà vue rapide ; photo suivante préchargée ; gestion album toujours accessible. Syntaxe JS OK, tests terrain/CI non confirmés.
+
+- [ ] **PAPA-DELETE-001 — Priorité haute — À développer** : permettre la suppression sécurisée des albums créés depuis le portail (y compris les deux albums « test »), avec confirmation, suppression des photos originales optimisées, miniatures et commentaires. Préserver les albums historiques. Implémenter les routes DELETE dans Worker et Durable Object, coordination Google Drive et tests de cohérence/réessai ; ne pas annoncer fonctionnel avant déploiement Cloudflare et validation.
+- [ ] **PAPA-DELETE-002 — Priorité haute — À développer** : suppression d'une photo depuis le diaporama avec confirmation, autorisation côté Worker, retrait des deux fichiers Drive et de l'index, mise à jour galerie/compteur et tests.
