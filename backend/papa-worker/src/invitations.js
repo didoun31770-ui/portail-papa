@@ -1,0 +1,28 @@
+import { normalizeEmail, evaluateInvitation } from "./activation-policy.js";
+
+// Les invitations sont privées au Durable Object, jamais au navigateur.
+// Un code aléatoire n'est retourné qu'une fois à l'administrateur.
+export async function createInvitation(storage, { email, portal, role = "contributor", expiresAt }) {
+  const normalized = normalizeEmail(email);
+  if (!normalized || portal !== "papa" || role !== "contributor") return { status: 400, error: "invalid_invitation" };
+  if (expiresAt && (!Number.isFinite(Date.parse(expiresAt)) || Date.parse(expiresAt) <= Date.now())) return { status: 400, error: "invalid_expiration" };
+  const secret = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, "0")).join("");
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(secret));
+  const hash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+  await storage.put("invite:" + hash, { email: normalized, portal, role, active: true, expiresAt: expiresAt || null });
+  return { status: 201, token: secret };
+}
+export async function redeemInvitation(storage, { token, email, portal, uid }) {
+  if (typeof token !== "string" || !/^[0-9a-f]{64}$/.test(token) || !normalizeEmail(email) ||
+      portal !== "papa" || typeof uid !== "string" || uid.length < 1 || uid.length > 128)
+    return { status: 400, error: "invalid_request" };
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
+  const hash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+  const key = "invite:" + hash;
+  return storage.transaction(async tx => {
+    const invitation = await tx.get(key);
+    if (!evaluateInvitation({ email, portal, invitation }).allowed) return { status: 403, error: "invitation_invalid" };
+    await tx.put(key, { ...invitation, active: false, redeemedBy: uid, redeemedAt: new Date().toISOString() });
+    return { status: 200, portal, uid, role: "contributor" };
+  });
+}
