@@ -642,3 +642,5 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - **Statut : code commité, pas de test réel ni validation utilisateur de cette nouvelle interface.** L'accès aux albums Drive reste conditionné à une session Firebase autorisée. Les anciens albums restent statiques.
 - À reprendre : vérifier sur téléphone l'affichage de « Retest », l'ouverture, les trois vues, la création, l'import multiple et la connexion depuis Réglages. Contrôler la CI et corriger toute anomalie avant validation. Ne pas modifier le Worker opérationnel sans nécessité.
 - Prompt de reprise : « Reprends Portail Papa depuis les registres GitHub ; vérifie les changements de galerie unique du 19/12, la CI et le comportement réel sur téléphone avant toute autre évolution. »
+
+- 2026-12-19 : signalement téléphone v1.0.6 : lien « Mon compte » perçu comme texte non cliquable. Correction GitHub `859c8769` : bouton contrasté dans `version-b/parametres.html`, et correction lien bas de page Souvenirs. **Non encore validé sur téléphone** ; version affichée toujours 1.0.6.
