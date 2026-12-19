@@ -384,7 +384,13 @@ export default {
           body:JSON.stringify({albumId,photoId,uploaderUid:identity.uid,thumbnailDriveFileId:uploaded.id,thumbnailSize:bytes.byteLength}),
         });
         if(attached.ok)return json(201,{thumbnail:true},cors?origin:null);
-        // En cas d'échec de l'indexation, supprimer uniquement la miniature créée.
+        // Réponse incertaine : ne jamais effacer une miniature déjà indexée.
+        const check=await store.fetch("https://internal/photos/read-reference",{
+          method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({albumId,photoId}),
+        }).catch(()=>null);
+        const current=check?.ok?await check.json().catch(()=>null):null;
+        if(current?.thumbnailFileId===uploaded.id)return json(201,{thumbnail:true},cors?origin:null);
+        if(!current)return json(503,{error:"thumbnail_index_uncertain"},cors?origin:null);
         try{await deletePrivatePhoto({rootFolderId:env.PAPA_DRIVE_ROOT_FOLDER_ID,accessToken,fileId:uploaded.id});}
         catch{
           await store.fetch("https://internal/reconciliation/enqueue",{
