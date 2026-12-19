@@ -800,3 +800,9 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - **Contrôles de code :** absence de ressources Base64/Data URI ajoutées ; nettoyage des URL d'aperçu ; fonctionnalités d'ajout/suppression et PATCH de couverture préservées.
 - **Non validé en conditions réelles :** affichage des miniatures sur smartphone, changement de couverture et persistance après réouverture ; vérifier aussi les deux vues Mosaïque/Liste, l'en-tête et le cache PWA.
 - **Prompt de reprise :** « Reprendre `didoun31770-ui/portail-papa` en lisant les deux registres et l'état GitHub. Vérifier avec l'utilisateur les miniatures de la fenêtre de gestion de l'album Retest, le choix et la persistance de la couverture, puis les vues Mosaïque/Liste, l'en-tête et la PWA. Préserver les fonctions existantes et actualiser les registres après validation. »
+
+### Suivi du 19/12/2026 — Sélection de couverture non confirmée
+- Retour utilisateur : les miniatures sont visibles dans la fenêtre de gestion, mais « Choisir comme couverture » ne semble pas agir.
+- Analyse : la réponse succès/échec était affichée dans le statut de la page, masqué par la fenêtre modale. Correctif commité : retour dans la fenêtre, état d'attente et erreur explicite ; nettoyage de fermeture de la fenêtre de création corrigé.
+- Versions frontend : `private-albums.js?v=1.0.26`, `private-albums.css?v=1.0.21`.
+- **Reste à valider** : résultat réel du PATCH, persistance de la couverture et affichage dans les deux vues ; demander à l'utilisateur le texte affiché après clic.
