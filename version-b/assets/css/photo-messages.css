@@ -40,3 +40,13 @@
 .papa-confirm .papa-confirm-danger{background:#78372e;color:#fff;border-color:#78372e}
 .papa-confirm .papa-message-actions button:focus-visible{outline:3px solid var(--dark);outline-offset:3px}
 @media(max-width:420px){.papa-confirm .papa-message-body{padding:18px 16px}.papa-confirm .papa-message-actions button{flex:1}}
+
+/* Ajout de photos dans une fenêtre dédiée. */
+.papa-upload-dialog .papa-message-body{gap:12px;padding:22px}
+.papa-upload-dialog label{font-weight:600}
+.papa-upload-dialog input[type=file]{box-sizing:border-box;width:100%;min-width:0;padding:14px;border:2px dashed var(--line);border-radius:12px;background:var(--accent);color:var(--ink);font:inherit}
+.papa-upload-dialog input[type=file]::file-selector-button{border:0;border-radius:8px;background:var(--dark);color:white;padding:10px;margin-right:10px;font:inherit;cursor:pointer}
+.papa-upload-dialog .papa-upload-selection{font-size:.9rem;opacity:.8}
+.papa-upload-dialog progress{height:10px}
+.papa-upload-dialog .papa-message-actions button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:420px){.papa-upload-dialog .papa-message-actions button{flex:1}.papa-upload-dialog .papa-message-body{padding:16px}}
