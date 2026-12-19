@@ -24,7 +24,7 @@ const webp=(extras=[])=>{
 const webpChunk=(type,data=[])=>[...Array.from(type,c=>c.charCodeAt(0)),...le(data.length),...data,...(data.length%2?[0]:[])];
 const cases=[
   ["JPEG without EXIF",jpeg(),"image/jpeg",true],
-  ["JPEG with browser ICC profile",jpeg([255,226,0,18,...Array.from("ICC_PROFILE\\0",c=>c.charCodeAt(0)),1,1,0,0]),"image/jpeg",true],
+  ["JPEG with browser ICC profile",jpeg([255,226,0,17,...Array.from("ICC_PROFILE\0",c=>c.charCodeAt(0)),1,1,0,0]),"image/jpeg",true],
   ["JPEG with EXIF",jpeg([255,225,0,10,69,120,105,102,0,0,1,2]),"image/jpeg",false],
   ["JPEG with IPTC",jpeg([255,237,0,4,1,2]),"image/jpeg",false],
   ["PNG without text",png(),"image/png",true],
