@@ -188,3 +188,20 @@ test("activation refuses anonymous identity when enabled",async()=>{
  });
  assert.equal(r.status,403);
 });
+
+test("Durable Object preflight verifies a real invitation",async()=>{
+ const state={storage:{
+  data:new Map(),
+  async get(k){return this.data.get(k);},
+  async put(k,v){this.data.set(k,v);},
+  async transaction(fn){return fn(this);}
+ }};
+ const {createInvitation}=await import("../src/invitations.js");
+ const invitation=await createInvitation(state.storage,{email:"papa@example.fr",portal:"papa"});
+ const instance=new PapaAlbums(state,{});
+ const good=await instance.fetch(request("/activation/preflight","POST",{"content-type":"application/json"},JSON.stringify({token:invitation.token,email:"papa@example.fr"})));
+ assert.equal(good.status,200);
+ assert.equal((await good.json()).eligible,true);
+ const wrong=await instance.fetch(request("/activation/preflight","POST",{"content-type":"application/json"},JSON.stringify({token:invitation.token,email:"intrus@example.fr"})));
+ assert.equal(wrong.status,403);
+});
