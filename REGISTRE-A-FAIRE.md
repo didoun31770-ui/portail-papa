@@ -492,3 +492,9 @@
 - Remplacement de la liste « Photo 1 / Photo 2 » par des lignes avec aperçus miniatures dans la fenêtre de gestion d'album ; boutons de couverture et suppression conservés.
 - Fichiers : `version-b/assets/js/private-albums.js`, `version-b/assets/css/private-albums.css`, `version-b/souvenirs/index.html` (versions cache 1.0.25 / 1.0.20).
 - Contrôles statiques effectués : chargement authentifié des miniatures, révocation des URL temporaires, aucune image Base64/Data URI ajoutée. **Test réel sur mobile et confirmation utilisateur restant à effectuer.**
+
+### PAPA-COVER-023 — Bouton de couverture : retour invisible (19/12/2026)
+- **Statut :** correctif publié, test réel en attente. L'utilisateur constate que le bouton « Choisir comme couverture » ne produit aucun effet visible.
+- Diagnostic code : le résultat était envoyé vers `#private-status` derrière la boîte de dialogue ; cause éventuelle d'échec de PATCH non encore confirmée.
+- Correctif : retour de progression/succès/erreur directement dans la fenêtre ; correction d'une fermeture de dialogue de création d'album introduite lors du changement précédent ; JS `1.0.26`, CSS `1.0.21`.
+- À tester : sélectionner une photo autre que la couverture actuelle, observer le message, fermer/réouvrir et confirmer la persistance en Mosaïque/Liste. Ne pas déclarer la sauvegarde validée avant essai.
