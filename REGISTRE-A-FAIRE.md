@@ -478,3 +478,5 @@
 - [ ] **PAPA-HEADER-018 — VALIDATION** : contrôler en-tête homogène (taille, version 1.0.23, lien ⚙ Réglages) sur Accueil, Carburants, Venir, Actualités, Souvenirs, Réglages, Mon compte, et inventorier les pages secondaires ; commits `f4ede34`, `15765dd`. Vérification smartphone requise.
 
 - [ ] **PAPA-COVER-019 — PRIORITÉ HAUTE / À DÉPLOYER** : choix de couverture préparé backend/frontend mais désactivé (`COVER_ENABLED=false`) ; tester, déployer Worker, activer frontend, versionner ressources, vérifier album Retest avec 2 photos, persistance PC/mobile, défaut première photo, suppression de la couverture. Commits `23354f5`, `4c37068`.
+
+- [ ] **PAPA-PWA-020 — PRIORITÉ HAUTE / VALIDATION** : après mise à jour `sw.js` v3, vérifier fermeture/réouverture de la PWA, navigation entre pages sans F5, en-têtes/version cohérents, y compris connexion intermittente. Tester impact assumé : HTML nécessite réseau. Commits `2ed87e1`, `89f6c9d`.
