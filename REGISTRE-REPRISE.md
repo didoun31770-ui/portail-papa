@@ -793,3 +793,10 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 
 ### PROMPT DE REPRISE À COPIER
 « Reprenons le projet Portail Papa depuis les registres GitHub du dépôt didoun31770-ui/portail-papa, en particulier le point de reprise du 19 décembre 2026 dans REGISTRE-REPRISE.md et REGISTRE-A-FAIRE.md. Le Worker Cloudflare est déployé (version 80396ea6-6307-4b00-9716-cdf025b16d28) et la sélection de la photo de couverture est activée dans le frontend. Commençons par valider cette fonction dans l'album Retest, puis les correctifs du bandeau Accueil et du cache PWA. Vérifie l'état réel du dépôt avant toute modification ; évite de redévelopper les fonctions existantes, respecte les règles sans Base64 et mets à jour les deux registres. »
+
+### Reprise du 19/12/2026 — Aperçus des couvertures
+- Demande utilisateur : visualiser les photographies dans la fenêtre de sélection de couverture, plutôt que devoir compter « Photo 1, Photo 2 ».
+- **Réalisé et commité sur la branche principale :** miniatures récupérées depuis les endpoints existants du Worker, associées au numéro et aux boutons « Choisir comme couverture » / « Supprimer ». CSS dédié ; versionnement du chargement JS `1.0.25`, CSS `1.0.20`.
+- **Contrôles de code :** absence de ressources Base64/Data URI ajoutées ; nettoyage des URL d'aperçu ; fonctionnalités d'ajout/suppression et PATCH de couverture préservées.
+- **Non validé en conditions réelles :** affichage des miniatures sur smartphone, changement de couverture et persistance après réouverture ; vérifier aussi les deux vues Mosaïque/Liste, l'en-tête et le cache PWA.
+- **Prompt de reprise :** « Reprendre `didoun31770-ui/portail-papa` en lisant les deux registres et l'état GitHub. Vérifier avec l'utilisateur les miniatures de la fenêtre de gestion de l'album Retest, le choix et la persistance de la couverture, puis les vues Mosaïque/Liste, l'en-tête et la PWA. Préserver les fonctions existantes et actualiser les registres après validation. »
