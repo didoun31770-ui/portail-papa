@@ -41,6 +41,20 @@ export async function provisionPapaMember(env,{uid,email}){
     method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+token},
     body:JSON.stringify({writes}),signal:AbortSignal.timeout(10000)
   });
-  if(!response.ok){if(response.status===409||response.status===412)throw Error("member_already_exists");throw Error("provisioning_unavailable");}
+  if(!response.ok){
+    if(response.status===409||response.status===412){
+      const headers={authorization:"Bearer "+token};
+      const [pr,mr]=await Promise.all([
+        fetch("https://firestore.googleapis.com/v1/"+profile,{headers,signal:AbortSignal.timeout(10000)}),
+        fetch("https://firestore.googleapis.com/v1/"+membership,{headers,signal:AbortSignal.timeout(10000)})
+      ]);
+      if(pr.ok&&mr.ok){
+        const [p,m]=await Promise.all([pr.json(),mr.json()]);
+        if(p.fields?.active?.booleanValue===true&&p.fields?.role?.stringValue==="contributor"&&p.fields?.email?.stringValue===email&&m.fields?.active?.booleanValue===true&&m.fields?.role?.stringValue==="contributor")return {provisioned:true,alreadyPresent:true};
+      }
+      throw Error("member_conflict");
+    }
+    throw Error("provisioning_unavailable");
+  }
   return {provisioned:true};
 }
