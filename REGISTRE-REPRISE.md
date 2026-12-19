@@ -680,3 +680,8 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - GitHub Actions **Papa Worker checks** sur commit `1de7a3210bb13080cdf1b4e7f736cea19504d931` : **completed/success** (vérifié via GitHub). Les échecs précédents concernaient les tests devenus obsolètes et fixtures d'authentification.
 - Contrôle du code : `DELETE` figure déjà dans CORS ; vérification propriétaire photo/superadmin ; album vide seulement côté DO ; fichiers Drive supprimés avant index ; `DELETE_ENABLED=false` et CSS `[hidden]` conservent les corbeilles invisibles.
 - **Non validé** : tests bout-en-bout réels avec Drive/Cloudflare, déploiement du Worker, activation UI et test sur téléphone. Aucune suppression de donnée. Déploiement Cloudflare impossible depuis les outils actuellement accessibles ; intervention par environnement Wrangler authentifié requise.
+
+### 2026-12-19 — Autorisations de suppression albums multi-auteurs
+- Correction commit `0ebbc1d` : ajout de l'action interne `/photos/can-delete` ; autorise auteur de la photo, créateur de l'album ou superadmin, refuse les tiers ; contrôle **avant** toute suppression Drive et recontrôle transactionnel lors de la suppression d'index. Permet au créateur de supprimer un album contenant des photos ajoutées par d'autres.
+- Tests commit `0b84c1f` : créateur/contributeur/tiers et photo inexistante. Workflow « Papa Worker checks » **queued** au dernier contrôle ; résultat à vérifier.
+- **Aucun déploiement Cloudflare ni suppression réelle**. UI `DELETE_ENABLED=false` ; conservation des données. Reprendre par validation CI, tests intégrés et déploiement Cloudflare authentifié, puis activation UI.
