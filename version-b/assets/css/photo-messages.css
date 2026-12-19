@@ -30,3 +30,13 @@
 @media(hover:none){.photo-drop{padding:12px;font-size:13px;border-style:solid}}
 
 .album-draft-list{display:grid;gap:10px}.album-draft-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:10px}.album-draft-row strong{flex:1;min-width:120px}.album-draft-row small{color:var(--ink)}.album-draft-row button{padding:7px 10px}.papa-message input[type=text]{box-sizing:border-box;display:block;width:100%;margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+
+/* Confirmation de suppression, harmonisée avec les fenêtres du portail. */
+.papa-confirm .papa-message-body{display:flex;align-items:center;gap:16px;padding:24px 20px}
+.papa-confirm-icon{flex:0 0 52px;width:52px;height:52px;border-radius:16px;background:var(--accent);position:relative}
+.papa-confirm-icon::before{content:"";position:absolute;inset:12px;background:var(--dark);mask:url('../animations/trash.svg') center/contain no-repeat;-webkit-mask:url('../animations/trash.svg') center/contain no-repeat}
+.papa-confirm .papa-message-body p{flex:1;min-width:0;overflow-wrap:anywhere}
+.papa-confirm .papa-message-actions{justify-content:flex-end;flex-wrap:wrap}
+.papa-confirm .papa-confirm-danger{background:#78372e;color:#fff;border-color:#78372e}
+.papa-confirm .papa-message-actions button:focus-visible{outline:3px solid var(--dark);outline-offset:3px}
+@media(max-width:420px){.papa-confirm .papa-message-body{padding:18px 16px}.papa-confirm .papa-message-actions button{flex:1}}
