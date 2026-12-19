@@ -503,3 +503,9 @@
 - **Priorité : haute — Statut : diagnostic en attente côté Worker.** L'utilisateur confirme que le bouton répond mais affiche « Choix non enregistré : Failed to fetch ».
 - Hypothèse prioritaire : requête préliminaire CORS `OPTIONS` ne permettant pas `PATCH` avec `Authorization, Content-Type`, ou problème réseau. **Non vérifié** ; aucun accès réseau de test au Worker depuis l'environnement actuel.
 - Prochaine action : vérifier la configuration CORS et la route `PATCH /v1/papa/albums/:id` dans le code source du Worker Cloudflare ; ne pas modifier le frontend à l'aveugle. Tester ensuite la persistance.
+
+### PAPA-COVER-025 — Cause CORS PATCH identifiée et corrigée dans GitHub (19/12/2026)
+- **Statut :** code corrigé et commité ; **déploiement Cloudflare et validation réelle en attente**.
+- Source Worker retrouvée dans `backend/papa-worker/src/index.js`. Deux listes `Access-Control-Allow-Methods` omettaient `PATCH`, pourtant implémenté par la route de couverture : explication du `Failed to fetch` navigateur.
+- Ajout de `PATCH` aux réponses CORS et préflight OPTIONS (commit `ac9e89e`). Test de non-régression CORS ajouté dans `backend/papa-worker/tests/worker.test.mjs` (commit `ced13fa`).
+- À faire : exécuter les tests automatisés, déployer le Worker `atc-papa-documents` via Wrangler avec la configuration existante, tester la sélection de couverture et sa persistance. Ne pas prétendre que le déploiement est réalisé.
