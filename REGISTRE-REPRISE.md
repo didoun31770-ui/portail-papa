@@ -727,3 +727,9 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - `private-albums.js` commit `3526c9c` : clic + Album ouvre un dialogue de création (nom, Annuler, Créer, état réel de l'appel API, confirmation, Terminer) sans défilement pour utilisateur connecté ; le parcours connexion conserve l'aide existante. Pas de changement Worker.
 - `photo-messages.css` commit `8ba49a7` : charte graphique et mobile ; `souvenirs/index.html` commit `deaccac` : cache-busting CSS v5, JS 1.0.22.
 - À tester : affichage téléphone/PC, annulation, création unique, affichage nouvel album, erreur réseau ; ne pas confondre publication avec validation utilisateur.
+
+### 2026-12-19 — Retrait du panneau bas de gestion des albums
+- Demande utilisateur : retirer le panneau en bas de page, devenu redondant avec les modales ; ne pas retirer la barre de navigation fixe.
+- `souvenirs/index.html` commit `8f0cc5b` : section `private-souvenirs-section` conservée techniquement pour les références JS, mais définitivement masquée (`hidden`, `display:none`) ; ressources JS v1.0.23/CSS v6.
+- `private-albums.js` commit `17c80f6` : suppression photo par photo disponible depuis la modale + de chaque album (chargement réel de toutes les photos), connexion non établie renvoie aux paramètres.
+- `photo-messages.css` commit `0df8f2f` : présentation de la gestion des photos dans la fenêtre. Aucune suppression de données effectuée. Test mobile à confirmer.
