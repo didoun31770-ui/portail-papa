@@ -41,3 +41,12 @@
 
 /* PAPA-109 — la dernière rangée de photos doit pouvoir dépasser la barre fixe. */
 .album-list{padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px))}
+
+/* Diaporama : chaque image conserve son ratio natif (portrait/paysage). */
+.viewer .slide{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;max-width:1100px;width:100%;margin:12px auto;gap:0}
+.viewer .slide img{display:block;width:auto;height:auto;max-width:calc(100% - 110px);max-height:calc(100dvh - 185px);object-fit:contain;flex:0 1 auto}
+.viewer .slide #prev,.viewer .slide #next{position:absolute;top:50%;transform:translateY(-50%);z-index:1}
+.viewer .slide #prev{left:0}.viewer .slide #next{right:0}
+@media(max-width:480px){
+ .viewer .slide img{max-width:calc(100% - 76px);max-height:calc(100dvh - 170px)}
+}
