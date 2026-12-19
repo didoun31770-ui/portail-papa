@@ -599,3 +599,9 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Client : génération d'une miniature depuis la photo optimisée, upload de la photo puis miniature associée, affichage paresseux via IntersectionObserver et ouverture de la photo optimisée sur clic. Compatibilité des photos anciennes sans miniature (fallback vers photo optimisée).
 - **Attention** : deux appels réseau distincts ; si le second échoue, la photo principale demeure indexée sans miniature, erreur explicite. Pas de transaction globale atomique des deux fichiers. Un échec indéterminé peut nécessiter réconciliation manuelle.
 - Contrôles de présence des routes, associations et absence de Base64 effectués sur sources GitHub ; **aucun test Node/browser réel ni déploiement Cloudflare effectué**. Variable `PAPA_UPLOAD_ENABLED` doit être vérifiée : si `false`, upload bloqué en production. Vérifier également l'absence de régression des tests Worker avant déploiement.
+
+### 2026-12-19 — Renforcement miniatures et tests CI
+- Commit `813acc5` : la génération de miniatures tente désormais plusieurs réductions de dimensions en plus des niveaux de compression pour respecter le plafond de 60 Ko.
+- Commit `1ae5e5e` : ajout de `backend/papa-worker/test/photo-thumbnail.test.mjs` couvrant association unique, compatibilité anciennes photos, contrôle propriétaire, doublons et tailles invalides.
+- Commit `7a87080` : ajout du workflow `.github/workflows/papa-photo-tests.yml` : tests Node 22, vérification syntaxique, absence de Base64/Data URI d'images et existence des ressources essentielles.
+- **CI non encore confirmée** : la recherche de workflow run pour ce commit ne retournait aucun résultat au moment de la vérification. Ne pas annoncer tests passés. Worker Cloudflare non déployé ; la variable `PAPA_UPLOAD_ENABLED` et l'essai réel restent à contrôler.
