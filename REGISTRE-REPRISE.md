@@ -763,3 +763,8 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Correctif commit `2ed87e1` : cache shell v3, suppression des anciennes générations à l'activation, navigation HTML exclusivement en réseau avec `cache:no-store` ; images/CSS/JS restent disponibles depuis cache en cas d'échec réseau. Conséquence assumée : pages HTML non accessibles hors ligne.
 - `theme-install.js` commit `89f6c9d` : enregistrement SW `updateViaCache:none` et contrôle `registration.update()` ; cache-busting v3 sur les sept pages principales.
 - À tester sur PWA installée après publication : première ouverture (mise à jour SW), fermeture/réouverture, navigation sans rechargement manuel, comportements hors ligne, pages secondaires ; aucune validation utilisateur à ce stade.
+
+### 2026-12-19 — Bandeau Accueil encore comprimé
+- Cause vérifiée : `home-visit.css` conservait `.home-screen .top.wrap` (51px/5px) et `.home-screen .top .mark` (32px), plus spécifiques que les règles communes de `style.css`.
+- Correctif commit `f9e6a97` : surcharge ciblée `header.top` pour rétablir les dimensions communes sans modifier la compacité du contenu d'accueil ; `index.html` cache-bust `home-visit.css?v=9`, commit `d07b7a3`.
+- À confirmer sur smartphone.
