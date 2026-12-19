@@ -670,3 +670,8 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 ### 2026-12-19 — Contrôle avant activation des suppressions
 - Correction critique commit `de488b0498662b8f8703452cf8e43207811c0fa3` : `photoParts` doit être initialisé avant `albumDeleteRoute` dans le Worker (évite ReferenceError sur les requêtes). Les workflows GitHub « Papa Worker checks » et « Papa - tests photos et ressources » étaient **en attente (queued)** lors du contrôle.
 - Aucun accès de déploiement Cloudflare disponible ici ; ne pas affirmer que le Worker a été déployé. Ne pas incrémenter la version publique ni activer la suppression UI avant réussite CI et déploiement. Photos et albums inchangés.
+
+### 2026-12-19 — CI suppressions : corrections de tests et garde-fou
+- CI du commit `de488b0` : 193/194 et 197/198 réussis, échec unique du test ancien « DELETE non autorisé » (DELETE est désormais une méthode prévue). Test remplacé par PUT non autorisé ; tests supplémentaires d'accès anonyme ajoutés.
+- CI `3225723` : tests supplémentaires ont révélé qu'en l'absence de binding `PAPA_ALBUMS`, le Worker retourne 503 avant vérification Firebase ; fixtures corrigées au commit `1de7a32`. Résultat de ce dernier commit à vérifier.
+- **Sécurité** : contrôles de suppression explicitement masqués via `DELETE_ENABLED=false` et CSS `[hidden]`, jusqu'à tests et déploiement Cloudflare. Ne pas activer sans validation. Aucun fichier supprimé.
