@@ -128,6 +128,21 @@ export class PapaAlbums {
       });
       return album ? json(201, { album }, false) : json(409, { error: "quota" }, false);
     }
+    if (action === "/albums/set-cover" && request.method === "POST") {
+      const {albumId,photoId,uid,role}=await request.json();
+      if(!validId(albumId)||!validId(photoId)||typeof uid!=="string"||!uid)return json(400,{error:"invalid_id"},false);
+      const result=await this.state.storage.transaction(async tx=>{
+        const albums=await tx.get("albums")||[];
+        const album=albums.find(a=>a.id===albumId);
+        if(!album)return {status:404,error:"album_not_found"};
+        if(album.creatorUid!==uid&&role!=="superadmin")return {status:403,error:"not_authorized"};
+        const photos=await tx.get("photos:"+albumId)||[];
+        if(!photos.some(p=>p.id===photoId))return {status:404,error:"photo_not_found"};
+        await tx.put("albums",albums.map(a=>a.id===albumId?{...a,coverPhotoId:photoId}:a));
+        return {status:200,coverPhotoId:photoId};
+      });
+      return json(result.status,result.coverPhotoId?{coverPhotoId:result.coverPhotoId}:{error:result.error},false);
+    }
     if (action === "/albums/delete" && request.method === "POST") {
       const {albumId,uid,role}=await request.json();
       if(!validId(albumId))return json(400,{error:"invalid_id"},false);
@@ -384,7 +399,7 @@ export default {
       (commentParts.length === 6 || validId(commentParts[6]));
     if (!albumRoute && !albumDeleteRoute && !commentRoute && !photoListRoute && !privatePhotoRoute && !thumbnailRoute) return json(404, { error: "not_found" }, cors ? origin : null);
     if (thumbnailRoute && !["GET","POST"].includes(request.method)) return json(405,{error:"method_denied"},cors ? origin : null);
-    if (albumDeleteRoute && request.method !== "DELETE") return json(405,{error:"method_denied"},cors ? origin : null);
+    if (albumDeleteRoute && !["DELETE","PATCH"].includes(request.method)) return json(405,{error:"method_denied"},cors ? origin : null);
     if (privatePhotoRoute && !["GET","DELETE"].includes(request.method)) return json(405,{error:"method_denied"},cors ? origin : null);
     if (photoListRoute && !["GET", "POST"].includes(request.method)) return json(405, { error: "method_denied" }, cors ? origin : null);
     if (albumRoute && !["GET", "POST"].includes(request.method)) return json(405, { error: "method_denied" }, cors ? origin : null);
@@ -451,6 +466,12 @@ export default {
         }
         return json(attached.status,{error:"thumbnail_attach_failed"},cors?origin:null);
       }catch{return json(503,{error:"thumbnail_upload_unavailable"},cors?origin:null);}
+    }
+    if(albumDeleteRoute&&request.method==="PATCH"){
+      let body;try{body=await request.json();}catch{return json(400,{error:"invalid_json"},cors?origin:null);}
+      if(!body||Object.keys(body).length!==1||!validId(body.coverPhotoId))return json(400,{error:"invalid_cover"},cors?origin:null);
+      const result=await store.fetch("https://internal/albums/set-cover",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({albumId:photoParts[4],photoId:body.coverPhotoId,uid:identity.uid,role:identity.role})});
+      return json(result.status,await result.json(),cors?origin:null);
     }
     if(albumDeleteRoute){
       const albumId=url.pathname.split("/")[4];
