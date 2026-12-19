@@ -1,7 +1,6 @@
 // Finalisation d'une activation : le contrôle d'identité Firebase doit être réalisé
 // par le Worker AVANT cet appel. Le secret d'invitation ne donne aucun droit seul.
-import { normalizeEmail } from "./activation-policy.js";
-import { checkInvitation } from "./invitations.js";
+import { normalizeEmail, evaluateInvitation } from "./activation-policy.js";
 export async function finalizeActivation({ storage, token, identity, provision }) {
   if (!identity || identity.emailVerified !== true || typeof identity.uid !== "string" ||
       !/^[a-zA-Z0-9_-]{1,128}$/.test(identity.uid) || !normalizeEmail(identity.email))
@@ -20,8 +19,8 @@ export async function finalizeActivation({ storage, token, identity, provision }
       return { status: 200, alreadyRedeemed: true };
     if (invitation?.pendingUid && invitation.pendingUid !== identity.uid)
       return { status: 409, error: "invitation_reserved" };
-    const check = await checkInvitation({get: k=>tx.get(k),transaction:fn=>fn(tx)},args);
-    if (check.status!==200) return check;
+    if (!evaluateInvitation({email:args.email,portal:args.portal,invitation}).allowed)
+      return {status:403,error:"invitation_invalid"};
     await tx.put(key,{...invitation,pendingUid:identity.uid});
     return {status:200};
   });
