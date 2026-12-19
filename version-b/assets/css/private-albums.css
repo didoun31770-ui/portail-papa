@@ -8,3 +8,9 @@
 .private-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:12px 0}
 .private-photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
 #private-status{min-height:1.5em}
+
+.private-photo-button{padding:0;border:0;border-radius:12px;background:#e6ece7;overflow:hidden;cursor:pointer;aspect-ratio:4/3;width:100%}
+.private-photo-dialog{max-width:min(96vw,1100px);max-height:95vh;border:0;border-radius:14px;padding:12px;background:#14241f;color:#fff}
+.private-photo-dialog::backdrop{background:#000c}
+.private-photo-dialog img{display:block;max-width:100%;max-height:80vh;object-fit:contain;margin:8px auto}
+.private-photo-dialog button{padding:10px 18px;border-radius:8px;cursor:pointer}
