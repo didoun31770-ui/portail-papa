@@ -7,6 +7,7 @@ export async function finalizeActivation({ storage, token, identity, provision }
       !/^[a-zA-Z0-9_-]{1,128}$/.test(identity.uid) || !normalizeEmail(identity.email))
     return { status: 403, error: "verified_identity_required" };
   if (typeof provision !== "function") return { status: 503, error: "provisioning_unavailable" };
+  if (typeof token !== "string" || !/^[0-9a-f]{64}$/.test(token)) return {status:400,error:"invalid_invitation_token"};
   const args = { token, email: normalizeEmail(identity.email), portal: "papa", uid: identity.uid };
   // Le Durable Object sérialise ses opérations de stockage. La réservation est liée
   // à l'UID vérifié ; les tentatives concurrentes d'un autre compte sont refusées.
@@ -32,10 +33,11 @@ export async function finalizeActivation({ storage, token, identity, provision }
     // réservation pour permettre une reprise vérifiée, sans ouvrir l'invitation.
     return {status:503,error:"provisioning_pending",retryable:true};
   }
-  await storage.transaction(async tx=>{
+  const completed = await storage.transaction(async tx=>{
     const invitation=await tx.get(key);
-    if(invitation?.pendingUid===identity.uid)
-      await tx.put(key,{...invitation,active:false,redeemedBy:identity.uid,redeemedAt:new Date().toISOString(),pendingUid:null});
+    if(invitation?.pendingUid!==identity.uid) return false;
+    await tx.put(key,{...invitation,active:false,redeemedBy:identity.uid,redeemedAt:new Date().toISOString(),pendingUid:null});
+    return true;
   });
-  return {status:200,activated:true};
+  return completed ? {status:200,activated:true} : {status:409,error:"finalization_conflict"};
 }
