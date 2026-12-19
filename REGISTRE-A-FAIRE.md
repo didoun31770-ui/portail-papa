@@ -466,3 +466,5 @@
 - [ ] **PAPA-DIALOG-012 — TEST** : vérifier sur mobile et PC la nouvelle confirmation de suppression, boutons Annuler/Supprimer, fermeture clavier, suppression effective ; mise à jour fichiers commit `2184c25`. Le test réel de suppression d'album avec boîte native avait réussi.
 
 - [ ] **PAPA-UPLOAD-013 — VALIDATION** : tester la nouvelle fenêtre d'ajout de photos depuis + sur mobile et PC ; 1 puis plusieurs images ; animation des étapes, fermeture/annulation, miniature et absence de doublons ; code publié commit `6fc6fcc`, validation utilisateur attendue.
+
+- [ ] **PAPA-ALBUM-014 — VALIDATION** : tester bouton + Album : message box, nom, Annuler, création réelle unique, retour succès, nouvel album visible, affichage mobile. Publication commit `deaccac`, validation utilisateur attendue.
