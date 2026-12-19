@@ -41,3 +41,21 @@ test("refuse code lie a autre adresse",async()=>{
  const result=await finalizeActivation({storage,token,identity:{...identity,email:"intrus@example.fr"},provision:async()=>{}});
  assert.equal(result.status,403);
 });
+
+test("reprise autorisee apres expiration pour UID deja reserve",async()=>{
+ const {storage,token}=await setup();
+ const failed=await finalizeActivation({storage,token,identity,provision:async()=>{throw Error("temporary");}});
+ assert.equal(failed.status,503);
+ const key=[...storage.data.keys()][0];
+ await storage.put(key,{...await storage.get(key),expiresAt:"2020-01-01T00:00:00Z"});
+ const resumed=await finalizeActivation({storage,token,identity,provision:async()=>{}});
+ assert.equal(resumed.status,200);
+ assert.equal(resumed.activated,true);
+});
+test("une invitation consommee ne permet pas de rejouer avec une autre adresse",async()=>{
+ const {storage,token}=await setup();
+ assert.equal((await finalizeActivation({storage,token,identity,provision:async()=>{}})).status,200);
+ const replay=await finalizeActivation({storage,token,identity:{...identity,email:"intrus@example.fr"},provision:async()=>{}});
+ assert.equal(replay.status,403);
+ assert.equal(replay.alreadyRedeemed,undefined);
+});
