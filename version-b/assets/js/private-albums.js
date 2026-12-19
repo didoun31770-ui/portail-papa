@@ -61,7 +61,7 @@ function openCreateAlbumDialog(){
   let busy=false,completed=false;
   cancel.addEventListener("click",()=>{if(!busy)dialog.close();});
   dialog.addEventListener("cancel",e=>{if(busy)e.preventDefault()});
-  dialog.addEventListener("close",()=>dialog.remove(),{once:true});
+  dialog.addEventListener("close",()=>{clearManagePreviews();dialog.remove();},{once:true});
   const submit=async()=>{
     if(completed){dialog.close();return;}
     if(busy)return;
@@ -116,7 +116,10 @@ function openPhotoUploadDialog(targetId,albumTitle){
   body.append(subtitle,label,picker,selection,state,bar);
   const manageHeading=element("p","Photographies existantes");manageHeading.className="papa-upload-manage-title";
   const manageList=document.createElement("div");manageList.className="papa-upload-manage-list";
+  let managePreviewUrls=[];
+  const clearManagePreviews=()=>{managePreviewUrls.forEach(URL.revokeObjectURL);managePreviewUrls=[];};
   const showManage=async()=>{
+    clearManagePreviews();
     manageList.replaceChildren();
     try{
       const data=await api("/v1/papa/albums/"+targetId+"/photos");
@@ -128,7 +131,11 @@ function openPhotoUploadDialog(targetId,albumTitle){
       const selectedCover=items.some(p=>p.id===album?.coverPhotoId)?album.coverPhotoId:items[0]?.id;
       for(let i=0;i<items.length;i++){
         const item=items[i],row=document.createElement("div");row.className="papa-upload-manage-row";
-        row.append(element("span","Photo "+(i+1)));
+        const preview=document.createElement("img");preview.className="papa-upload-manage-preview";preview.alt="Aperçu de la photo "+(i+1);preview.loading="lazy";
+        const label=element("span","Photo "+(i+1));label.className="papa-upload-manage-label";
+        row.append(preview,label);
+        const previewPath="/v1/papa/albums/"+targetId+"/photos/"+item.id+(item.thumbnailSize?"/thumbnail":"");
+        api(previewPath).then(blob=>{if(!row.isConnected)return;const url=URL.createObjectURL(blob);managePreviewUrls.push(url);preview.src=url;}).catch(()=>{preview.alt="Aperçu indisponible";});
         const cover=element("button",item.id===selectedCover?"Couverture actuelle":"Choisir comme couverture");cover.type="button";cover.disabled=item.id===selectedCover;cover.className="papa-cover-choice";
         cover.addEventListener("click",async()=>{cover.disabled=true;try{await api("/v1/papa/albums/"+targetId,{method:"PATCH",body:{coverPhotoId:item.id}});await refresh();await showManage();message("Photo de couverture enregistrée.");}catch(error){cover.disabled=false;message("Choix non enregistré : "+error.message);}});
         if(COVER_ENABLED)row.append(cover);
