@@ -8,7 +8,7 @@ const albumAction=document.querySelector(".album-actions button");
 const createPanel=document.querySelector("#private-create");
 const panel=document.querySelector("#private-souvenirs-section");
 if(albumAction)albumAction.addEventListener("click",()=>{
-  panel.scrollIntoView({behavior:"smooth",block:"start"});
+  panel.hidden=false;panel.scrollIntoView({behavior:"smooth",block:"start"});
   if(root.hidden){document.querySelector("#private-status").focus();return;}
   createPanel.hidden=false;
   document.querySelector("#private-title").focus({preventScroll:true});
@@ -82,7 +82,7 @@ async function refresh(){
       }
       const manage=element("button","Ajouter des photos / commenter");
       manage.type="button";manage.className="private-manage-album";
-      manage.addEventListener("click",()=>selectAlbum(album.id).then(()=>panel.scrollIntoView({behavior:"smooth",block:"start"})).catch(e=>message(e.message)));
+      manage.addEventListener("click",()=>{panel.hidden=false;return selectAlbum(album.id).then(()=>panel.scrollIntoView({behavior:"smooth",block:"start"})).catch(e=>message(e.message));});
       card.append(manage);
     }catch{detail.textContent="Album momentanément indisponible";}
   }
