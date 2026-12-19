@@ -533,3 +533,12 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Diagnostic réel interface Mon compte : « Connexion OAuth réussie. Dossier Drive accessible : Papa - ATC Documents. » **Connexion Firebase/OAuth/Drive validée en production.**
 - Bloquant sécurité : access token OAuth publié dans conversation ; révoquer autorisation Google de l'application ATC Documents, puis refaire OAuth Playground et enregistrer nouveau refresh token Cloudflare. Cette révocation invalidera le jeton actuellement stocké, donc ne pas tester Worker entre révocation et rotation.
 - Upload reste désactivé ; sous-dossiers albums et transferts réels non testés. Ancien dossier Papa conservé intact.
+
+
+### 2026-12-19 — Portail Papa : échec import photo, diagnostic préparé
+- Sur PC, albums privés consultables, sélection d'album confirmée (« 0 photo(s) dans cet album »), upload activé dans Cloudflare (`PAPA_UPLOAD_ENABLED=true`).
+- Envoi d'un PNG : `photo_upload_unavailable` ; requête POST HTTP 503 vers 05:39. Journaux HTTP disponibles, mais aucun journal Worker ; l'ancien catch masquait l'exception.
+- Correctif ciblé commité sur main : `7b1b728`, `backend/papa-worker/src/index.js`, journal `papa_photo_upload_failed` avec code interne strictement filtré et nom de type ; réponse client inchangée. **Non déployé / non testé en production à ce stade.**
+- L'utilisateur souhaite différer la rotation du jeton Google exposé ; ne pas relancer OAuth pour ce diagnostic. Ne pas modifier le Worker Ispagnac.
+- **Reprise :** vérifier l'état réel du dépôt et le déploiement du Worker Papa, déployer le commit si nécessaire, refaire un seul envoi, consulter les journaux Worker, identifier la cause et corriger. Préserver les données et tester la non-régression.
+- **Prompt de reprise :** « Reprends Portail Papa, consulte REGISTRE-A-FAIRE.md et REGISTRE-REPRISE.md puis le dépôt GitHub. Le POST photo retourne 503 photo_upload_unavailable ; un journal sûr a été ajouté au Worker Papa au commit 7b1b728, à déployer et diagnostiquer. Ne touche pas Ispagnac ni OAuth. »
