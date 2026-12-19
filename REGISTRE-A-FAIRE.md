@@ -472,3 +472,5 @@
 - [ ] **PAPA-ALBUM-015 — VALIDATION** : vérifier disparition du panneau « Gestion des albums » en bas, barre de navigation conservée, création/ajout photo en modales, suppression des photos existantes dans + ; commits `17c80f6`, `8f0cc5b`. Contrôler mobile et PC.
 
 - [ ] **PAPA-NAV-016 — VALIDATION** : vérifier sur smartphone que la dernière rubrique Réglages et le dernier album Souvenirs restent entièrement visibles au défilement maximum, sans être cachés par la barre fixe ; test PWA et Chrome, commits `e5d15a2`, `a56a85a`.
+
+- [ ] **PAPA-SLIDE-017 — VALIDATION** : diaporama Retest, passer image 16:9 puis photo portrait et retour, vérifier adaptation du cadre et absence de recadrage sur mobile et PC ; commits `c359bb3`, `17924cf`.
