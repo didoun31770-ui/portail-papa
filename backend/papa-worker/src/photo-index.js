@@ -41,7 +41,7 @@ export async function listPhotoMetadata(storage, albumId) {
     return { status: 404, error: "album_not_found" };
   const photos = await storage.get("photos:" + albumId) || [];
   // Internal Drive identifiers never leave the index API.
-  return { status: 200, photos: photos.map(({ driveFileId, ...publicMetadata }) => publicMetadata) };
+  return { status: 200, photos: photos.map(({ driveFileId, thumbnailDriveFileId, ...publicMetadata }) => publicMetadata) };
 }
 export async function findPhotoForAuthorizedRead(storage, albumId, photoId) {
   if (!safeId(albumId) || !safeId(photoId)) return null;
@@ -61,4 +61,27 @@ export async function isDriveFileIndexed(storage, fileId) {
       return {status:200,indexed:true};
   }
   return {status:200,indexed:false};
+}
+
+// Association atomique d'une miniature à une photographie existante.
+// Compatible avec les anciens enregistrements qui n'ont pas de miniature.
+export async function attachPhotoThumbnail(storage,{albumId,photoId,uploaderUid,thumbnailDriveFileId,thumbnailSize}){
+  if(!safeId(albumId)||!safeId(photoId)||!safeUid(uploaderUid)||
+     typeof thumbnailDriveFileId!=="string"||!DRIVE_ID.test(thumbnailDriveFileId)||
+     !Number.isSafeInteger(thumbnailSize)||thumbnailSize<12||thumbnailSize>100_000)
+    return {status:400,error:"invalid_thumbnail_metadata"};
+  return storage.transaction(async tx=>{
+    const key="photos:"+albumId;
+    const photos=await tx.get(key)||[];
+    const index=photos.findIndex(p=>p.id===photoId);
+    if(index<0)return {status:404,error:"photo_not_found"};
+    const photo=photos[index];
+    if(photo.uploaderUid!==uploaderUid)return {status:403,error:"thumbnail_owner_denied"};
+    if(photo.thumbnailDriveFileId)return {status:409,error:"thumbnail_already_exists"};
+    if(photos.some(p=>p.driveFileId===thumbnailDriveFileId||p.thumbnailDriveFileId===thumbnailDriveFileId))
+      return {status:409,error:"duplicate_drive_file"};
+    photos[index]={...photo,thumbnailDriveFileId,thumbnailSize};
+    await tx.put(key,photos);
+    return {status:200,photo:photos[index]};
+  });
 }
