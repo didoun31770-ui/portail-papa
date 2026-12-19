@@ -654,3 +654,8 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Retour utilisateur v1.0.16 : affichage photos validé mais action ajout/commentaire crée une ligne supplémentaire ; chargement photo Drive plus lent que les images statiques.
 - GitHub : bouton d'action compact « ＋ » à droite du titre, sans ligne additionnelle ; cache mémoire des photos optimisées Drive déjà chargées, déduplication des requêtes en cours, préchargement de la suivante après affichage ; `souvenirs/index.html` v1.0.17 avec nouveaux paramètres de cache. Aucune modification du Worker ni de Drive.
 - Syntaxe des deux JS contrôlée. **Tests fonctionnels sur téléphone et CI non confirmés.** Tester les trois vues, le diaporama, l'action +, le retour arrière, le chargement et la persistance des photos. Les photos Drive peuvent rester plus lentes au premier affichage.
+
+### 2026-12-19 — Demande suppression albums et photos
+- L'utilisateur demande la suppression des deux albums « test » et, de façon générale, la suppression d'albums créés dans l'application ainsi que de photos individuelles.
+- Audit du Worker `backend/papa-worker/src/index.js` : routes albums actuellement GET/POST seulement ; photo individuelle GET seulement ; DELETE n'existe que pour commentaires. La suppression nécessite développement backend, gestion cohérente des fichiers Drive et index Durable Object, contrôles d'accès, confirmations UI et tests. **Aucune suppression effectuée et aucune fonctionnalité DELETE annoncée comme opérationnelle.**
+- Préserver Cascade d'Ars et Via Ferrata (ressources statiques GitHub). Ne pas supprimer « test » sans confirmation utilisateur au moment de l'action. Prochaine étape : implémenter et tester les suppressions puis déployer le Worker avant test mobile.
