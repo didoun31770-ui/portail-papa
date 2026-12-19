@@ -8,10 +8,8 @@ const albumAction=document.querySelector(".album-actions button");
 const createPanel=document.querySelector("#private-create");
 const panel=document.querySelector("#private-souvenirs-section");
 if(albumAction)albumAction.addEventListener("click",()=>{
-  panel.hidden=false;panel.scrollIntoView({behavior:"smooth",block:"start"});
-  if(root.hidden){document.querySelector("#private-status").focus();return;}
-  createPanel.hidden=false;
-  document.querySelector("#private-title").focus({preventScroll:true});
+  if(root.hidden){panel.hidden=false;panel.scrollIntoView({behavior:"smooth",block:"start"});document.querySelector("#private-status").focus();return;}
+  openCreateAlbumDialog();
 });
 const status=document.querySelector("#private-status");
 const list=document.querySelector("#private-list");
@@ -47,6 +45,43 @@ async function api(path,{method="GET",body,mime}={}){
     ?response.blob():response.json();
 }
 
+function openCreateAlbumDialog(){
+  const dialog=document.createElement("dialog");dialog.className="papa-message papa-create-dialog";
+  const heading=element("h2","Créer un album");
+  const body=document.createElement("div");body.className="papa-message-body";
+  const label=element("label","Nom de l’album");label.htmlFor="papa-new-album-name";
+  const name=document.createElement("input");name.type="text";name.id="papa-new-album-name";name.maxLength=100;name.required=true;name.placeholder="Ex. Notre prochaine escapade";
+  const state=element("p","");state.setAttribute("role","status");state.setAttribute("aria-live","polite");state.hidden=true;
+  body.append(label,name,state);
+  const actions=document.createElement("div");actions.className="papa-message-actions";
+  const cancel=element("button","Annuler");cancel.type="button";
+  const create=element("button","Créer l’album");create.type="button";create.className="primary";
+  actions.append(cancel,create);dialog.append(heading,body,actions);document.body.append(dialog);
+  let busy=false,completed=false;
+  cancel.addEventListener("click",()=>{if(!busy)dialog.close();});
+  dialog.addEventListener("cancel",e=>{if(busy)e.preventDefault()});
+  dialog.addEventListener("close",()=>dialog.remove(),{once:true});
+  const submit=async()=>{
+    if(completed){dialog.close();return;}
+    if(busy)return;
+    const value=name.value.trim();if(!value){name.setCustomValidity("Indique un nom pour l’album.");name.reportValidity();return;}
+    name.setCustomValidity("");busy=true;name.disabled=true;create.disabled=true;cancel.hidden=true;
+    state.hidden=false;state.dataset.state="working";state.textContent="Création de l’album en cours…";
+    try{
+      await api("/v1/papa/albums",{method:"POST",body:{title:value}});
+      await refresh();message("Album « "+value+" » créé.");
+      state.dataset.state="success";state.textContent="Album créé avec succès.";
+      heading.textContent="Album créé";create.textContent="Terminer";completed=true;create.disabled=false;
+    }catch(error){
+      state.dataset.state="error";state.textContent="Création non confirmée : "+error.message;
+      name.disabled=false;create.disabled=false;cancel.hidden=false;
+    }finally{busy=false;}
+  };
+  name.addEventListener("input",()=>name.setCustomValidity(""));
+  name.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();submit();}});
+  create.addEventListener("click",submit);
+  dialog.showModal();name.focus();
+}
 async function uploadSelectedPhotos(targetId,selected,progress=()=>{}){
   for(const image of selected){const issue=photoIssue(image,"optimized");if(issue)throw Error(issue);}
   for(let i=0;i<selected.length;i++){
