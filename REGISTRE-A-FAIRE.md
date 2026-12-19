@@ -482,3 +482,5 @@
 - [ ] **PAPA-PWA-020 — PRIORITÉ HAUTE / VALIDATION** : après mise à jour `sw.js` v3, vérifier fermeture/réouverture de la PWA, navigation entre pages sans F5, en-têtes/version cohérents, y compris connexion intermittente. Tester impact assumé : HTML nécessite réseau. Commits `2ed87e1`, `89f6c9d`.
 
 - [ ] **PAPA-HEADER-021 — VALIDATION** : confirmer bandeau Accueil identique aux autres après suppression des surcharges `.home-screen` ; commits `f9e6a97`, `d07b7a3`.
+
+- [ ] **PAPA-COVER-019** : en attente du déploiement Worker Cloudflare, puis activation de la sélection de couverture et test complet. Corrigé incident syntaxique de drapeau `DELETE_ENABLED` commit `9a3222c` ; vérifier fonctionnement suppression existante.
