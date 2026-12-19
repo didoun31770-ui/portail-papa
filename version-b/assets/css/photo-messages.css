@@ -50,3 +50,11 @@
 .papa-upload-dialog progress{height:10px}
 .papa-upload-dialog .papa-message-actions button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:420px){.papa-upload-dialog .papa-message-actions button{flex:1}.papa-upload-dialog .papa-message-body{padding:16px}}
+
+/* Création d'album : fenêtre compacte, même charte que l'ajout de photos. */
+.papa-create-dialog .papa-message-body{padding:22px;gap:10px}
+.papa-create-dialog label{font-weight:600}
+.papa-create-dialog input[type=text]{box-sizing:border-box;width:100%;margin:0;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.papa-create-dialog input[type=text]:focus-visible{outline:2px solid var(--dark);outline-offset:2px}
+.papa-create-dialog .papa-message-actions button:disabled{opacity:.55}
+@media(max-width:420px){.papa-create-dialog .papa-message-body{padding:16px}.papa-create-dialog .papa-message-actions button{flex:1}}
