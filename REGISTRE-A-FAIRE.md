@@ -435,3 +435,5 @@
 ### PAPA-UI-UNIQUE — 2026-12-19
 - **Statut : développé sur GitHub, validation en attente**. Fusion des albums privés Drive dans la galerie de Souvenirs ; bouton « + Album » ouvre le formulaire de création ; import multiple ; « Mon compte » dans Réglages ; invitations explicitement abandonnées.
 - **Priorité : haute**. Contrôler la CI et tester sur téléphone : session Firebase, visibilité de Retest, affichage mosaïque/liste/étendue, ouverture de l'album, création et import. Ne pas annoncer la livraison comme validée avant ces vérifications.
+
+- [ ] PAPA-UI-COMPTE — Vérifier sur téléphone le bouton visible « Ouvrir mon compte » dans Réglages après mise à jour GitHub `859c8769` ; ne pas confondre version affichée 1.0.6 et publication effective.
