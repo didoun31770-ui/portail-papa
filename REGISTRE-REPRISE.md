@@ -697,3 +697,8 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Vérification fournie par l'utilisateur : `GET /health` retourne HTTP 200 et `{"service":"atc-papa-documents","phase":"albums","deployed":true}`.
 - Frontend GitHub Pages : `DELETE_ENABLED=true` commit `11eff8834c8508f49670e6b4b9434e91c523a121` ; activation des corbeilles pour albums privés et photos. Publication Pages et test authentifié de suppression non encore confirmés.
 - Prochaines étapes : actualiser Pages, supprimer un album test vide après confirmation utilisateur, vérifier disparition ; tester une photo test, vérifier droits et absence de régression. Aucun contenu supprimé par l'assistant.
+
+### 2026-12-19 — Corbeilles absentes sur téléphone
+- L'utilisateur confirme les corbeilles visibles sur ordinateur, absentes sur smartphone même dans Chrome avec paramètre `?maj=19122026` sur l'accueil.
+- Diagnostic : `version-b/souvenirs/index.html` pointait encore sur `private-albums.js?v=1.0.17` et `private-albums.css?v=1.0.17` malgré activation ; risque de ressources anciennes via cache du navigateur/PWA.
+- Correction commit `1f2485c` : passage des deux références à `?v=1.0.18`. Attendre propagation GitHub Pages et demander de tester directement `/version-b/souvenirs/index.html?maj=19122026b` dans Chrome mobile. Ne pas conclure avant confirmation.
