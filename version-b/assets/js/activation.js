@@ -17,6 +17,9 @@ const confirmPassword=document.getElementById("activation-confirm");
 const invite=document.getElementById("activation-invite");
 const finish=document.getElementById("activation-finish");
 const resend=document.getElementById("activation-resend");
+const reconnect=document.getElementById("activation-reconnect");
+const reconnectPassword=document.getElementById("activation-reconnect-password");
+const reconnectSubmit=document.getElementById("activation-reconnect-submit");
 const pendingKey="papa.activation.pending.v1";
 const codeFromLink=new URLSearchParams(location.search).get("invitation");
 if(codeFromLink&&/^[0-9a-f]{64}$/i.test(codeFromLink)){
@@ -27,10 +30,17 @@ const app=initializeApp(FIREBASE_CONFIG);
 const auth=getAuth(app);
 let busy=false;
 function message(value){status.textContent=value;}
-function setBusy(value){busy=value;submit.disabled=value;finish.disabled=value;resend.disabled=value;}
+function setBusy(value){busy=value;submit.disabled=value;finish.disabled=value;resend.disabled=value;reconnectSubmit.disabled=value;}
 function getPending(){try{return JSON.parse(sessionStorage.getItem(pendingKey)||"null");}catch{return null;}}
 function setPending(value){if(value)sessionStorage.setItem(pendingKey,JSON.stringify(value));else sessionStorage.removeItem(pendingKey);}
-function showPending(){const pending=getPending();const active=Boolean(pending);finish.hidden=!active;resend.hidden=!active;form.hidden=active; if(active)message("Ouvre le lien de confirmation reçu par e-mail, puis reviens ici et clique sur « Vérifier et terminer ».");}
+function showPending(){
+ const pending=getPending(),active=Boolean(pending);
+ finish.hidden=!active;resend.hidden=!active;form.hidden=active;
+ reconnect.hidden=!active||auth.currentUser?.uid===pending?.uid;
+ if(active)message(reconnect.hidden
+  ?"Ouvre le lien de confirmation reçu par e-mail, puis clique sur « Vérifier et terminer »."
+  :"Ton inscription est en attente. Reconnecte-toi avec ton mot de passe pour la terminer.");
+}
 async function request(path,data,token){
  const response=await fetch(ENDPOINT+path,{method:"POST",headers:{"content-type":"application/json",...(token?{authorization:"Bearer "+token}:{})},body:JSON.stringify(data),cache:"no-store"});
  let result;try{result=await response.json();}catch{result={};}
@@ -64,11 +74,13 @@ form.addEventListener("submit",async event=>{
    }
    setPending({email:address,token:code,uid:user.uid});
    password.value="";confirmPassword.value="";invite.value="";
-   if(!user.emailVerified){
-     await sendEmailVerification(user);
-     message("Un e-mail de confirmation vient d'être envoyé. Clique sur son lien, puis reviens terminer l'activation.");
-   }
    showPending();
+   if(!user.emailVerified){
+     try{
+       await sendEmailVerification(user);
+       message("Un e-mail de confirmation vient d'être envoyé. Clique sur son lien, puis reviens terminer l'activation.");
+     }catch(error){message("Compte créé. Le courriel n'a pas pu être envoyé : utilise le bouton de renvoi. "+firebaseError(error));}
+   }
  }catch(error){message(firebaseError(error));}
  finally{setBusy(false);}
 });
@@ -77,7 +89,7 @@ finish.addEventListener("click",async()=>{
  setBusy(true);message("Vérification du compte et attribution des droits…");
  try{
    let user=auth.currentUser;
-   if(!user||user.uid!==pending.uid){message("Reconnecte-toi avec le compte créé, puis reviens sur cette page.");return;}
+   if(!user||user.uid!==pending.uid){reconnect.hidden=false;message("Reconnecte-toi ci-dessus avec le compte créé, puis réessaie.");return;}
    await user.reload();
    if(!user.emailVerified){message("L'adresse e-mail n'est pas encore confirmée. Ouvre le lien reçu, puis réessaie.");return;}
    const token=await user.getIdToken(true);
@@ -94,9 +106,30 @@ resend.addEventListener("click",async()=>{
  if(busy)return;setBusy(true);
  try{
    const user=auth.currentUser;
-   if(!user){message("Reconnecte-toi avant de demander un nouveau lien.");return;}
+   const pending=getPending();
+   if(!user||!pending||user.uid!==pending.uid){reconnect.hidden=false;message("Reconnecte-toi avant de demander un nouveau lien.");return;}
+   await user.reload();
+   if(user.emailVerified){message("Adresse déjà confirmée. Clique sur « Vérifier et terminer ».");return;}
    await sendEmailVerification(user);message("Nouveau lien envoyé. Vérifie également les courriers indésirables.");
  }catch(error){message(firebaseError(error));}finally{setBusy(false);}
+});
+reconnect.addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(busy)return;
+ const pending=getPending();
+ if(!pending||!pending.email||!pending.uid)return;
+ setBusy(true);message("Reconnexion en cours…");
+ try{
+   const credential=await signInWithEmailAndPassword(auth,pending.email,reconnectPassword.value);
+   reconnectPassword.value="";
+   if(credential.user.uid!==pending.uid){
+     message("Ce compte ne correspond pas à l'invitation initiale. Contacte l'administrateur.");
+     return;
+   }
+   showPending();
+   message("Compte retrouvé. Clique sur « Vérifier et terminer ».");
+ }catch(error){message(firebaseError(error));}
+ finally{reconnectPassword.value="";setBusy(false);}
 });
 onAuthStateChanged(auth,()=>{if(getPending())showPending();});
 showPending();
