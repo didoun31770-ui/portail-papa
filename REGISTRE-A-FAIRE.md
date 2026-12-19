@@ -454,3 +454,5 @@
 - [ ] **PAPA-DELETE-006 — EN ATTENTE DÉPLOIEMENT** : CI Worker réussie sur `1de7a32`. Prochaines actions : déployer Worker depuis un environnement Wrangler autorisé, tester DELETE sur données de test, puis mettre `DELETE_ENABLED=true`, versionner frontend, vérifier sur téléphone. Ne pas supprimer les deux albums « test » avant validation de bout en bout.
 
 - [ ] **PAPA-DELETE-007 — CI EN ATTENTE** : vérifier workflow du commit `0b84c1f` pour contrôle des droits auteur photo / créateur album / superadmin ; ensuite déployer et valider avant activation. Aucune suppression effectuée.
+
+- [ ] **PAPA-DELETE-008 — DÉPLOIEMENT** : CI autorisations verte sur `0b84c1f`. Depuis l'environnement Wrangler de production existant, déployer `atc-papa-documents` sans remplacer les bindings/secrets/DO existants, vérifier DELETE en conditions réelles sur données de test, puis activer l'UI. CSS miniatures amélioré `16b6b7d`.
