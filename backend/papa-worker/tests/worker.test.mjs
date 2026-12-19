@@ -137,6 +137,18 @@ test("private photo read rejects anonymous requests before accessing storage",as
 test("private photo read refuses unsupported methods",async()=>{
   const albumId="11111111-1111-4111-8111-111111111111";
   const photoId="22222222-2222-4222-8222-222222222222";
-  const r=await worker.fetch(request("/v1/papa/albums/"+albumId+"/photos/"+photoId,"DELETE"),{});
+  const r=await worker.fetch(request("/v1/papa/albums/"+albumId+"/photos/"+photoId,"PUT"),{});
   assert.equal(r.status,405);
+});
+
+test("private photo deletion rejects anonymous requests",async()=>{
+  const albumId="11111111-1111-4111-8111-111111111111";
+  const photoId="22222222-2222-4222-8222-222222222222";
+  const r=await worker.fetch(request("/v1/papa/albums/"+albumId+"/photos/"+photoId,"DELETE"),{});
+  assert.equal(r.status,403);
+});
+test("album deletion rejects anonymous requests",async()=>{
+  const albumId="11111111-1111-4111-8111-111111111111";
+  const r=await worker.fetch(request("/v1/papa/albums/"+albumId,"DELETE"),{});
+  assert.equal(r.status,403);
 });
