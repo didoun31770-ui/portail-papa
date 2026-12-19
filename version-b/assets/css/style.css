@@ -78,3 +78,9 @@ body{background:var(--bg)}
 /* V1.0.8 — Actualités : respiration verticale sur mobile */
 .news-hub{padding-top:22px}.news-hub-grid{gap:26px}.news-hub-card{padding:24px 22px 22px}.news-hub-identity{gap:20px}.news-hub-identity img{width:112px;height:112px}.news-hub-identity h1,.news-hub-identity h2{margin-bottom:10px}.news-hub-identity p{line-height:1.55}.news-hub-actions{margin:22px 0 14px;gap:12px}.news-hub-actions a,.news-hub-pending{min-height:51px}.news-hub-more{min-height:53px}
 @media(max-width:420px){.news-hub{padding-top:19px}.news-hub-grid{gap:22px}.news-hub-card{padding:20px 17px 19px}.news-hub-identity{gap:15px}.news-hub-identity img{width:96px;height:96px}.news-hub-identity h1,.news-hub-identity h2{margin-bottom:8px}.news-hub-actions{margin:18px 0 12px;gap:10px}.news-hub-actions a,.news-hub-pending{min-height:49px}.news-hub-more{min-height:50px}}
+
+/* Espace de défilement : aucune dernière section sous la navigation fixe. */
+@media(max-width:760px){
+  body:has(> nav.bottom) > main{padding-bottom:max(155px,calc(125px + env(safe-area-inset-bottom,0px)))!important;scroll-padding-bottom:155px}
+  html{scroll-padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+}
