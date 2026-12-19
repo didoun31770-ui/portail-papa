@@ -1,3 +1,4 @@
+import {makePhotoThumbnail} from "./photo-thumbnail.mjs";
 import {optimizePhoto,photoIssue} from "./photo-optimize.mjs";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
@@ -56,10 +57,34 @@ async function selectAlbum(id){
   ]);
   const items=Array.isArray(images)?images:images.photos||[];
   for(const item of items){
-    const blob=await api("/v1/papa/albums/"+id+"/photos/"+item.id);
-    const url=URL.createObjectURL(blob);photoUrls.push(url);
-    const img=document.createElement("img");img.src=url;img.alt="Souvenir de l’album";
-    img.loading="lazy";img.className="private-photo";photos.append(img);
+    const img=document.createElement("img");img.alt="Souvenir de l’album";
+    img.loading="lazy";img.className="private-photo";
+    const button=document.createElement("button");button.type="button";
+    button.className="private-photo-button";button.setAttribute("aria-label","Afficher la photographie");
+    button.append(img);photos.append(button);
+    const base="/v1/papa/albums/"+id+"/photos/"+item.id;
+    const thumbPath=item.thumbnailSize?base+"/thumbnail":base;
+    // Les anciennes photos n'ont pas de miniature : compatibilité préservée.
+    const observer=new IntersectionObserver(async entries=>{
+      if(!entries.some(entry=>entry.isIntersecting))return;
+      observer.disconnect();
+      try{const blob=await api(thumbPath);const url=URL.createObjectURL(blob);
+        photoUrls.push(url);img.src=url;
+      }catch{img.alt="Photographie momentanément indisponible";}
+    },{rootMargin:"160px"});
+    observer.observe(button);
+    button.addEventListener("click",async()=>{
+      try{
+        message("Chargement de la photographie…");
+        const blob=await api(base);const url=URL.createObjectURL(blob);photoUrls.push(url);
+        const dialog=document.createElement("dialog");dialog.className="private-photo-dialog";
+        const close=element("button","Fermer");close.type="button";
+        const full=document.createElement("img");full.src=url;full.alt="Photographie agrandie";
+        close.addEventListener("click",()=>dialog.close());dialog.append(close,full);
+        document.body.append(dialog);dialog.addEventListener("close",()=>dialog.remove(),{once:true});
+        dialog.showModal();message("Photographie affichée.");
+      }catch(error){message(error.message);}
+    });
   }
   const notesList=Array.isArray(notes)?notes:notes.comments||[];
   notesList.forEach(note=>comments.append(element("p",note.text||"")));
@@ -80,8 +105,19 @@ upload.addEventListener("submit",async event=>{
   if(issue){message(issue);return;}
   const button=upload.querySelector("button");button.disabled=true;message("Optimisation puis transfert en cours…");
   try{const normalized=await optimizePhoto(image);
-    await api("/v1/papa/albums/"+albumId+"/photos",{method:"POST",body:normalized,mime:"image/jpeg"});
-    file.value="";await selectAlbum(albumId);message("Photographie enregistrée.");
+    const thumbnail=await makePhotoThumbnail(normalized);
+    const result=await api("/v1/papa/albums/"+albumId+"/photos",{method:"POST",body:normalized,mime:"image/jpeg"});
+    const photoId=result?.photo?.id;
+    if(!photoId)throw Error("Photo transférée, mais confirmation d’identifiant absente.");
+    try{
+      await api("/v1/papa/albums/"+albumId+"/photos/"+photoId+"/thumbnail",{
+        method:"POST",body:thumbnail,mime:"image/jpeg"
+      });
+    }catch(error){
+      file.value="";await selectAlbum(albumId);
+      throw Error("Photo enregistrée, mais miniature non confirmée : "+error.message);
+    }
+    file.value="";await selectAlbum(albumId);message("Photographie et miniature enregistrées.");
   }catch(error){message("Transfert non confirmé : "+error.message);}
   finally{button.disabled=false;}
 });
