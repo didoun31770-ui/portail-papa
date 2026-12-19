@@ -439,3 +439,5 @@
 - [ ] PAPA-UI-COMPTE — Vérifier sur téléphone le bouton visible « Ouvrir mon compte » dans Réglages après mise à jour GitHub `859c8769` ; ne pas confondre version affichée 1.0.6 et publication effective.
 
 - [ ] PAPA-UI-DIAPO — Haute priorité : valider sur téléphone version Souvenirs 1.0.16 : albums Drive au même format, clic miniature ouvre diaporama commun, navigation et retour, bouton secondaire d'ajout de photos, miniatures, trois vues. Code commité ; syntaxe JS vérifiée, tests terrain/CI non confirmés.
+
+- [ ] PAPA-UI-117 — Vérifier sur téléphone v1.0.17 : bouton + intégré à droite du titre, plus de ligne additionnelle ; clic photo → diaporama ; retour sur photo déjà vue rapide ; photo suivante préchargée ; gestion album toujours accessible. Syntaxe JS OK, tests terrain/CI non confirmés.
