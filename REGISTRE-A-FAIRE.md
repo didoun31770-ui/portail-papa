@@ -484,3 +484,5 @@
 - [ ] **PAPA-HEADER-021 — VALIDATION** : confirmer bandeau Accueil identique aux autres après suppression des surcharges `.home-screen` ; commits `f9e6a97`, `d07b7a3`.
 
 - [ ] **PAPA-COVER-019** : en attente du déploiement Worker Cloudflare, puis activation de la sélection de couverture et test complet. Corrigé incident syntaxique de drapeau `DELETE_ENABLED` commit `9a3222c` ; vérifier fonctionnement suppression existante.
+
+- [ ] **PAPA-COVER-019 — VALIDATION** : Worker version `80396ea6-6307-4b00-9716-cdf025b16d28` déployé ; frontend choix couverture activé commits `12663e9`, `549c471`. Vérifier sélection photo 2, affichage mosaïque/liste, persistance après réouverture et droits.
