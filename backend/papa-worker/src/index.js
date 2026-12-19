@@ -145,6 +145,19 @@ export class PapaAlbums {
       });
       return json(result.status,result.deleted?{deleted:true}:{error:result.error},false);
     }
+    if (action === "/photos/can-delete" && request.method === "POST") {
+      const {albumId,photoId,uid,role}=await request.json();
+      if(!validId(albumId)||!validId(photoId)||typeof uid!=="string"||!uid)
+        return json(400,{error:"invalid_id"},false);
+      const albums=await this.state.storage.get("albums")||[];
+      const album=albums.find(a=>a.id===albumId);
+      if(!album)return json(404,{error:"album_not_found"},false);
+      const photos=await this.state.storage.get("photos:"+albumId)||[];
+      const photo=photos.find(p=>p.id===photoId);
+      if(!photo)return json(404,{error:"photo_not_found"},false);
+      const allowed=role==="superadmin"||photo.uploaderUid===uid||album.creatorUid===uid;
+      return allowed?json(200,{allowed:true},false):json(403,{error:"not_authorized"},false);
+    }
     if (action === "/photos/delete-index" && request.method === "POST") {
       const {albumId,photoId,uid,role}=await request.json();
       if(!validId(albumId)||!validId(photoId))return json(400,{error:"invalid_id"},false);
@@ -153,7 +166,10 @@ export class PapaAlbums {
         const photos=await tx.get(key)||[];
         const photo=photos.find(p=>p.id===photoId);
         if(!photo)return {status:404,error:"photo_not_found"};
-        if(photo.uploaderUid!==uid&&role!=="superadmin")return {status:403,error:"not_authorized"};
+        const albums=await tx.get("albums")||[];
+        const album=albums.find(a=>a.id===albumId);
+        if(!album)return {status:404,error:"album_not_found"};
+        if(photo.uploaderUid!==uid&&album.creatorUid!==uid&&role!=="superadmin")return {status:403,error:"not_authorized"};
         await tx.put(key,photos.filter(p=>p.id!==photoId));
         return {status:200,deleted:true};
       });
@@ -450,7 +466,8 @@ export default {
       const ref=await store.fetch("https://internal/photos/read-reference",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({albumId,photoId})});
       if(!ref.ok)return json(404,{error:"photo_not_found"},cors?origin:null);
       const record=await ref.json();
-      if(record.uploaderUid!==identity.uid&&identity.role!=="superadmin")return json(403,{error:"not_authorized"},cors?origin:null);
+      const permission=await store.fetch("https://internal/photos/can-delete",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({albumId,photoId,uid:identity.uid,role:identity.role})});
+      if(!permission.ok)return json(permission.status,await permission.json(),cors?origin:null);
       try{
         const {accessToken}=await refreshPapaDriveAccessToken(env);
         for(const fileId of [record.fileId,record.thumbnailFileId].filter(Boolean)){
