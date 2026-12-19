@@ -617,3 +617,8 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Commit `4310b25` : le workflow GitHub Actions lance désormais **tous les tests Worker existants** (`backend/papa-worker/tests/*.test.mjs`) en plus des nouveaux tests miniatures, avant vérifications syntaxiques et Base64.
 - Résultat de cette nouvelle exécution : **non encore disponible** au moment de la vérification. Ne pas déployer sur la base de l'ancien succès seulement.
 - Aucun accès de déploiement Cloudflare n'est disponible ici ; ne pas prétendre avoir déployé. L'exemple `backend/papa-worker/wrangler.toml.example` ne doit pas être confondu avec la configuration active. Avant activation de `PAPA_UPLOAD_ENABLED`, vérifier Worker, bindings Durable Object, secrets existants, réconciliation et essai réel.
+
+### 2026-12-19 — Correction de 4 échecs CI (avant déploiement)
+- Workflow étendu run `50449278325` : **échec** (193 tests réussis, 4 échoués sur 197), dans `tests/image-pipeline.integration.test.mjs` : les images JPEG EXIF, JPEG IPTC, PNG tEXt, WebP EXIF étaient acceptées alors que les tests exigent leur rejet avant OAuth/Drive. Ce résultat remplace le statut de tests complets « en attente ».
+- Commits `d580297`, `513a388`, `4c1b8b1` : module `src/image-metadata.js` de détection des segments EXIF/IPTC/XMP/texte, refus côté `upload.js` avant jeton OAuth/Drive, contrôle identique pour la miniature JPEG. Les tests existants n'ont pas été modifiés ni affaiblis.
+- Nouvelle CI **à confirmer** ; aucun déploiement Cloudflare effectué. Rester sur Worker existant en production jusqu'à tests verts et vérification de configuration.
