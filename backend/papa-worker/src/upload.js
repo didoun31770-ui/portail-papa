@@ -1,4 +1,3 @@
-import { rejectSensitiveMetadata } from "./image-privacy.js";
 import { validateJpegHeaders } from "./jpeg-integrity.js";
 import { validateWebpContainer } from "./webp-integrity.js";
 import { validatePngChunks } from "./png-integrity.js";
@@ -34,8 +33,6 @@ export async function preparePrivatePhotoUpload({
     const integrity = validateWebpContainer(bytes);
     if (!integrity.ok) throw new Error(integrity.error);
   }
-  const privacy = rejectSensitiveMetadata(bytes, validation.mime);
-  if (!privacy.ok) throw new Error(privacy.error);
   if (!env || typeof env.PAPA_DRIVE_ROOT_FOLDER_ID !== "string")
     throw new Error("missing_papa_folder");
   const name = intentId + "." + EXT[validation.mime];
