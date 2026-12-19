@@ -431,3 +431,7 @@
 - [x] **Validé par l'utilisateur** : miniature et photographie optimisée visibles après fermeture/réouverture de l'album, ouverture de l'image en grand.
 - [ ] Conserver le suivi séparé des risques OAuth/jetons déjà documentés, sans relancer de reconfiguration pour ce correctif.
 - **Note de priorité documentaire :** la décision actuelle « JPEG optimisé + miniature uniquement » remplace les anciennes intentions d'importer des originaux ou de préserver leurs EXIF dans Drive.
+
+### PAPA-UI-UNIQUE — 2026-12-19
+- **Statut : développé sur GitHub, validation en attente**. Fusion des albums privés Drive dans la galerie de Souvenirs ; bouton « + Album » ouvre le formulaire de création ; import multiple ; « Mon compte » dans Réglages ; invitations explicitement abandonnées.
+- **Priorité : haute**. Contrôler la CI et tester sur téléphone : session Firebase, visibilité de Retest, affichage mosaïque/liste/étendue, ouverture de l'album, création et import. Ne pas annoncer la livraison comme validée avant ces vérifications.
