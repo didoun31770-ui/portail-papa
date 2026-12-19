@@ -772,3 +772,9 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 ### 2026-12-19 — Reprise sélection couverture
 - Backend PATCH et interface de choix préparés précédemment ; Worker Cloudflare non déployé, `COVER_ENABLED=false`.
 - Correction importante de syntaxe `private-albums.js` : séquence littérale `\\n` après commentaire `COVER_ENABLED` neutralisait la déclaration `DELETE_ENABLED` ; correction commit `9a3222c`. Ne pas activer couverture sans déploiement Worker et validation.
+
+### 2026-12-19 — Couverture des albums activée
+- Utilisateur a déployé Cloudflare Worker `atc-papa-documents`, version `80396ea6-6307-4b00-9716-cdf025b16d28` (Wrangler 4.176.0, succès rapporté).
+- Activation `COVER_ENABLED=true` dans `version-b/assets/js/private-albums.js`, commit `12663e9`; cache-bust JS v1.0.24 dans `version-b/souvenirs/index.html`, commit `549c471`.
+- Fonction : dans la fenêtre + d'un album, choisir une photo parmi la liste ; couverture affichée dans Liste/Mosaïque ; première photo par défaut. Backend limite changement au créateur ou superadmin.
+- Validation utilisateur en conditions réelles encore à effectuer ; aucune confirmation d'un PATCH réussi à ce stade.
