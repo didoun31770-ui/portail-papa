@@ -65,6 +65,18 @@ async function refresh(){
       const data=await api("/v1/papa/albums/"+album.id+"/photos");
       const items=Array.isArray(data)?data:data.photos||[];
       detail.textContent=items.length+" photo"+(items.length>1?"s":"");
+      const removeAlbum=document.createElement("button");removeAlbum.type="button";removeAlbum.className="private-delete-album";removeAlbum.textContent="Supprimer l’album";
+      removeAlbum.setAttribute("aria-label","Supprimer l’album "+(album.title||""));
+      removeAlbum.addEventListener("click",async()=>{
+        if(!confirm("Supprimer définitivement l’album « "+(album.title||"")+" » ?"+(items.length?" Ses "+items.length+" photos seront également supprimées.":"")))return;
+        removeAlbum.disabled=true;
+        try{
+          for(const item of items){await api("/v1/papa/albums/"+album.id+"/photos/"+item.id,{method:"DELETE"});}
+          await api("/v1/papa/albums/"+album.id,{method:"DELETE"});
+          await refresh();message("Album supprimé.");
+        }catch(error){message("Suppression incomplète : "+error.message+". Vérifie l’album avant de réessayer.");await refresh().catch(()=>{});}
+        finally{removeAlbum.disabled=false;}
+      });
       const loadFull=i=>{
         const key=album.id+":"+items[i].id;
         if(fullCache.has(key))return Promise.resolve(fullCache.get(key));
@@ -78,11 +90,15 @@ async function refresh(){
       if(!items.length){
         const empty=element("span","Album vide");empty.className="private-empty-album";grid.append(empty);
       }
+      card.append(removeAlbum);
       for(let i=0;i<items.length;i++){
         const button=document.createElement("button");button.type="button";
         button.setAttribute("aria-label",(album.title||"Album")+" — ouvrir photo "+(i+1));
         const img=document.createElement("img");img.alt="";img.loading="lazy";
         button.append(img);grid.append(button);button.addEventListener("click",()=>openPhoto(i));
+        const removePhoto=document.createElement("button");removePhoto.type="button";removePhoto.className="private-delete-photo";removePhoto.textContent="×";removePhoto.title="Supprimer cette photo";removePhoto.setAttribute("aria-label","Supprimer la photo "+(i+1));
+        removePhoto.addEventListener("click",async event=>{event.stopPropagation();if(!confirm("Supprimer définitivement cette photographie et sa miniature ?"))return;removePhoto.disabled=true;try{await api("/v1/papa/albums/"+album.id+"/photos/"+items[i].id,{method:"DELETE"});await refresh();message("Photographie supprimée.");}catch(error){message("Suppression non confirmée : "+error.message);removePhoto.disabled=false;}});
+        const holder=document.createElement("div");holder.className="private-photo-holder";button.replaceWith(holder);holder.append(button,removePhoto);
         const item=items[i],base="/v1/papa/albums/"+album.id+"/photos/"+item.id;
         // Chargement autorisé par Firebase ; URL locale, jamais exposée publiquement.
         const load=async()=>{try{const blob=await api(item.thumbnailSize?base+"/thumbnail":base);
