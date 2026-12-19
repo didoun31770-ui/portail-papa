@@ -41,6 +41,7 @@ async function api(path,{method="GET",body,mime}={}){
 }
 async function refresh(){
   list.replaceChildren();clearPhotos();comments.replaceChildren();albumId=null;
+  upload.hidden=true;commentForm.hidden=true;
   const data=await api("/v1/papa/albums");
   const albums=Array.isArray(data)?data:(data.albums||[]);
   for(const album of albums){
@@ -92,7 +93,7 @@ async function selectAlbum(id){
     });
   }
   const notesList=Array.isArray(notes)?notes:notes.comments||[];
-  notesList.forEach(note=>comments.append(element("p",note.text||"")));
+  notesList.forEach(note=>comments.append(element("p",note.body||"")));
   upload.hidden=false;commentForm.hidden=false;
   message(items.length+" photo(s) dans cet album.");
 }
@@ -136,7 +137,7 @@ try{
   const auth=getAuth(initializeApp(firebaseConfig));
   onAuthStateChanged(auth,async current=>{
     user=current;root.hidden=!current;
-    if(!current){clearPhotos();list.replaceChildren();message("Connecte-toi depuis « Mon compte » pour accéder aux albums privés.");return;}
+    if(!current){clearPhotos();list.replaceChildren();upload.hidden=true;commentForm.hidden=true;message("Connecte-toi depuis « Mon compte » pour accéder aux albums privés.");return;}
     try{await refresh();}catch(error){message(error.message);}
   },()=>message("Connexion Firebase indisponible."));
 }catch{message("Connexion Firebase indisponible.");}
