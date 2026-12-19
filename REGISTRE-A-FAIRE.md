@@ -405,3 +405,13 @@
 - [ ] Révoquer autorisation Google ATC Documents en raison de la divulgation du Bearer ; émettre un nouveau Refresh Token et le remplacer via Wrangler sans le publier.
 - [ ] Revérifier diagnostic OAuth/Drive après rotation ; contrôler sous-dossiers et essais réels avant activation upload.
 - [ ] Maintenir PAPA_UPLOAD_ENABLED=false ; préserver dossier historique.
+
+
+### PAPA-183 — Diagnostic échec import photo (19/12/2026)
+- **Priorité : haute ; statut : correctif code commité, déploiement et validation en attente.**
+- [x] Essai utilisateur : sélection album OK, POST photo = HTTP 503 `photo_upload_unavailable` ; PAPA_UPLOAD_ENABLED=true.
+- [x] Ajout journal serveur minimal `papa_photo_upload_failed` (code interne filtré et type, aucun secret) dans `backend/papa-worker/src/index.js`, commit `7b1b728`.
+- [ ] Déployer le Worker Papa uniquement et confirmer que la version est active.
+- [ ] Refaire un seul envoi de petite photo, relever le journal Worker, identifier la cause et corriger.
+- [ ] Tests automatisés et régression, validation réelle d'import et lecture ; ne pas toucher Ispagnac.
+- **Décision utilisateur :** différer la rotation du jeton précédemment exposé ; risque résiduel accepté pour le moment.
