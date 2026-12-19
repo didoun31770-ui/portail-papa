@@ -446,3 +446,5 @@
 - [ ] **PAPA-DELETE-002 — Priorité haute — À développer** : suppression d'une photo depuis le diaporama avec confirmation, autorisation côté Worker, retrait des deux fichiers Drive et de l'index, mise à jour galerie/compteur et tests.
 
 - [ ] **PAPA-DELETE-003 — Priorité haute — EN COURS** : code DELETE photo/album et boutons UI commité ; syntaxe JS vérifiée. RESTE : tests intégrés et CI, déploiement Worker Cloudflare, publication de la nouvelle version du JS frontend, validation sur téléphone. Aucune suppression effectuée ; ne pas présenter comme opérationnel.
+
+- [ ] **PAPA-DELETE-004 — BLOQUANT** : attendre la réussite des deux workflows GitHub sur le correctif `de488b0`, contrôler les tests de suppression (dont échecs partiels Drive), déployer Worker via Wrangler, puis seulement publier l'interface et vérifier sur un album de test. Corrigé : ordre d'initialisation de `photoParts`.
