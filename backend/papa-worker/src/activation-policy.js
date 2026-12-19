@@ -14,7 +14,8 @@ export function evaluateInvitation({ email, portal, invitation }) {
   if (!normalized || !validPortalId(portal)) return { allowed: false, reason: "invalid_input" };
   if (!invitation || invitation.portal !== portal || normalizeEmail(invitation.email) !== normalized || invitation.active !== true || invitation.role !== "contributor")
     return { allowed: false, reason: "not_invited" };
-  if (invitation.expiresAt && (!Number.isFinite(Date.parse(invitation.expiresAt)) || Date.parse(invitation.expiresAt) <= Date.now()))
+  // Les invitations historiques sans date sont invalides : pas de code permanent.
+  if (!invitation.expiresAt || !Number.isFinite(Date.parse(invitation.expiresAt)) || Date.parse(invitation.expiresAt) <= Date.now())
     return { allowed: false, reason: "expired" };
   return { allowed: true, role: "contributor" };
 }
