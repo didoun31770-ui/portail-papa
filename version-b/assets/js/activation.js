@@ -1,21 +1,102 @@
-// Préparation de l'activation. Ne jamais créer un compte avant la validation serveur de l'invitation.
-const form = document.getElementById("activation-form");
-const status = document.getElementById("activation-status");
-const submit = document.getElementById("activation-submit");
-const email = document.getElementById("activation-email");
-const password = document.getElementById("activation-password");
-const confirmPassword = document.getElementById("activation-confirm");
-const invite = document.getElementById("activation-invite");
-const codeFromLink = new URLSearchParams(location.search).get("invitation");
-if (codeFromLink && /^[0-9a-f]{64}$/i.test(codeFromLink)) invite.value = codeFromLink;
-submit.disabled = true;
-form.addEventListener("input", () => {
-  const valid = email.validity.valid && password.value.length >= 12 && password.value === confirmPassword.value && /^[0-9a-f]{64}$/i.test(invite.value.trim());
-  status.textContent = valid
-    ? "Informations prêtes. L'activation sera disponible après la mise en service des invitations sécurisées."
-    : "Saisis ton adresse, un mot de passe de 12 caractères minimum, sa confirmation et ton code d'invitation.";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const FIREBASE_CONFIG=Object.freeze({
+ apiKey:"AIzaSyC3Cj3MqyD5ADHGhZBBw0utW_b73KgmDCY",
+ authDomain:"atc-portails.firebaseapp.com",projectId:"atc-portails",
+ storageBucket:"atc-portails.firebasestorage.app",messagingSenderId:"77300170708",
+ appId:"1:77300170708:web:d73a2f71850a577bd7a041"
 });
-form.addEventListener("submit", event => {
-  event.preventDefault();
-  status.textContent = "Activation temporairement indisponible : le contrôle serveur des invitations doit être mis en service.";
+const ENDPOINT="https://atc-papa-documents.wispy-dust-cc1c.workers.dev/v1/papa";
+const form=document.getElementById("activation-form");
+const status=document.getElementById("activation-status");
+const submit=document.getElementById("activation-submit");
+const email=document.getElementById("activation-email");
+const password=document.getElementById("activation-password");
+const confirmPassword=document.getElementById("activation-confirm");
+const invite=document.getElementById("activation-invite");
+const finish=document.getElementById("activation-finish");
+const resend=document.getElementById("activation-resend");
+const pendingKey="papa.activation.pending.v1";
+const codeFromLink=new URLSearchParams(location.search).get("invitation");
+if(codeFromLink&&/^[0-9a-f]{64}$/i.test(codeFromLink)){
+ invite.value=codeFromLink.toLowerCase();
+ history.replaceState(null,"",location.pathname);
+}
+const app=initializeApp(FIREBASE_CONFIG);
+const auth=getAuth(app);
+let busy=false;
+function message(value){status.textContent=value;}
+function setBusy(value){busy=value;submit.disabled=value;finish.disabled=value;resend.disabled=value;}
+function getPending(){try{return JSON.parse(sessionStorage.getItem(pendingKey)||"null");}catch{return null;}}
+function setPending(value){if(value)sessionStorage.setItem(pendingKey,JSON.stringify(value));else sessionStorage.removeItem(pendingKey);}
+function showPending(){const pending=getPending();const active=Boolean(pending);finish.hidden=!active;resend.hidden=!active;form.hidden=active; if(active)message("Ouvre le lien de confirmation reçu par e-mail, puis reviens ici et clique sur « Vérifier et terminer ».");}
+async function request(path,data,token){
+ const response=await fetch(ENDPOINT+path,{method:"POST",headers:{"content-type":"application/json",...(token?{authorization:"Bearer "+token}:{})},body:JSON.stringify(data),cache:"no-store"});
+ let result;try{result=await response.json();}catch{result={};}
+ return {ok:response.ok,status:response.status,result};
+}
+function firebaseError(error){
+ if(error?.code==="auth/email-already-in-use")return "Un compte existe déjà pour cette adresse. Connecte-toi avec ton mot de passe existant pour poursuivre.";
+ if(error?.code==="auth/weak-password")return "Mot de passe insuffisant. Choisis au moins 12 caractères.";
+ if(error?.code==="auth/too-many-requests")return "Trop de tentatives. Réessaie plus tard.";
+ if(error?.code==="auth/unauthorized-domain")return "Le domaine doit être autorisé dans Firebase Authentication.";
+ return "Opération impossible pour le moment ("+(error?.code||"connexion")+").";
+}
+form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(busy)return;
+ if(!email.validity.valid||password.value.length<12||password.value!==confirmPassword.value||!/^[0-9a-f]{64}$/i.test(invite.value.trim())){
+   message("Vérifie l'adresse e-mail, les deux mots de passe et le code d'invitation.");return;
+ }
+ setBusy(true);message("Vérification de l'invitation…");
+ const address=email.value.trim().toLowerCase(),code=invite.value.trim().toLowerCase();
+ try{
+   const preflight=await request("/activation/preflight",{email:address,token:code});
+   if(!preflight.ok){
+     message(preflight.status===503?"Les inscriptions ne sont pas encore ouvertes. Réessaie plus tard.":"Invitation non reconnue ou expirée. Contacte l'administrateur.");return;
+   }
+   let user;
+   try{user=(await createUserWithEmailAndPassword(auth,address,password.value)).user;}
+   catch(error){
+     if(error?.code!=="auth/email-already-in-use")throw error;
+     user=(await signInWithEmailAndPassword(auth,address,password.value)).user;
+   }
+   setPending({email:address,token:code,uid:user.uid});
+   password.value="";confirmPassword.value="";invite.value="";
+   if(!user.emailVerified){
+     await sendEmailVerification(user);
+     message("Un e-mail de confirmation vient d'être envoyé. Clique sur son lien, puis reviens terminer l'activation.");
+   }
+   showPending();
+ }catch(error){message(firebaseError(error));}
+ finally{setBusy(false);}
 });
+finish.addEventListener("click",async()=>{
+ if(busy)return;const pending=getPending();if(!pending)return;
+ setBusy(true);message("Vérification du compte et attribution des droits…");
+ try{
+   let user=auth.currentUser;
+   if(!user||user.uid!==pending.uid){message("Reconnecte-toi avec le compte créé, puis reviens sur cette page.");return;}
+   await user.reload();
+   if(!user.emailVerified){message("L'adresse e-mail n'est pas encore confirmée. Ouvre le lien reçu, puis réessaie.");return;}
+   const token=await user.getIdToken(true);
+   const result=await request("/activation",{token:pending.token},token);
+   if(result.ok){
+     setPending(null);showPending();message("Accès activé ! Tu peux maintenant consulter tes souvenirs.");
+     window.location.assign("souvenirs/index.html");return;
+   }
+   message(result.status===503?"Le service d'activation est temporairement indisponible. Réessaie sans recréer de compte.":"Activation non terminée. Vérifie ton invitation ou contacte l'administrateur.");
+ }catch(error){message(firebaseError(error));}
+ finally{setBusy(false);}
+});
+resend.addEventListener("click",async()=>{
+ if(busy)return;setBusy(true);
+ try{
+   const user=auth.currentUser;
+   if(!user){message("Reconnecte-toi avant de demander un nouveau lien.");return;}
+   await sendEmailVerification(user);message("Nouveau lien envoyé. Vérifie également les courriers indésirables.");
+ }catch(error){message(firebaseError(error));}finally{setBusy(false);}
+});
+onAuthStateChanged(auth,()=>{if(getPending())showPending();});
+showPending();
