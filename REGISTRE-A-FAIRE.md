@@ -515,3 +515,11 @@
 - Cause racine : la copie locale déployée ne contenait pas le correctif GitHub, malgré les déploiements précédents. Vérification `findstr` a confirmé deux lignes `GET, POST, PATCH, DELETE, OPTIONS` avant le dernier déploiement.
 - Le code GitHub contenait déjà le correctif (commit `ac9e89e`) et son test (commit `ced13fa`).
 - À vérifier ultérieurement : persistance après rechargement et vues Mosaïque/Liste si non encore testées explicitement. Ne pas redéployer inutilement.
+
+
+### PAPA-ACTIVATION-027 — Activation autonome sur invitation (19/12/2026)
+- **Priorité : haute — Statut : en cours, non opérationnel.** Décision utilisateur : parcours en cinq étapes (lien/NFC, Activer mon accès, e-mail + mot de passe, vérification e-mail, activation compte préautorisé), réutilisable pour les futurs portails.
+- **Réalisé et publié :** page `version-b/activer.html`, styles séparés `version-b/assets/css/activation.css`, lien depuis `version-b/compte.html`. Page informative, aucune création de compte ouverte prématurément.
+- **À développer :** mécanisme serveur de préautorisation par portail, contrôle robuste avant création du compte, création Firebase, vérification e-mail, activation profil `users/{uid}` et appartenance `portals/papa/members/{uid}` avec rôle contributor, retours d'erreur, cas doublon et récupération de mot de passe.
+- **Sécurité :** ne pas considérer une simple liste côté navigateur comme une préautorisation ; aucune activation sans contrôle côté serveur et règles Firestore vérifiées. Ne pas modifier le Worker déployé ni OAuth sans test.
+- **Tests à faire :** invité autorisé/non autorisé, confirmation e-mail, double inscription, accès albums, isolation entre portails, mobile/PWA, absence Base64/Data URI, régression connexion existante. Aucune validation utilisateur à ce stade.
