@@ -22,5 +22,24 @@ dialog.addEventListener("close",()=>dialog.remove(),{once:true});
 update({message,working,progress});dialog.showModal();
 return {dialog,update,close:()=>{if(!busy)dialog.close()}};
 }
-window.PapaPhotoMessages=Object.freeze({open});
+
+function confirmDelete({title="Confirmer la suppression",message="Cette action est définitive."}={}){
+return new Promise(resolve=>{
+const dialog=document.createElement("dialog");dialog.className="papa-message papa-confirm";dialog.dataset.operation="delete";
+const heading=document.createElement("h2");heading.textContent=title;
+const body=document.createElement("div");body.className="papa-message-body";
+const icon=document.createElement("span");icon.className="papa-confirm-icon";icon.setAttribute("aria-hidden","true");
+const description=document.createElement("p");description.textContent=message;body.append(icon,description);
+const actions=document.createElement("div");actions.className="papa-message-actions";
+const cancel=document.createElement("button");cancel.type="button";cancel.textContent="Annuler";
+const accept=document.createElement("button");accept.type="button";accept.textContent="Supprimer";accept.className="primary papa-confirm-danger";
+actions.append(cancel,accept);dialog.append(heading,body,actions);document.body.append(dialog);
+let answer=false;
+cancel.addEventListener("click",()=>dialog.close());
+accept.addEventListener("click",()=>{answer=true;dialog.close()});
+dialog.addEventListener("close",()=>{dialog.remove();resolve(answer)},{once:true});
+dialog.showModal();cancel.focus();
+});
+}
+window.PapaPhotoMessages=Object.freeze({open,confirmDelete});
 })();
