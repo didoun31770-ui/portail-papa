@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createInvitation, redeemInvitation } from "../src/invitations.js";
+import { createInvitation, checkInvitation } from "../src/invitations.js";
 
 class FakeStorage {
   data = new Map();
@@ -8,23 +8,24 @@ class FakeStorage {
   async get(k){return this.data.get(k);}
   async transaction(fn){return fn(this);}
 }
-test("invitation privée et usage unique", async()=>{
+test("invitation privée non consommée avant provisionnement", async()=>{
   const storage=new FakeStorage();
   const created=await createInvitation(storage,{email:"PAPA@example.fr",portal:"papa"});
   assert.equal(created.status,201);
   assert.match(created.token,/^[0-9a-f]{64}$/);
   assert.equal([...storage.data.keys()][0].includes(created.token),false);
-  const first=await redeemInvitation(storage,{token:created.token,email:"papa@example.fr",portal:"papa",uid:"firebase-user"});
+  const first=await checkInvitation(storage,{token:created.token,email:"papa@example.fr",portal:"papa",uid:"firebase-user"});
   assert.equal(first.status,200);
-  const second=await redeemInvitation(storage,{token:created.token,email:"papa@example.fr",portal:"papa",uid:"firebase-user"});
-  assert.equal(second.status,403);
+  const second=await checkInvitation(storage,{token:created.token,email:"papa@example.fr",portal:"papa",uid:"firebase-user"});
+  assert.equal(second.status,200);
+  assert.equal(first.pendingProvisioning,true);
 });
 test("invitation refusée à une autre adresse et à un autre portail",async()=>{
  const storage=new FakeStorage();
  const created=await createInvitation(storage,{email:"papa@example.fr",portal:"papa"});
- assert.equal((await redeemInvitation(storage,{token:created.token,email:"autre@example.fr",portal:"papa",uid:"u"})).status,403);
- assert.equal((await redeemInvitation(storage,{token:created.token,email:"papa@example.fr",portal:"savignac",uid:"u"})).status,400);
- assert.equal((await redeemInvitation(storage,{token:created.token,email:"papa@example.fr",portal:"papa",uid:"u"})).status,200);
+ assert.equal((await checkInvitation(storage,{token:created.token,email:"autre@example.fr",portal:"papa",uid:"u"})).status,403);
+ assert.equal((await checkInvitation(storage,{token:created.token,email:"papa@example.fr",portal:"savignac",uid:"u"})).status,400);
+ assert.equal((await checkInvitation(storage,{token:created.token,email:"papa@example.fr",portal:"papa",uid:"u"})).status,200);
 });
 test("invitation expirée ou portail invalide refusé",async()=>{
  const storage=new FakeStorage();
