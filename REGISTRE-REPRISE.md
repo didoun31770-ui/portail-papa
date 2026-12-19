@@ -818,3 +818,9 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Cause prouvée par inspection : les deux réponses CORS annonçaient `GET, POST, DELETE, OPTIONS` sans `PATCH`, alors que la route `PATCH /v1/papa/albums/:id` existe. Le préflight navigateur refuse donc la sélection de couverture.
 - Correctif GitHub : `PATCH` ajouté aux deux listes CORS, commit `ac9e89e`. Test de régression ajouté, commit `ced13fa`.
 - **Important :** code publié dans GitHub uniquement. Aucun déploiement Cloudflare ni test utilisateur post-correctif encore réalisé. Reprendre par tests puis déploiement Worker avec configuration existante, sans reconfigurer OAuth ou Drive ; ensuite vérifier Retest et persistance de la couverture.
+
+### Validation utilisateur du 19/12/2026 — Couverture fonctionnelle
+- Deux lignes CORS `PATCH` confirmées dans `backend/papa-worker/src/index.js` **local** par `findstr`, puis redéploiement Cloudflare effectué par l'utilisateur.
+- Retour utilisateur après essai : « C'est bon, ça marche ». **Changement de couverture validé fonctionnellement.** Ne pas confondre avec validation de tous les cas de persistance et des autres vues.
+- Cause des échecs précédents : le dossier local utilisé par Wrangler était resté à l'ancienne version, même après tentatives de `git pull`. GitHub dispose du correctif et du test.
+- Prochaine reprise : poursuivre les autres points du Portail Papa ; conserver le Worker et les données, éviter de redéployer sans vérification préalable du fichier local.
