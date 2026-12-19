@@ -1,3 +1,4 @@
+import {optimizePhoto,photoIssue} from "./photo-optimize.mjs";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {firebaseConfig,workerOrigin} from "./private-albums-config.js";
@@ -65,35 +66,14 @@ form.addEventListener("submit",async event=>{
     title.value="";await refresh();message("Album créé.");
   }catch(error){message(error.message);}
 });
-async function normalizePhoto(image){
-  // Decode and re-encode in memory: removes EXIF/GPS and respects device orientation.
-  // Never uses Base64, Data URI or canvas.toDataURL().
-  const bitmap=await createImageBitmap(image,{imageOrientation:"from-image"});
-  try{
-    const maxSide=3000;
-    const scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
-    const width=Math.max(1,Math.round(bitmap.width*scale));
-    const height=Math.max(1,Math.round(bitmap.height*scale));
-    const canvas=document.createElement("canvas");
-    canvas.width=width;canvas.height=height;
-    const ctx=canvas.getContext("2d");
-    if(!ctx)throw Error("Traitement photo indisponible.");
-    ctx.drawImage(bitmap,0,0,width,height);
-    const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",0.86));
-    canvas.width=0;canvas.height=0;
-    if(!blob)throw Error("Conversion photo indisponible.");
-    return blob;
-  }finally{bitmap.close();}
-}
 upload.addEventListener("submit",async event=>{
   event.preventDefault();
   if(!albumId||!file.files.length)return;
   const image=file.files[0];
-  if(!["image/jpeg","image/png","image/webp"].includes(image.type)||image.size>20*1024*1024){
-    message("Photo JPEG, PNG ou WebP de 20 Mio maximum.");return;
-  }
-  const button=upload.querySelector("button");button.disabled=true;message("Transfert en cours…");
-  try{const normalized=await normalizePhoto(image);
+  const issue=photoIssue(image,"optimized");
+  if(issue){message(issue);return;}
+  const button=upload.querySelector("button");button.disabled=true;message("Optimisation puis transfert en cours…");
+  try{const normalized=await optimizePhoto(image);
     await api("/v1/papa/albums/"+albumId+"/photos",{method:"POST",body:normalized,mime:"image/jpeg"});
     file.value="";await selectAlbum(albumId);message("Photographie enregistrée.");
   }catch(error){message("Transfert non confirmé : "+error.message);}
