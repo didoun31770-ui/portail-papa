@@ -121,9 +121,16 @@ function openPhotoUploadDialog(targetId,albumTitle){
       const data=await api("/v1/papa/albums/"+targetId+"/photos");
       const items=Array.isArray(data)?data:data.photos||[];
       manageHeading.hidden=!items.length;
+      const albumsData=await api("/v1/papa/albums");
+      const albums=Array.isArray(albumsData)?albumsData:albumsData.albums||[];
+      const album=albums.find(a=>a.id===targetId);
+      const selectedCover=items.some(p=>p.id===album?.coverPhotoId)?album.coverPhotoId:items[0]?.id;
       for(let i=0;i<items.length;i++){
         const item=items[i],row=document.createElement("div");row.className="papa-upload-manage-row";
         row.append(element("span","Photo "+(i+1)));
+        const cover=element("button",item.id===selectedCover?"Couverture actuelle":"Choisir comme couverture");cover.type="button";cover.disabled=item.id===selectedCover;cover.className="papa-cover-choice";
+        cover.addEventListener("click",async()=>{cover.disabled=true;try{await api("/v1/papa/albums/"+targetId,{method:"PATCH",body:{coverPhotoId:item.id}});await refresh();await showManage();message("Photo de couverture enregistrée.");}catch(error){cover.disabled=false;message("Choix non enregistré : "+error.message);}});
+        row.append(cover);
         const remove=element("button","Supprimer");remove.type="button";
         remove.addEventListener("click",async()=>{
           if(!await window.PapaPhotoMessages.confirmDelete({title:"Supprimer cette photo ?",message:"La photo "+(i+1)+" sera supprimée définitivement."}))return;
@@ -212,7 +219,8 @@ async function refresh(){
       headingRow.append(removeAlbum);
       // Une seule photo de couverture par album, dans les deux vues.
       // Le visualiseur conserve l'accès à toutes les photographies.
-      for(let i=0;i<Math.min(items.length,1);i++){
+      const chosenIndex=Math.max(0,items.findIndex(item=>item.id===album.coverPhotoId));
+      for(const i of items.length?[chosenIndex]:[]){
         const button=document.createElement("button");button.type="button";
         button.setAttribute("aria-label",(album.title||"Album")+" — ouvrir photo "+(i+1));
         const img=document.createElement("img");img.alt="";img.loading="lazy";
