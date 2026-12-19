@@ -12,9 +12,9 @@ export function validPortalId(value) {
 export function evaluateInvitation({ email, portal, invitation }) {
   const normalized = normalizeEmail(email);
   if (!normalized || !validPortalId(portal)) return { allowed: false, reason: "invalid_input" };
-  if (!invitation || invitation.portal !== portal || normalizeEmail(invitation.email) !== normalized || invitation.active !== true)
+  if (!invitation || invitation.portal !== portal || normalizeEmail(invitation.email) !== normalized || invitation.active !== true || invitation.role !== "contributor")
     return { allowed: false, reason: "not_invited" };
   if (invitation.expiresAt && (!Number.isFinite(Date.parse(invitation.expiresAt)) || Date.parse(invitation.expiresAt) <= Date.now()))
     return { allowed: false, reason: "expired" };
-  return { allowed: true, role: invitation.role === "contributor" ? "contributor" : null };
+  return { allowed: true, role: "contributor" };
 }
