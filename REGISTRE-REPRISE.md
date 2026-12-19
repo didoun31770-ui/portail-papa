@@ -750,3 +750,9 @@ L'utilisateur a ouvert `https://atc-papa-documents.wispy-dust-cc1c.workers.dev/h
 - Sept pages corrigées directement : `index.html`, `carburants.html`, `venir.html`, `actualites.html`, `parametres.html`, `souvenirs/index.html`, `compte.html` ; en-tête commun `PORTAIL PAPA / Version 1.0.23 / ⚙ Réglages`.
 - `assets/js/bottom-nav.js` commit `f4ede34` synchronise dynamiquement version et lien Réglages ; cache-busting v5. `assets/css/style.css` commit `15765dd` fixe dimensions/espacement ; cache-busting nav4.
 - À tester visuellement sur mobile/PC, y compris pages secondaires non encore inventoriées ; vérifier également que la version affichée correspond à la politique de version du projet. Aucune modification du Worker.
+
+### 2026-12-19 — Photo de couverture sélectionnable (préparée, non activée)
+- Demande : première photo importée par défaut, choix ultérieur d'une autre photo parmi toutes celles de l'album, couverture commune aux vues Liste/Mosaïque et appareils.
+- Backend `backend/papa-worker/src/index.js` commit `23354f5` : endpoint PATCH `/v1/papa/albums/{id}` avec `coverPhotoId`, validation de l'appartenance de la photo, autorisation créateur/superadmin, stockage transactionnel dans l'album Durable Object. **NON DÉPLOYÉ SUR CLOUDFLARE**.
+- Frontend `private-albums.js` commits `3dc9ee9`, `4c37068` : préparation de la sélection dans la modale +, et lecture de la couverture dans la mosaïque/liste. **COVER_ENABLED=false** tant que le Worker n'est pas déployé ; comportement actuel inchangé.
+- Reprise : vérifier JS et tests backend, déployer Worker via Wrangler sans toucher OAuth, activer `COVER_ENABLED=true`, cache-buster JS, vérifier sélection et persistance sur 2 appareils, tests suppression de la couverture (repli sur première photo).
