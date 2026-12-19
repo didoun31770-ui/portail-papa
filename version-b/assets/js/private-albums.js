@@ -92,7 +92,9 @@ async function refresh(){
         const empty=element("span","Album vide");empty.className="private-empty-album";grid.append(empty);
       }
       headingRow.append(removeAlbum);
-      for(let i=0;i<items.length;i++){
+      // Une seule photo de couverture par album, dans les deux vues.
+      // Le visualiseur conserve l'accès à toutes les photographies.
+      for(let i=0;i<Math.min(items.length,1);i++){
         const button=document.createElement("button");button.type="button";
         button.setAttribute("aria-label",(album.title||"Album")+" — ouvrir photo "+(i+1));
         const img=document.createElement("img");img.alt="";img.loading="lazy";
@@ -118,6 +120,27 @@ async function selectAlbum(id){
     api("/v1/papa/albums/"+id+"/photos"),api("/v1/papa/albums/"+id+"/comments")
   ]);
   const items=Array.isArray(images)?images:images.photos||[];
+  // Gestion des photos dans l'album : commandes accessibles sans multiplier
+  // les miniatures sur les cartes de la mosaïque ou de la liste.
+  if(DELETE_ENABLED&&items.length){
+    const controls=document.createElement("div");controls.className="private-photo-management";
+    controls.append(element("p","Gestion des photos de cet album"));
+    items.forEach((item,index)=>{
+      const row=document.createElement("div");row.className="private-photo-management-row";
+      row.append(element("span","Photo "+(index+1)));
+      const remove=document.createElement("button");remove.type="button";
+      remove.textContent="Supprimer";remove.setAttribute("aria-label","Supprimer la photo "+(index+1));
+      remove.addEventListener("click",async()=>{
+        if(!confirm("Supprimer définitivement la photo "+(index+1)+" ?"))return;
+        remove.disabled=true;
+        try{await api("/v1/papa/albums/"+id+"/photos/"+item.id,{method:"DELETE"});
+          await refresh();await selectAlbum(id);message("Photographie supprimée.");
+        }catch(error){remove.disabled=false;message("Suppression non confirmée : "+error.message);}
+      });
+      row.append(remove);controls.append(row);
+    });
+    photos.append(controls);
+  }
   /* La galerie principale assure l’affichage et le diaporama. */
   for(const item of []){
     const img=document.createElement("img");img.alt="Souvenir de l’album";
