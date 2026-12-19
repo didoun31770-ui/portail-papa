@@ -1,3 +1,4 @@
+import { preflightInvitation } from "./activation-preflight.js";
 import { createInvitation } from "./invitations.js";
 import { finalizeActivation } from "./activation-finalization.js";
 import { provisionPapaMember } from "./firestore-provisioning.js";
@@ -16,7 +17,7 @@ import { listPhotoMetadata, registerPhoto, isDriveFileIndexed, findPhotoForAutho
 // Portail Papa — backend indépendant, phase 1 (albums uniquement).
 // Aucun accès Drive ni traitement photo dans cette phase.
 const PROJECT = "atc-portails";
-const ALLOWED_ORIGINS = new Set(["https://didoun31770-ui.github.io", "https://portail.papa.latelierdescuriosites.fr"]);
+const ALLOWED_ORIGINS = new Set(["https://didoun31770-ui.github.io", "https://portail.papa.latelierdescuriosites.fr", "https://portal.papa.latelierdescuriosites.fr"]);
 const MAX_BODY = 4096;
 const MAX_ALBUMS = 100;
 const MAX_COMMENTS_PER_ALBUM = 200;
@@ -116,6 +117,11 @@ export class PapaAlbums {
   async fetch(request) {
     // This Durable Object is reachable only via the Worker binding, not a public URL.
     const action = new URL(request.url).pathname;
+    if (action === "/activation/preflight" && request.method === "POST") {
+      const body=await request.json();
+      const result=await preflightInvitation(this.state.storage,body);
+      return json(result.status,result,false);
+    }
     if (action === "/activation/create" && request.method === "POST") {
       const body=await request.json();
       const result=await createInvitation(this.state.storage,body);
@@ -362,6 +368,29 @@ export default {
     if (url.pathname === "/health" && request.method === "GET")
       return json(200, { service: "atc-papa-documents", phase: "albums", deployed: true }, cors ? origin : null);
     // Fonction désactivée par défaut : nécessite secret serveur et audit d'intégration.
+    if (url.pathname === "/v1/papa/activation/preflight" && request.method === "POST") {
+      if(env.PAPA_ACTIVATION_ENABLED!=="true"||!env.GOOGLE_SERVICE_ACCOUNT_JSON)
+        return json(503,{error:"activation_not_configured"},cors?origin:null);
+      let body;
+      try{
+        if(Number(request.headers.get("content-length")||"0")>MAX_BODY)
+          return json(413,{error:"too_large"},cors?origin:null);
+        const raw=await request.text();
+        if(raw.length>MAX_BODY)return json(413,{error:"too_large"},cors?origin:null);
+        body=JSON.parse(raw);
+      }catch{return json(400,{error:"invalid_json"},cors?origin:null);}
+      if(!body||typeof body.token!=="string"||!/^[0-9a-f]{64}$/.test(body.token)||typeof body.email!=="string")
+        return json(400,{error:"invalid_request"},cors?origin:null);
+      if(!env.PAPA_ALBUMS)return json(503,{error:"storage_unavailable"},cors?origin:null);
+      try{
+        const store=env.PAPA_ALBUMS.get(env.PAPA_ALBUMS.idFromName("papa-albums-v1"));
+        const response=await store.fetch("https://internal/activation/preflight",{
+          method:"POST",headers:{"content-type":"application/json"},
+          body:JSON.stringify({token:body.token,email:body.email,portal:"papa"})
+        });
+        return json(response.status,await response.json(),cors?origin:null);
+      }catch{return json(503,{error:"activation_unavailable"},cors?origin:null);}
+    }
     if (url.pathname === "/v1/papa/activation" && request.method === "POST") {
       if (env.PAPA_ACTIVATION_ENABLED !== "true" || !env.GOOGLE_SERVICE_ACCOUNT_JSON)
         return json(503,{error:"activation_not_configured"},cors?origin:null);
