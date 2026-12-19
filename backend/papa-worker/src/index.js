@@ -1,3 +1,4 @@
+import {hasEmbeddedMetadata} from "./image-metadata.js";
 import { refreshPapaDriveAccessToken } from "./oauth.js";
 import { readPrivatePhoto, uploadPrivatePhoto, deletePrivatePhoto } from "./drive.js";
 import { inspectUploadIntents } from "./upload-intent-recovery.js";
@@ -374,7 +375,7 @@ export default {
         // Réutiliser la validation d'intégrité JPEG déjà en place pour les photos.
         const {validateJpegHeaders}=await import("./jpeg-integrity.js");
         const {inspectImageDimensions}=await import("./image-dimensions.js");
-        if(!validateJpegHeaders(bytes).ok||!inspectImageDimensions(bytes,"image/jpeg").ok)
+        if(!validateJpegHeaders(bytes).ok||!inspectImageDimensions(bytes,"image/jpeg").ok||hasEmbeddedMetadata(bytes,"image/jpeg"))
           return json(400,{error:"invalid_thumbnail_image"},cors?origin:null);
         const {accessToken}=await refreshPapaDriveAccessToken(env);
         uploaded=await uploadPrivatePhoto({rootFolderId:env.PAPA_DRIVE_ROOT_FOLDER_ID,accessToken,
