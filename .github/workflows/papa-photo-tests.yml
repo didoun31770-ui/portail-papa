@@ -16,8 +16,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Tests index miniatures
-        run: node --test backend/papa-worker/test/photo-thumbnail.test.mjs
+      - name: Tests complets Worker et miniatures
+        run: node --test backend/papa-worker/tests/*.test.mjs backend/papa-worker/test/photo-thumbnail.test.mjs
       - name: Vérification syntaxe JS
         run: |
           node --check backend/papa-worker/src/index.js
