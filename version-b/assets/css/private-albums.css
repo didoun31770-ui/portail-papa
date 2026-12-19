@@ -65,3 +65,9 @@
 .papa-upload-manage-preview{width:76px;height:60px;flex:0 0 76px;object-fit:cover;border-radius:8px;background:#e6ece7;border:1px solid var(--line,#ccc)}
 .papa-upload-manage-label{min-width:55px}
 @media(max-width:480px){.papa-upload-manage-preview{width:68px;height:54px;flex-basis:68px}.papa-upload-manage-row{gap:8px}}
+
+/* Retour du choix de couverture visible dans la fenêtre modale. */
+.papa-upload-dialog .papa-cover-feedback{padding:10px;border-radius:8px;background:var(--accent);font-size:.92rem}
+.papa-upload-dialog .papa-cover-feedback[data-state=error]{color:#a73530}
+.papa-upload-dialog .papa-cover-choice{min-height:44px;cursor:pointer;touch-action:manipulation}
+.papa-upload-dialog .papa-cover-choice:disabled{opacity:.55;cursor:default}
