@@ -639,3 +639,5 @@
 - **20/12/2026 — PAPA-ICAL-004 — Implémenté, validation visuelle attendue.** Affichage demi-case arrivée (droite), départ (gauche), cases pleines intermédiaires et jonction visuelle horizontale entre jours d'une même semaine, à la manière d'Ispagnac. Cas de deux périodes contiguës sur une même date géré par moitiés distinctes. CSS v3, JS v5. Vérifier rendu réel mobile, changements de semaine, jours contigus et sélection.
 
 - **20/12/2026 — PAPA-ICAL-005 — Correction de continuité du ruban (validation utilisateur attendue).** Capture mobile : interstices blancs entre cases malgré pseudo-ponts. CSS v4 supprime les gouttières horizontales et les arrondis des journées occupées, conserve demi-cases arrivée/départ. Vérifier rendu réel et passage entre semaines.
+
+- **20/12/2026 — PAPA-ICAL-006 — Arrondis de début/fin rétablis dans le ruban continu (validation mobile en attente).** CSS v5, JS v6 ; les jours d'arrivée/départ conservent leurs demi-cases, seules les extrémités du séjour sont arrondies. Vérifier rendu réel.
