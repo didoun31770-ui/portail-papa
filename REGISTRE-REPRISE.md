@@ -962,3 +962,6 @@ Capture mobile de janvier 2027 validant la continuité mais montrant les extrém
 
 ## 20/12/2026 — Finition des extrémités du ruban
 Capture mobile : filets horizontaux visibles autour des demi-cases, donnant une extrémité ouverte. CSS `lodgify-calendar.css?v=6` supprime entièrement les bordures natives des cases occupées tout en préservant les fonds de ruban et les pseudo-éléments arrondis. Aucun changement de données, Worker ou logique de sélection. Validation mobile utilisateur en attente.
+
+## 20/12/2026 — Actualité versions B et C de Savignac
+Dans le Portail Papa, nouvelle entrée `version-b/assets/data/actualites-savignac.json` datée du 20/12/2026, titre « Évolution du nouveau site », deux liens vers `https://chateaudesavignacmona.fr/version-b.html` et `/version-c.html`. Le moteur partagé `domain-news.js?v=2` rend les liens HTTPS validés pour le domaine Savignac ; CSS v2 ; page actualités Savignac actualisée. Versions B/C confirmées présentes dans dépôt `savignac-renaissance`. Version C indiquée comme retenue pour les améliorations. Vérification navigateur réelle à faire. Prompt reprise : « Vérifier l'actualité Savignac du Portail Papa et les deux liens B/C sur mobile ; préserver les autres actualités et le JSON indépendant. »
