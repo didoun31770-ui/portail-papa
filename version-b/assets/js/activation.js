@@ -1,5 +1,5 @@
-import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
 const FIREBASE_CONFIG=Object.freeze({
  apiKey:"AIzaSyC3Cj3MqyD5ADHGhZBBw0utW_b73KgmDCY",
@@ -28,6 +28,7 @@ if(codeFromLink&&/^[0-9a-f]{64}$/i.test(codeFromLink)){
 }
 const app=initializeApp(FIREBASE_CONFIG);
 const auth=getAuth(app);
+auth.languageCode="fr";
 let busy=false;
 function message(value){status.textContent=value;}
 function setBusy(value){busy=value;submit.disabled=value;finish.disabled=value;resend.disabled=value;reconnectSubmit.disabled=value;}
@@ -81,7 +82,7 @@ form.addEventListener("submit",async event=>{
    if(!user.emailVerified){
      try{
        await sendEmailVerification(user);
-       message("Un e-mail de confirmation vient d'être envoyé. Clique sur son lien, puis reviens terminer l'activation.");
+       message("Firebase a accepté la demande d’envoi du courriel de confirmation. Ouvre le lien reçu, puis reviens terminer l’activation.");
      }catch(error){message("Compte créé. Le courriel n'a pas pu être envoyé : utilise le bouton de renvoi. "+firebaseError(error));}
    }
  }catch(error){message(firebaseError(error));}
@@ -113,7 +114,7 @@ resend.addEventListener("click",async()=>{
    if(!user||!pending||user.uid!==pending.uid){reconnect.hidden=false;message("Reconnecte-toi avant de demander un nouveau lien.");return;}
    await user.reload();
    if(user.emailVerified){message("Adresse déjà confirmée. Clique sur « Vérifier et terminer ».");return;}
-   await sendEmailVerification(user);message("Nouveau lien envoyé. Vérifie également les courriers indésirables.");
+   await sendEmailVerification(user);message("Firebase a accepté la demande de renvoi. La réception du courriel n’est pas encore confirmée.");
  }catch(error){message(firebaseError(error));}finally{setBusy(false);}
 });
 reconnect.addEventListener("submit",async event=>{
