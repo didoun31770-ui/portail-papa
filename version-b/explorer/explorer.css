@@ -99,3 +99,30 @@ body[data-personal-ranking=true] .filters{display:none!important}
 /* Retour explicite du classement personnel au catalogue. */
 #papaTopExit[hidden],#papaTopDialog button[hidden]{display:none!important}
 #papaTopExit:not([hidden]){display:block;width:100%;margin:4px 0;min-height:36px;border:1px solid currentColor;border-radius:8px;font-weight:600;background:var(--explorer-surface,#fff);color:var(--explorer-main,#34495e)}
+
+/* Papa : deux lignes de commandes, sans ajouter de source de destinations. */
+body:not(.embedded-explorer) .quick-search{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.1fr) minmax(0,.95fr) minmax(0,.85fr) minmax(0,1fr);gap:4px;align-items:stretch}
+body:not(.embedded-explorer) .quick-search>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0!important;width:100%;height:44px;padding:3px 1px!important;font-size:12px!important;line-height:1;border:1px solid #aebac0;border-radius:8px;color:#34495e;background:white}
+body:not(.embedded-explorer) .quick-search>button[aria-pressed=true],body:not(.embedded-explorer) .quick-search>button[aria-expanded=true]{background:#465f6e;color:white}
+body:not(.embedded-explorer) .quick-search>button#favoriteToggle[aria-pressed=true]{color:#b83242!important;background:#f9e5e5!important}
+.papa-tool-icon{font-size:20px;line-height:20px;display:block}.papa-tool-label{font-size:11px;line-height:12px;white-space:nowrap;letter-spacing:-.12px}
+body.embedded-explorer .quick-search .papa-tool-label{display:none}
+body:not(.embedded-explorer) .quick-search>label{display:flex;align-items:stretch;min-width:0;margin:0!important}
+body:not(.embedded-explorer) .quick-search>label select{margin:0;width:100%!important;max-width:none;min-width:0;padding:3px!important;font-size:13px;font-weight:600;text-align:center;border:1px solid #aebac0;border-radius:8px;color:#34495e;background:white}
+body:not(.embedded-explorer) .views{display:flex;gap:4px;align-items:stretch}
+body:not(.embedded-explorer) .views>button[data-view]{flex:1 1 0;min-width:0;white-space:nowrap;padding:3px 1px!important;font-size:12px!important;border:1px solid #aebac0;border-radius:8px;color:#34495e;background:white}
+body:not(.embedded-explorer) .views>button[data-view][aria-pressed=true]{background:#465f6e;color:white;border-color:#465f6e}
+.views #papaTopExit:not([hidden]){flex:0 0 auto;width:auto;min-width:0;margin:0!important;padding:3px 6px!important;font-size:12px!important;white-space:nowrap}
+.views #sortToggle:not([hidden]){flex:0 0 34px;min-width:34px;width:34px;padding:3px!important}
+@media(max-width:350px){.papa-tool-label{font-size:10px;letter-spacing:-.25px}body:not(.embedded-explorer) .views>button[data-view]{font-size:11px!important}.views #papaTopExit:not([hidden]){padding-inline:4px!important}}
+
+/* Dialogue Top 10 : couleurs ardoise et actions cohérentes avec le portail. */
+#papaTopDialog{padding:18px;border:1px solid #c8d2d7;border-radius:16px;background:var(--explorer-surface,#fff);color:var(--explorer-ink,#34495e);box-shadow:0 12px 38px #1f344b33}
+#papaTopDialog h3{font-size:21px;color:var(--explorer-main,#465f6e)}
+#papaTopDialog p{font-size:13px;line-height:1.5;color:var(--explorer-ink,#34495e)}
+#papaTopDialog h4{font-size:14px;color:var(--explorer-main,#465f6e)}
+#papaTopDialog .papa-top-row button{border-color:#d6dfe2;background:var(--explorer-surface,#f7f9fa);font-size:13px}
+#papaTopDialog>div:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;position:sticky;bottom:-18px;background:var(--explorer-surface,#fff);padding:10px 0 0;border-top:1px solid #d6dfe2}
+#papaTopDialog>div:last-child button{min-height:42px;font-size:13px;border:1px solid var(--explorer-main,#465f6e);background:var(--explorer-surface,#fff);color:var(--explorer-main,#465f6e)}
+#papaTopDialog>div:last-child button:nth-child(2){background:var(--explorer-main,#465f6e);color:var(--explorer-on-main,#fff)}
+@media(max-width:350px){#papaTopDialog{padding:12px}#papaTopDialog>div:last-child{bottom:-12px}}
