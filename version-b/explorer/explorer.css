@@ -95,3 +95,7 @@ body[data-personal-ranking=true] .filters{display:none!important}
 #papaTopDialog .papa-top-row button:disabled{opacity:.35}
 #papaTopDialog>div:last-child{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 #papaTopDialog>div:last-child button{padding:10px;border-radius:8px}
+
+/* Retour explicite du classement personnel au catalogue. */
+#papaTopExit[hidden],#papaTopDialog button[hidden]{display:none!important}
+#papaTopExit:not([hidden]){display:block;width:100%;margin:4px 0;min-height:36px;border:1px solid currentColor;border-radius:8px;font-weight:600;background:var(--explorer-surface,#fff);color:var(--explorer-main,#34495e)}
