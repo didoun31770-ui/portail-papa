@@ -15,3 +15,12 @@
 .visit-calendar-days .visit-date.lodgify-occupied{border-radius:0;border-left:0;border-right:0}
 .visit-calendar-days .visit-date.lodgify-bridge::after{display:none}
 .visit-calendar-days .visit-date:not(.lodgify-occupied){margin-inline:2px}
+
+/* Arrondis aux extrémités colorées des séjours, sans rompre le ruban. */
+.visit-calendar-days .visit-date.lodgify-start-cap{background:transparent}
+.visit-calendar-days .visit-date.lodgify-end-cap{background:transparent}
+.visit-calendar-days .visit-date.lodgify-start-cap::before,.visit-calendar-days .visit-date.lodgify-end-cap::before{content:"";position:absolute;top:0;bottom:0;width:50%;pointer-events:none;z-index:0}
+.visit-calendar-days .visit-date.lodgify-start-cap::before{left:50%;background:var(--lodgify-right);border-radius:9px 0 0 9px}
+.visit-calendar-days .visit-date.lodgify-end-cap::before{left:0;background:var(--lodgify-left);border-radius:0 9px 9px 0}
+.visit-calendar-days .visit-date.lodgify-start-cap,.visit-calendar-days .visit-date.lodgify-end-cap{isolation:isolate}
+.visit-calendar-days .visit-date.lodgify-start-cap::before,.visit-calendar-days .visit-date.lodgify-end-cap::before{z-index:-1}
