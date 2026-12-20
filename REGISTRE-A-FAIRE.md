@@ -563,3 +563,6 @@
 | PAPA-INV-001 | Haute | Développé sur main, test réel en attente | Interface « Gestion des invitations » dans Réglages, visible après lecture du profil Firestore actif superadmin ; création via Worker, lien personnel copiable, expiration 7 jours. Vérifier affichage, réponse 201, refus non-admin, parcours invité et non-régression. |
 
 - **PAPA-INV-002 — Validation détaillée (19/12/2026) :** `activation.js` affiche une erreur spécifique pour e-mail, longueur du mot de passe, confirmation ou format du code ; `activer.html` utilise `novalidate` pour laisser ces messages s'afficher et incrémente le cache JS à v4. **Développé sur main ; test navigateur réel en attente**. Aucun changement Worker, Firebase, albums ni secrets.
+
+
+- **PAPA-INV-003 — Blocage réception e-mail de validation (20/12/2026) — Critique, en diagnostic.** Deux comptes invités créés, courriel non reçu selon utilisateur. Comparaison directe des consoles : modèles et forfait identiques, SMTP désactivé dans les deux selon confirmation utilisateur, domaine canonique autorisé. Appels Firebase équivalents, différence SDK/locale non démontrée comme cause. Test d'e-mail natif Firebase sur compte test existant préparé, non envoyé (autorisation nécessaire), aucun changement de mot de passe prévu. Cause et activation complète restent à valider ; préserver Worker, albums, Ispagnac et OVH.
