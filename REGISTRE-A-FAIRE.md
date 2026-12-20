@@ -631,3 +631,5 @@
 | PAPA-ICAL-001 | Haute | Code préparé sur main, déploiement en attente | Calendrier Venir : bandes réservées/fermées issues du flux iCal via Worker en lecture seule, rafraîchissement uniquement à l'ouverture et sur bouton. Déployer Worker, installer secret LODGIFY_ICAL_URL, renseigner l'URL publique du Worker dans meta lodgify-calendar-endpoint, tester arrivée/départ, chevauchements, dates et absence de divulgation. Ne pas annoncer une synchronisation active avant tests réels. |
 
 | PAPA-ICAL-002 | Haute | Corrigé dans GitHub, validation en attente | Les périodes Lodgify sont purement informatives : autoriser toutes les dates de proposition, y compris les chevauchements ; aucune écriture Lodgify. Worker à déployer et endpoint à renseigner. |
+
+- **20/12/2026 — PAPA-ICAL-001 — Worker déployé, secret installé, endpoint raccordé sur GitHub ; validation navigateur à faire.** URL publique `/availability` testée par l'utilisateur : périodes présentes. Vérifier JSON brut, affichage de bandes sur Venir, CORS, actualisation manuelle, demi-journées et non-régression. Les dates occupées restent sélectionnables, aucune écriture Lodgify.
