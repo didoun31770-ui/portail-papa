@@ -24,3 +24,7 @@
 .visit-calendar-days .visit-date.lodgify-end-cap::before{left:0;background:var(--lodgify-left);border-radius:0 9px 9px 0}
 .visit-calendar-days .visit-date.lodgify-start-cap,.visit-calendar-days .visit-date.lodgify-end-cap{isolation:isolate}
 .visit-calendar-days .visit-date.lodgify-start-cap::before,.visit-calendar-days .visit-date.lodgify-end-cap::before{z-index:-1}
+
+/* Correction des filets horizontaux résiduels autour des demi-cases :
+   les cases occupées n'ont aucune bordure native ; seuls les fonds dessinent le ruban. */
+.visit-calendar-days .visit-date.lodgify-occupied{border:0}
