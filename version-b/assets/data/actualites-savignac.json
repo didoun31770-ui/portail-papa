@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "date": "2026-12-20",
+    "title": "Évolution du nouveau site",
+    "text": "Découvrez les deux propositions du nouveau site internet du Château de Savignac-Mona. La version C est celle que nous avons retenue pour poursuivre les améliorations.",
+    "links": [
+      {
+        "label": "Découvrir la version B",
+        "url": "https://chateaudesavignacmona.fr/version-b.html"
+      },
+      {
+        "label": "Découvrir la version C",
+        "url": "https://chateaudesavignacmona.fr/version-c.html"
+      }
+    ]
+  }
+]
