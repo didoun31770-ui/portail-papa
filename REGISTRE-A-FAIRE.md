@@ -635,3 +635,5 @@
 - **20/12/2026 — PAPA-ICAL-001 — Worker déployé, secret installé, endpoint raccordé sur GitHub ; validation navigateur à faire.** URL publique `/availability` testée par l'utilisateur : périodes présentes. Vérifier JSON brut, affichage de bandes sur Venir, CORS, actualisation manuelle, demi-journées et non-régression. Les dates occupées restent sélectionnables, aucune écriture Lodgify.
 
 - **20/12/2026 — PAPA-ICAL-003 — Réalisé sur GitHub, validation visuelle en attente.** Cases réservées roses et fermées ocres entièrement colorées ; dates toujours sélectionnables. Versions CSS v2 et JS v4 pour rafraîchir le cache. Tester l'affichage sur téléphone et PC.
+
+- **20/12/2026 — PAPA-ICAL-004 — Implémenté, validation visuelle attendue.** Affichage demi-case arrivée (droite), départ (gauche), cases pleines intermédiaires et jonction visuelle horizontale entre jours d'une même semaine, à la manière d'Ispagnac. Cas de deux périodes contiguës sur une même date géré par moitiés distinctes. CSS v3, JS v5. Vérifier rendu réel mobile, changements de semaine, jours contigus et sélection.
