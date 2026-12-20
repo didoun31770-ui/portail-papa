@@ -15,7 +15,7 @@
       if(validImage(entry.image)){const img=element('img');img.src=entry.image;img.alt=typeof entry.alt==='string'?entry.alt:'';img.loading='lazy';article.append(img);}
       const copy=element('div',undefined,'domain-news-copy');
       const date=element('time',new Intl.DateTimeFormat('fr-FR',{dateStyle:'long',timeZone:'UTC'}).format(new Date(entry.date)));date.dateTime=entry.date;
-      copy.append(date,element('h2',entry.title),element('p',entry.text));article.append(copy);feed.append(article);
+      copy.append(date,element('h2',entry.title),element('p',entry.text));if(Array.isArray(entry.links)){const links=element('div',undefined,'domain-news-links');for(const item of entry.links){if(!item||typeof item.label!=='string'||!item.label.trim()||typeof item.url!=='string')continue;let url;try{url=new URL(item.url)}catch{continue}if(url.protocol!=='https:'||url.hostname!=='chateaudesavignacmona.fr')continue;const a=element('a',item.label,'domain-news-link');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';links.append(a)}if(links.childElementCount)copy.append(links)}article.append(copy);feed.append(article);
     }
   }
   fetch(feed.dataset.newsSource,{cache:'no-cache'}).then(response=>{if(!response.ok)throw new Error('Chargement impossible');return response.json();}).then(render).catch(()=>feed.replaceChildren(element('p','Les actualités sont momentanément indisponibles.','domain-news-empty')));
