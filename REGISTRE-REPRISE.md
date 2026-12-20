@@ -959,3 +959,6 @@ Capture fournie : espaces blancs et arrondis interrompaient le bandeau. `lodgify
 
 ## 20/12/2026 — Arrondis du ruban continu
 Capture mobile de janvier 2027 validant la continuité mais montrant les extrémités carrées. Correction CSS v5 / JS v6 : classes de début et fin de séjour et demi-case colorée avec arrondis aux seules extrémités. Aucun changement Worker ni règles de sélection. Validation mobile utilisateur en attente.
+
+## 20/12/2026 — Finition des extrémités du ruban
+Capture mobile : filets horizontaux visibles autour des demi-cases, donnant une extrémité ouverte. CSS `lodgify-calendar.css?v=6` supprime entièrement les bordures natives des cases occupées tout en préservant les fonds de ruban et les pseudo-éléments arrondis. Aucun changement de données, Worker ou logique de sélection. Validation mobile utilisateur en attente.
