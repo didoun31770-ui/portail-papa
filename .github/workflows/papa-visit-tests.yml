@@ -1,0 +1,27 @@
+name: Tests Portail Papa — Venir
+on:
+  push:
+    paths:
+      - 'version-b/venir.html'
+      - 'version-b/assets/js/visit-*.js'
+      - 'version-b/assets/js/visit-model.mjs'
+      - 'version-b/assets/css/visit-outings.css'
+      - 'tests/papa-visit.test.mjs'
+      - '.github/workflows/papa-visit-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check version-b/assets/js/visit-calendar.js
+          node --input-type=module --check < version-b/assets/js/visit-proposal.js
+          node --input-type=module --check < version-b/assets/js/visit-outings.js
+          node tests/papa-visit.test.mjs
+          node tests/lodgify-ical.test.mjs
