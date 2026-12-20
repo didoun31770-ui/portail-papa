@@ -956,3 +956,6 @@ L'utilisateur confirme que la synchronisation à l'ouverture du calendrier fonct
 
 ## 20/12/2026 — Correction ruban Lodgify sur capture mobile
 Capture fournie : espaces blancs et arrondis interrompaient le bandeau. `lodgify-calendar.css?v=4` : `column-gap:0`, jours occupés sans arrondis ni bordures latérales, cases libres avec marge. Les demi-journées et la sélection sont inchangées. Validation mobile utilisateur encore attendue.
+
+## 20/12/2026 — Arrondis du ruban continu
+Capture mobile de janvier 2027 validant la continuité mais montrant les extrémités carrées. Correction CSS v5 / JS v6 : classes de début et fin de séjour et demi-case colorée avec arrondis aux seules extrémités. Aucun changement Worker ni règles de sélection. Validation mobile utilisateur en attente.
