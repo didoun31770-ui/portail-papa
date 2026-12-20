@@ -42,11 +42,29 @@
 /* PAPA-109 — la dernière rangée de photos doit pouvoir dépasser la barre fixe. */
 .album-list{padding-bottom:calc(110px + env(safe-area-inset-bottom, 0px))}
 
-/* Diaporama : chaque image conserve son ratio natif (portrait/paysage). */
-.viewer .slide{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;max-width:1100px;width:100%;margin:12px auto;gap:0}
-.viewer .slide img{display:block;width:auto;height:auto;max-width:calc(100% - 110px);max-height:calc(100dvh - 185px);object-fit:contain;flex:0 1 auto}
-.viewer .slide #prev,.viewer .slide #next{position:absolute;top:50%;transform:translateY(-50%);z-index:1}
-.viewer .slide #prev{left:0}.viewer .slide #next{right:0}
-@media(max-width:480px){
- .viewer .slide img{max-width:calc(100% - 76px);max-height:calc(100dvh - 170px)}
+/* Diaporama immersif : image entière, commandes superposées, repli sans API native. */
+.viewer{
+  position:fixed;inset:0;z-index:10000;box-sizing:border-box;
+  width:100%;height:100%;height:100dvh;max-width:none;max-height:none;
+  margin:0;padding:0;border:0;background:#000;color:#fff;overflow:hidden;
+  overscroll-behavior:contain;
 }
+.viewer:fullscreen{width:100%;height:100%;background:#000}
+.viewer[hidden]{display:none}
+.viewer .slide{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;max-width:none;margin:0;padding:0}
+.viewer .slide img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;touch-action:pan-y}
+.viewer .slide img:not([src]){visibility:hidden}
+.viewer .viewer-top{position:absolute;z-index:3;top:0;left:0;right:0;max-width:none;margin:0;
+  padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));gap:10px;pointer-events:none}
+.viewer .viewer-top strong{max-width:calc(100% - 60px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#0009;border-radius:8px;padding:4px 8px}
+.viewer button{pointer-events:auto;background:#0009;color:#fff;border:1px solid #ffffff80;min-width:44px;min-height:44px;padding:6px 10px;line-height:1;border-radius:12px}
+.viewer .slide #prev,.viewer .slide #next{position:absolute;top:50%;transform:translateY(-50%);z-index:2}
+.viewer .slide #prev{left:max(5px,env(safe-area-inset-left))}
+.viewer .slide #next{right:max(5px,env(safe-area-inset-right))}
+.viewer #counter{position:absolute;z-index:2;bottom:max(8px,env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right));margin:0;padding:4px 8px;background:#000b;border-radius:8px;font-size:13px;pointer-events:none}
+.viewer .photo-notes{position:absolute;z-index:2;bottom:max(8px,env(safe-area-inset-bottom));left:max(8px,env(safe-area-inset-left));max-width:calc(100% - 90px);margin:0;padding:5px 8px;background:#000b;border-radius:8px;color:#fff;font-size:12px;max-height:40%;overflow:auto}
+.viewer .photo-notes p{margin:0;color:#fff}
+.viewer .photo-notes details{margin-top:3px}
+.viewer .photo-notes summary{cursor:pointer}
+.viewer .photo-notes h2{font-size:14px;margin:6px 0 2px}
+html:has(body.viewer-open),body.viewer-open{overflow:hidden}
