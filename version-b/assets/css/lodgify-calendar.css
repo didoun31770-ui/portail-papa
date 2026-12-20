@@ -8,3 +8,10 @@
 .lodgify-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;margin:.5rem 0}
 .lodgify-legend span:before{content:"";display:inline-block;width:12px;height:12px;margin-right:5px;border-radius:3px;background:#ce8585}
 .lodgify-legend span:last-child:before{background:#d7ad66}
+
+/* Ruban réellement continu : aucune gouttière ni coin arrondi entre jours. */
+.visit-calendar-days{column-gap:0;row-gap:3px}
+.visit-calendar-days .visit-date{box-sizing:border-box}
+.visit-calendar-days .visit-date.lodgify-occupied{border-radius:0;border-left:0;border-right:0}
+.visit-calendar-days .visit-date.lodgify-bridge::after{display:none}
+.visit-calendar-days .visit-date:not(.lodgify-occupied){margin-inline:2px}
