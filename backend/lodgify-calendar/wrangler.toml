@@ -1,0 +1,7 @@
+name = "papa-lodgify-calendar"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://portail.papa.latelierdescuriosites.fr"
+# Ajouter le secret avec : npx wrangler secret put LODGIFY_ICAL_URL
