@@ -651,3 +651,6 @@ Utilisateur fournit `flyer Savignac.webp` (~88 Ko) et demande son intégration �
 
 
 - **PAPA-DIAPO-001 | Haute | Développé, tests logiques réussis, validation utilisateur en attente** : diaporama plein écran (API native + repli CSS), sans recadrage ni déformation ; navigation, swipe, chargement des albums Drive et commentaires conservés. Version fullscreen1 sur les trois pages Souvenirs ; syntaxe, tests DOM simulé, liens, 13 médias et anti-Base64 OK. Vérifier propagation Pages et recette visuelle PC/smartphone/PWA ; Chromium local indisponible. Aucun changement du backend ou du stockage.
+
+- **PAPA-ACTU-SAV-FLYER | Haute | Développé, vérification en ligne attendue** : binaire exact et miniature cliquable ; contrôler page et lien sur PWA. Livret : lien à vérifier séparément.
+- **PAPA-074 | Haute | Développé partiellement, tests locaux réussis** : actions fusionnées, deux lignes, trois classements et union. Règles Firestore et tests prêts. **À FAIRE : déployer les règles après CI, vérifier les deux comptes, les refus et la recette smartphone/PC.** Ne pas considérer le partage distant validé avant ces contrôles ; favoris encore locaux.

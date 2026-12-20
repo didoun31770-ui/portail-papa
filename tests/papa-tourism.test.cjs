@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm');
+const root=require('path').resolve(__dirname,'..'); const s=fs.readFileSync(root+'/version-b/explorer/app.js','utf8');
+assert(!s.includes('papaDetailActions('));
+assert.equal((s.match(/actions\.append\(papaShareButton\(r\)\)/g)||[]).length,1);
+assert.equal((s.match(/actions\.append\(papaFavoriteButton\(r\)\)/g)||[]).length,1);
+assert(s.includes('document.querySelector(".views").append(sortButton)'));
+const start=s.indexOf('function papaReadRanking()'),end=s.indexOf('function papaSyncTopControls()',start);
+const c={localStorage:{getItem:()=>JSON.stringify(['a','a','b'])},$:()=>({value:'jalberterie'}),papaRankingKey:'test',papaCloud:null,papaTopMode:'mine'};vm.createContext(c);vm.runInContext(s.slice(start,end),c);
+const run=x=>JSON.parse(JSON.stringify(vm.runInContext(x,c)));
+assert.deepEqual(run('papaRankingIds()'),['a','b']);
+c.papaCloud={role:'superadmin',mine:['a','b'],other:['b','c']};c.papaTopMode='other';assert.deepEqual(run('papaRankingIds()'),['b','c']);c.papaTopMode='both';assert.deepEqual(run('papaRankingIds()'),['a','b','c']);assert.equal(run('papaRankLabel("b")'),'Moi 2 · Papa 1');
+c.papaTopMode='mine';assert.equal(run('papaRankLabel("c")'),'');
+const css=fs.readFileSync(root+'/version-b/explorer/explorer.css','utf8');assert(css.includes('repeat(4,minmax(0,1fr))!important'));assert(css.includes('grid-auto-flow:column'));
+const h=fs.readFileSync(root+'/version-b/savignac.html','utf8');assert.equal((h.match(/assets\/images\/publications\/flyer-savignac-mona\.webp/g)||[]).length,2);
+for(const f of ['version-b/explorer/app.js','version-b/explorer/top10-cloud.js','version-b/explorer/index.html','version-b/explorer/explorer.css','version-b/savignac.html','version-b/assets/css/home-visit.css','version-b/explorer/assets/icons/share.svg'])assert(!/data:image\/|;base64,/i.test(fs.readFileSync(root+'/'+f,'utf8')),f);
+console.log('OK: actions uniques, tri, trois classements, dédoublonnage, rangs, flyer, absence de Data URI.');

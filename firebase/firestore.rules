@@ -34,6 +34,32 @@ service cloud.firestore {
       allow create, update, delete: if false;
     }
 
+    // Classements individuels Papa : lecture réservée aux membres actifs, écriture sur son UID uniquement.
+    function validPapaRanking(ids) {
+      return ids is list && ids.size() <= 10 && ids.toSet().size() == ids.size()
+          && (ids.size() <= 0 || (ids[0] is string && ids[0].size() > 0 && ids[0].size() <= 512))
+          && (ids.size() <= 1 || (ids[1] is string && ids[1].size() > 0 && ids[1].size() <= 512))
+          && (ids.size() <= 2 || (ids[2] is string && ids[2].size() > 0 && ids[2].size() <= 512))
+          && (ids.size() <= 3 || (ids[3] is string && ids[3].size() > 0 && ids[3].size() <= 512))
+          && (ids.size() <= 4 || (ids[4] is string && ids[4].size() > 0 && ids[4].size() <= 512))
+          && (ids.size() <= 5 || (ids[5] is string && ids[5].size() > 0 && ids[5].size() <= 512))
+          && (ids.size() <= 6 || (ids[6] is string && ids[6].size() > 0 && ids[6].size() <= 512))
+          && (ids.size() <= 7 || (ids[7] is string && ids[7].size() > 0 && ids[7].size() <= 512))
+          && (ids.size() <= 8 || (ids[8] is string && ids[8].size() > 0 && ids[8].size() <= 512))
+          && (ids.size() <= 9 || (ids[9] is string && ids[9].size() > 0 && ids[9].size() <= 512));
+    }
+    match /portals/papa/top10/{zone}/rankings/{uid} {
+      allow get, list: if papaMember() && zone in ['jalberterie','savignac','ispagnac'];
+      allow create, update: if papaMember() && request.auth.uid == uid
+        && zone in ['jalberterie','savignac','ispagnac']
+        && request.resource.data.keys().hasOnly(['role','ids'])
+        && request.resource.data.keys().hasAll(['role','ids'])
+        && request.resource.data.role == get(/databases/$(database)/documents/users/$(uid)).data.role
+        && request.resource.data.role in ['user','superadmin']
+        && validPapaRanking(request.resource.data.ids);
+      allow delete: if false;
+    }
+
     // Stage 1: the photos, albums, comments, other portals and all unknown paths
     // stay inaccessible through the Firestore client SDK.
     match /{document=**} {

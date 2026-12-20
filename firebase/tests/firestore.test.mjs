@@ -60,6 +60,21 @@ try {
     await assertFails(getDoc(doc(authDb(admin),'portals','guillaume','albums','a')));
     await assertFails(setDoc(doc(authDb(admin),'misc','unknown'),{x:1}));
   });
+  await test('Top 10 Papa : partage entre membres et écriture sur son UID uniquement', async()=>{
+    const rank=(db,uid,zone='jalberterie')=>doc(db,'portals','papa','top10',zone,'rankings',uid);
+    await assertSucceeds(setDoc(rank(authDb(admin),admin),{role:'superadmin',ids:['A','B']}));
+    await assertSucceeds(setDoc(rank(authDb(father),father),{role:'user',ids:['B','C']}));
+    await assertSucceeds(getDoc(rank(authDb(father),admin)));
+    await assertSucceeds(getDoc(rank(authDb(admin),father)));
+    await assertSucceeds(getDocs(collection(authDb(father),'portals','papa','top10','jalberterie','rankings')));
+    for(const db of [anon,authDb(outsider),authDb(disabled)])await assertFails(getDoc(rank(db,admin)));
+    await assertFails(setDoc(rank(authDb(father),admin),{role:'superadmin',ids:['A']}));
+    await assertFails(setDoc(rank(authDb(father),father),{role:'superadmin',ids:['A']}));
+    await assertFails(setDoc(rank(authDb(father),father),{role:'user',ids:['A','A']}));
+    await assertFails(setDoc(rank(authDb(father),father),{role:'user',ids:Array.from({length:11},(_,i)=>String(i))}));
+    await assertFails(setDoc(rank(authDb(father),father),{role:'user',ids:[42]}));
+    await assertFails(setDoc(rank(authDb(father),father,'inconnu'),{role:'user',ids:[]}));
+  });
 } finally {
   await env.cleanup();
 }

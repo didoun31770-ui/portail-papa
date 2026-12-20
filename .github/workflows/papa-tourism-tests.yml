@@ -1,0 +1,27 @@
+name: Tests Portail Papa — Tourisme
+on:
+  push:
+    paths:
+      - 'version-b/explorer/**'
+      - 'version-b/savignac.html'
+      - 'version-b/assets/css/home-visit.css'
+      - 'version-b/assets/images/publications/**'
+      - 'tests/papa-tourism.test.cjs'
+      - '.github/workflows/papa-tourism-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tourism:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check version-b/explorer/app.js
+          node --input-type=module --check < version-b/explorer/top10-cloud.js
+          node tests/papa-tourism.test.cjs
+          test -s version-b/assets/images/publications/flyer-savignac-mona.webp
+          echo '06024365606c3a765fd47edfbccdde36009fccb15fb670000d76284d61c2bff7  version-b/assets/images/publications/flyer-savignac-mona.webp' | sha256sum -c -

@@ -155,3 +155,5 @@
 .visit-panel a.press-article{display:flex;flex-direction:column;gap:12px;width:100%;max-width:420px;padding:0;overflow:hidden;margin:6px 0 0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;text-align:left;text-decoration:none;box-sizing:border-box}
 .press-article img{display:block;width:100%;height:auto;background:white;border-bottom:1px solid var(--line)}
 .press-article-copy{display:grid;gap:7px;padding:0 12px 12px}.press-article-copy small{color:var(--muted);font-size:12px}.press-article-copy strong{font-size:15px;line-height:1.35}.press-article-copy>span{font-size:13px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}.press-article:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.publication-flyer{display:inline-flex!important;flex-direction:column;align-items:center;gap:8px;max-width:100%;text-align:center}.publication-flyer img{display:block;width:min(100%,220px);height:auto;border-radius:8px;box-shadow:0 2px 8px #0002}

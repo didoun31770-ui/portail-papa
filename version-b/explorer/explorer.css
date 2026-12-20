@@ -126,3 +126,23 @@ body:not(.embedded-explorer) .views>button[data-view][aria-pressed=true]{backgro
 #papaTopDialog>div:last-child button{min-height:42px;font-size:13px;border:1px solid var(--explorer-main,#465f6e);background:var(--explorer-surface,#fff);color:var(--explorer-main,#465f6e)}
 #papaTopDialog>div:last-child button:nth-child(2){background:var(--explorer-main,#465f6e);color:var(--explorer-on-main,#fff)}
 @media(max-width:350px){#papaTopDialog{padding:12px}#papaTopDialog>div:last-child{bottom:-12px}}
+
+/* Papa : deux rangées de filtres et actions, même avec la feuille historique v97. */
+body.papa-explorer:not(.embedded-explorer) .quick-search{display:grid!important;grid-template-columns:minmax(0,1.25fr) repeat(4,minmax(0,1fr))!important;gap:4px!important}
+body.papa-explorer.embedded-explorer .quick-search{display:flex!important;flex-wrap:nowrap!important;align-items:stretch}
+body.papa-explorer.embedded-explorer .quick-search>*{flex:1 1 0;min-width:0!important}
+body.papa-explorer .quick-search #otherToggle{white-space:normal!important;overflow-wrap:anywhere;line-height:1.1;font-size:11px!important}
+body.papa-explorer .views{display:flex!important;flex-wrap:nowrap!important;align-items:stretch}
+body.papa-explorer .views>button[data-view]{flex:1 1 0;min-width:0!important}
+body.papa-explorer #detail #body{padding-inline:10px}
+body.papa-explorer #detail .detail-actions{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px!important;align-items:start;justify-content:stretch}
+body.papa-explorer #detail .detail-actions>*{min-width:0!important;width:100%;padding:3px 0!important;margin:0!important;min-height:48px;font-size:clamp(9px,2.7vw,12px)!important;line-height:1.1;white-space:nowrap;overflow-wrap:normal!important}
+body.papa-explorer #detail .detail-actions img,body.papa-explorer #detail .papa-heart-symbol{width:36px;height:36px;max-width:100%;padding:8px;box-sizing:border-box;border-radius:50%;background:#edf1f5;object-fit:contain}
+body.papa-explorer #detail .papa-heart-symbol{display:grid;place-items:center;padding:0;font:30px/1 Arial,sans-serif;color:#b83242}
+body.papa-explorer #detail .papa-favorite[aria-pressed=true] .papa-heart-symbol{background:#f9e5e5}
+#papaTopMenu{width:min(92vw,400px);max-height:85dvh;overflow:auto;border:1px solid #b5c3c9;border-radius:16px;padding:16px;color:#243b4b;background:white}
+#papaTopMenu::backdrop{background:#0007}
+#papaTopMenu button{display:block;width:100%;min-height:44px;margin:6px 0;text-align:left;border:1px solid #b5c3c9;border-radius:8px;background:#f5f8f9;color:#243b4b}
+#papaTopMenu button:disabled{opacity:.45}
+.papa-rank-label{display:block;margin:4px 0;color:#34495e;font-weight:700;font-size:12px}
+.papa-rank-pin{display:grid;place-items:center;min-width:32px;min-height:32px;background:#34495e;color:white;border:2px solid white;border-radius:8px;white-space:nowrap;font-size:10px;font-weight:bold;padding:3px;box-shadow:0 1px 5px #0005;width:max-content}
