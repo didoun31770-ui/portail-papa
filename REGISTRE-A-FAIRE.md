@@ -148,7 +148,7 @@
 
 | PAPA-089 | Haute | Développé sur GitHub ; tests smartphone/PC à valider | Accueil épuré : bonjour, souvenirs, escapade, deux cartes domaines ; suppression blocs actualités/services pratiques ; pictogramme WhatsApp (partage sans destinataire présélectionné, numéro à confirmer). |
 | PAPA-090 | Haute | Page créée ; calendrier collaboratif en attente | Nouvelle page Venir : météo existante, Waze/Maps, proposition WhatsApp ; prochain chantier réutilisation sécurisée du calendrier Ispagnac (authentification deux personnes, propositions, confirmations, disponibilités). |
-| PAPA-091 | Moyenne | Pages de base créées ; contenus à compléter | Pages Jalberterie et Savignac-Mona : sites officiels, accès actualités/remarques, emplacement médias et livrets ; rechercher/vérifier PDF de presse et liens avant publication. |
+| PAPA-091 | Moyenne | Presse Jalberterie intégrée ; contrôle en ligne restant | Article de La Dépêche du 11/08/2026 avec miniature cliquable et PDF de l'extrait page 28 ; vérifier affichage PC/mobile. Autres publications et livrets à compléter. |
 
 | PAPA-092 | Moyenne | Développé sur GitHub ; test réseau réel à effectuer | Afficher sur Venir les prévisions Open-Meteo réelles des cinq prochains jours, températures min/max, conditions et risque de pluie ; lien météo détaillée conservé, message d'erreur prévu. |
 
@@ -614,3 +614,6 @@
 
 
 - **20/12/2026 — PAPA-075 — Retour au catalogue DATAtourisme.** Anomalie signalée par Sylvain : impossible de quitter le Top 10, même après validation de catégories. Correctif ciblé `version-b/explorer/app.js` (v7), `index.html`, `explorer.css` (v16) : état Top 10 indépendant du bouton Favoris, retour « Toutes les destinations » dans les trois vues et le dialogue, validation des catégories rétablit le catalogue, rayon et catégories conservés, carte recalée ; clé locale et classement inchangés. Tests Node : syntaxe, absence Data URI/Base64 dans les fichiers modifiés, exécution des fonctions réelles avec DOM simulé (classement/ordre, carte/liste/mosaïque, sorties dialogue et catégories, favoris, persistance) réussis. Navigateur réel non vérifié (Chromium local indisponible). À valider sur https://portail.papa.latelierdescuriosites.fr/version-b/ : ouvrir Top 10, enregistrer, voir le classement, basculer carte, quitter, puis vérifier les catégories ; ne pas toucher à Firebase/SMTP/Worker.
+
+
+- **20/12/2026 — PAPA-091 — Presse Jalberterie.** PDF fourni par Sylvain : La Dépêche du Midi, Tarn-et-Garonne, 11/08/2026 (28 pages scannées). OCR et inspection visuelle : article pertinent en page 28, avec photo légendée d’un gîte avec piscine à Varen. Article complet isolé en PDF léger (source originale conservée par Sylvain) et miniature WebP ; dossier `version-b/assets/documents/presse/` et `version-b/assets/images/presse/`. Carte cliquable sur `version-b/jalberterie.html` dans « On parle de nous », ouverture PDF dans nouvel onglet. Vérifications : rendu du PDF, miniature et correspondance SHA des deux binaires, chemins relatifs, absence Data URI dans HTML/CSS. Contrôle en ligne/mobile restant à faire.

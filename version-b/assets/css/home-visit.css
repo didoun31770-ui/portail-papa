@@ -150,3 +150,8 @@
 .home-screen header.top .mark{width:44px;height:44px;flex:0 0 44px;font-size:27px;border-radius:12px}
 .home-screen header.top .brand{gap:12px}
 @media(max-width:420px){.home-screen header.top.wrap{min-height:76px;padding:12px 0}.home-screen header.top .brand{gap:9px}}
+
+/* Cartes de presse : miniature réelle, lien vers document séparé. */
+.visit-panel a.press-article{display:flex;flex-direction:column;gap:12px;width:100%;max-width:420px;padding:0;overflow:hidden;margin:6px 0 0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;text-align:left;text-decoration:none;box-sizing:border-box}
+.press-article img{display:block;width:100%;height:auto;background:white;border-bottom:1px solid var(--line)}
+.press-article-copy{display:grid;gap:7px;padding:0 12px 12px}.press-article-copy small{color:var(--muted);font-size:12px}.press-article-copy strong{font-size:15px;line-height:1.35}.press-article-copy>span{font-size:13px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}.press-article:focus-visible{outline:2px solid currentColor;outline-offset:3px}
