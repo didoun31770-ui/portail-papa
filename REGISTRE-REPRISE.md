@@ -953,3 +953,6 @@ L'utilisateur confirme que la synchronisation à l'ouverture du calendrier fonct
 
 ## 20/12/2026 — Bandes Lodgify continues et demi-journées
 À la demande de l'utilisateur, retour aux demi-cases arrivée/départ et jonction des cases successives au sein de chaque ligne de semaine. JS `visit-calendar.js?v=5` : calcule indépendamment les périodes présentes sur les moitiés gauche et droite de chaque jour ; CSS `lodgify-calendar.css?v=3` : fond bicolore et pont visuel sur l'espacement des jours consécutifs (sauf fin de semaine). Aucun changement au Worker ou à la sélection des dates. Validation visuelle PC/mobile à faire ; préserver les jours de transition de deux réservations et les semaines disjointes. Prompt reprise : « Vérifier le calendrier Lodgify en juillet 2027, demi-journées et continuité des bandes sur mobile, et corriger seulement si besoin ; toutes les dates restent proposables. »
+
+## 20/12/2026 — Correction ruban Lodgify sur capture mobile
+Capture fournie : espaces blancs et arrondis interrompaient le bandeau. `lodgify-calendar.css?v=4` : `column-gap:0`, jours occupés sans arrondis ni bordures latérales, cases libres avec marge. Les demi-journées et la sélection sont inchangées. Validation mobile utilisateur encore attendue.
