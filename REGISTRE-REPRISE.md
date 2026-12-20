@@ -921,3 +921,6 @@ Prompt de reprise : « Lire les registres de portail-papa, poursuivre PAPA-INV-0
 
 
 - **20/12/2026 — PAPA-INV-009 — Premier succès SMTP OVH.** Sylvain confirme réception effective du courriel natif de réinitialisation Firebase sur son Gmail après activation SMTP OVH, alors que même parcours Gmail échouait auparavant. Délivrabilité réinitialisation validée utilisateur pour ce destinataire ; source exacte du défaut du service intégré non établie. Reste à valider le courriel de vérification via renvoi depuis l'inscription existante, clic sur lien et activation Worker, accès aux albums. Ne pas recréer d'invitation ou modifier le mot de passe. Conserver SMTP ATC Portails actif ; pas de changement Ispagnac. Prévoir expéditeur dédié et tests autres portails après validation. Aucun changement de code.
+
+
+- **20/12/2026 — PAPA-INV-009 — Vérification d'adresse reçue après SMTP OVH.** Sylvain confirme également réception du courriel de confirmation. Les deux types de messages (réinitialisation et vérification) sont désormais reçus via SMTP personnalisé, selon test utilisateur. Cause précise de l'échec du service intégré non établie. Reste à confirmer clic sur lien, fin d'activation Worker et accès aux souvenirs ; aucun changement de code. Sylvain envisage d'appliquer la configuration SMTP à Ispagnac ; projet distinct, changement non encore effectué.
