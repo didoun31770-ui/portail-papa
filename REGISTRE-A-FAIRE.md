@@ -633,3 +633,5 @@
 | PAPA-ICAL-002 | Haute | Corrigé dans GitHub, validation en attente | Les périodes Lodgify sont purement informatives : autoriser toutes les dates de proposition, y compris les chevauchements ; aucune écriture Lodgify. Worker à déployer et endpoint à renseigner. |
 
 - **20/12/2026 — PAPA-ICAL-001 — Worker déployé, secret installé, endpoint raccordé sur GitHub ; validation navigateur à faire.** URL publique `/availability` testée par l'utilisateur : périodes présentes. Vérifier JSON brut, affichage de bandes sur Venir, CORS, actualisation manuelle, demi-journées et non-régression. Les dates occupées restent sélectionnables, aucune écriture Lodgify.
+
+- **20/12/2026 — PAPA-ICAL-003 — Réalisé sur GitHub, validation visuelle en attente.** Cases réservées roses et fermées ocres entièrement colorées ; dates toujours sélectionnables. Versions CSS v2 et JS v4 pour rafraîchir le cache. Tester l'affichage sur téléphone et PC.
