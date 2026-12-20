@@ -897,3 +897,6 @@ Prompt de reprise : « Lire les registres de portail-papa, poursuivre PAPA-INV-0
 
 
 - **20/12/2026 — PAPA-INV-006 suite.** Test de réinitialisation natif Ispagnac vers `contact@latelierdescuriosites.fr` autorisé et déclenché ; utilisateur confirme non-réception. Test ordinaire envoyé par Sylvain à cette même adresse : reçu en redirection vers sa boîte Outlook. Comparaison : Firebase ATC Portails vers Outlook directement reçu ; Firebase ATC Portails et Ispagnac vers adresse OVH non reçus selon utilisateur. Hypothèse désormais prioritaires : réception sélective de courriels Firebase sur OVH, règle de transfert Zimbra et filtrage lors de la redirection vers Outlook. Vérifier boîte Zimbra directement (copie locale de la règle, réception et indésirables) et état du transfert, sans modifier DNS, comptes ou projets. Cause exacte non démontrée ; aucun mot de passe modifié.
+
+
+- **Correction 20/12/2026 :** Sylvain confirme que le webmail utilisé pour `contact@latelierdescuriosites.fr` est **Roundcube**, pas Zimbra. Ne pas suivre les menus Zimbra. Pour MX Plan, contrôler les redirections et la copie locale dans le Manager OVHcloud, et réception/indésirables directement dans Roundcube. Aucun changement de messagerie.
