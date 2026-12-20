@@ -285,6 +285,23 @@ function setupSortControl(){
  sortMenu=el("dialog","");sortMenu.id="sortMenu";sortMenu.setAttribute("aria-label","Trier les résultats");document.body.append(sortMenu);
  sortButton.onclick=()=>{sortMenu.replaceChildren(el("h3","Trier les résultats"));for(const [mode,label] of Object.entries(sortLabels)){const b=el("button",(mode===selectedSort()?"✓  ":"")+label);b.type="button";b.setAttribute("aria-pressed",String(mode===selectedSort()));b.onclick=()=>{try{localStorage.setItem(sortKey(),mode)}catch{}sortMenu.close();limit=40;render()};sortMenu.append(b)}const close=el("button","Fermer");close.onclick=()=>sortMenu.close();sortMenu.append(close);sortMenu.showModal()};updateSortControl();
 }
+// Un favori local ne modifie pas le catalogue ordinaire : garder les cartes et leurs photos en place.
+function favoriteChangesResults(){
+ return collaborative()||papaTopActive||(explorerSource!=="family"&&$("favorites").checked)||(explorerMode&&!agendaMode&&view!=="map"&&selectedSort()==="fav");
+}
+function refreshFavoriteViews(values){
+ for(const button of document.querySelectorAll("[data-favorite-id]")){
+  const active=values.has(button.dataset.favoriteId),pressed=String(active);
+  if(button.getAttribute("aria-pressed")===pressed)continue;
+  if(button.classList.contains("star"))button.textContent=active?"♥":"♡";
+  else if(button.classList.contains("papa-favorite"))button.textContent=active?"♥ Dans mes favoris":"♡ Ajouter aux favoris";
+  else{detailActionIcon(button,active?"heart-filled":"heart","Favori");button.setAttribute("aria-label",active?"Retirer des favoris":"Ajouter aux favoris")}
+  button.setAttribute("aria-pressed",pressed);
+ }
+ // Les modes dépendants des favoris doivent encore actualiser la liste et son ordre.
+ if(favoriteChangesResults()){render();return}
+ refreshFavoriteDetail();drawMap();
+}
 function render(){
  updateSortControl();refreshFavoriteDetail();
  const personal=personalRankingActive(),ranks=personal?personalRanks(personalTopUid):new Map();document.body.dataset.personalRanking=String(personal);
@@ -304,8 +321,8 @@ function render(){
   const tag=el("span",r.taxonomy.groups.map(c=>labels[c]||c).join(" · "));tag.className="category-tag";tag.prepend(pictogram(groupOf(r)));name.append(tag);if(agendaMode){const date=el("span",eventDate(r,agendaFrom,agendaTo).split("-").reverse().join("/"));date.className="event-date";name.prepend(date)}
   const dist=el("span",r.location?r.location.distanceKm+" km à vol d’oiseau":"Lieu non géolocalisé");dist.className="distance";name.append(dist);const members=collaborative()&&sharedReady?favoriteMembers(r.id):[];if(members.length){const info=el("span","♥ "+members.length+" · "+favoriteNames(members));info.className="family-favorite-info";info.style.color=favoriteColor(members);if(familyTop&&topReady){const points=topPoints.get(r.id)||0;info.textContent+=" · "+points+" pts Top 10"}name.append(info)}
   name.onclick=()=>detail(r);
-  const star=el("button",fav.has(r.id)?"♥":"♡");star.className="star";star.setAttribute("aria-label","Basculer le favori "+r.label);star.setAttribute("aria-pressed",String(fav.has(r.id)));
-  star.onclick=async()=>{try{await toggleFavorite(r);render()}catch(e){$("status").textContent=e.message||"Impossible d’enregistrer le favori."}};
+  const star=el("button",fav.has(r.id)?"♥":"♡");star.className="star";star.type="button";star.dataset.favoriteId=r.id;star.setAttribute("aria-label","Basculer le favori "+r.label);star.setAttribute("aria-pressed",String(fav.has(r.id)));
+  star.onclick=async()=>{try{const values=await toggleFavorite(r);refreshFavoriteViews(values)}catch(e){$("status").textContent=e.message||"Impossible d’enregistrer le favori."}};
   if(view==="list"){row.classList.add("with-list-thumbnail");const thumb=el("button","");thumb.type="button";thumb.className="list-thumbnail";thumb.setAttribute("aria-label","Voir "+r.label);thumb.onclick=()=>detail(r);const fallback=()=>{thumb.replaceChildren(pictogram(groupOf(r)));thumb.classList.add("thumbnail-fallback");};fallback();if(r.detail){const photo=el("span","");photo.className="list-photo";thumb.append(photo);const observer=new MutationObserver(()=>{const img=photo.querySelector("img");if(img){img.addEventListener("load",()=>{thumb.classList.remove("thumbnail-fallback");},{once:true});if(img.complete&&img.naturalWidth)thumb.classList.remove("thumbnail-fallback");}else if(photo.textContent){thumb.classList.add("thumbnail-fallback");}});observer.observe(photo,{childList:true});observePhoto(photo,r);}row.append(thumb);}
   if(view==="grid"){const placeholder=el("div","Photo en attente");placeholder.className="photo-placeholder";row.append(placeholder);if(r.family){placeholder.textContent="Lieu familial";placeholder.classList.add("family-placeholder")}else observePhoto(placeholder,r)}row.onclick=()=>detail(r);name.onclick=e=>{e.stopPropagation();detail(r)};star.addEventListener("click",e=>e.stopPropagation());row.append(name);if(!r.family||collaborative())row.append(star);$("results").append(row);
  }
@@ -411,9 +428,9 @@ function papaShareButton(r){
  };return b;
 }
 function papaFavoriteButton(r){
- const b=el("button","");b.type="button";b.className="action papa-favorite";
+ const b=el("button","");b.type="button";b.className="action papa-favorite";b.dataset.favoriteId=r.id;
  const refresh=()=>{const selected=ownFavorites().has(r.id);b.textContent=selected?"♥ Dans mes favoris":"♡ Ajouter aux favoris";b.setAttribute("aria-pressed",String(selected))};
- refresh();b.onclick=async()=>{try{await toggleFavorite(r);refresh();render()}catch(e){b.textContent="Favori indisponible"}};return b;
+ refresh();b.onclick=async()=>{try{const values=await toggleFavorite(r);refreshFavoriteViews(values)}catch(e){b.textContent="Favori indisponible"}};return b;
 }
 function papaDetailActions(body,r){
  if(!r||r.family)return;const wrap=el("div","");wrap.className="actions papa-detail-actions";wrap.append(papaFavoriteButton(r),papaShareButton(r));body.insertBefore(wrap,body.children[1]||null);
@@ -471,8 +488,8 @@ async function detail(r,openedFrom=view){
 
  const categoryLine=el("p",r.taxonomy.groups.map(g=>labels[g]||g).join(" · "));categoryLine.prepend(pictogram(groupOf(r)));body.append(categoryLine);
  const actions=el("div","");actions.className="actions detail-actions";
- const favorite=el("button","");const updateFavorite=active=>{detailActionIcon(favorite,active?"heart-filled":"heart","Favori");favorite.setAttribute("aria-pressed",String(active));favorite.setAttribute("aria-label",active?"Retirer des favoris":"Ajouter aux favoris")};
- favorite.onclick=async()=>{try{const values=await toggleFavorite(r);updateFavorite(values.has(r.id));render()}catch(e){favorite.textContent=e.message||"Enregistrement impossible"}};
+ const favorite=el("button","");favorite.type="button";favorite.dataset.favoriteId=r.id;const updateFavorite=active=>{detailActionIcon(favorite,active?"heart-filled":"heart","Favori");favorite.setAttribute("aria-pressed",String(active));favorite.setAttribute("aria-label",active?"Retirer des favoris":"Ajouter aux favoris")};
+ favorite.onclick=async()=>{try{const values=await toggleFavorite(r);refreshFavoriteViews(values)}catch(e){favorite.textContent=e.message||"Enregistrement impossible"}};
  updateFavorite(ownFavorites().has(r.id));if(!collaborative())actions.append(favorite);
  appendDetailLocation(actions,r,openedFrom);
  const phones=new Map();for(const phone of Array.isArray(f.phones)?f.phones:[]){const number=detailPhone(phone);if(number&&!phones.has(number))phones.set(number,phone);else if(!number&&typeof phone==="string")body.append(el("p",phone))}
