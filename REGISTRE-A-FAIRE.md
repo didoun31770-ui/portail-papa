@@ -654,3 +654,5 @@ Utilisateur fournit `flyer Savignac.webp` (~88 Ko) et demande son intégration �
 
 - **PAPA-ACTU-SAV-FLYER | Haute | Développé, vérification en ligne attendue** : binaire exact et miniature cliquable ; contrôler page et lien sur PWA. Livret : lien à vérifier séparément.
 - **PAPA-074 | Haute | Développé partiellement, tests locaux réussis** : actions fusionnées, deux lignes, trois classements et union. Règles Firestore et tests prêts. **À FAIRE : déployer les règles après CI, vérifier les deux comptes, les refus et la recette smartphone/PC.** Ne pas considérer le partage distant validé avant ces contrôles ; favoris encore locaux.
+
+**Recette du 20/12/2026 :** commit `32940e0` : CI Tourisme, CI Firebase (émulateur) et GitHub Pages réussis. Vérification navigateur de production : flyer chargé en 606 × 854, cinq filtres alignés sur une rangée et commandes de vue sur la suivante ; fiche réelle Les Jardins de Quercy, six actions alignées, aucun doublon. Menu Top 10 visible, partage indisponible hors session ; règles de production non déployées. Recette smartphone et synchronisation des deux comptes restent à faire.
